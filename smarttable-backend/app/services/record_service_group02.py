@@ -84,10 +84,43 @@ def _format_date_value(value: str, field: Field) -> str:
 
 class RecordServiceGroup02Mixin:
     """Mixin auto-split"""
-    
+
     """记录服务类"""
-    
-    
+
+
+    @staticmethod
+    def validate_editable_once(record: Record, values: Dict[str, Any]) -> None:
+        """
+        校验「只能编辑一次」字段：记录该字段已有值时不允许修改。
+
+        Args:
+            record: 记录对象
+            values: 待更新字段值
+
+        Raises:
+            EditableOnceViolation: 存在被锁定的字段被修改时抛出
+        """
+        from app.services.record_service import EditableOnceViolation, _has_field_value
+        if not values:
+            return
+        fields = FieldService.get_all_fields(str(record.table_id))
+        field_map = {str(f.id): f for f in fields}
+        old_values = record.values or {}
+        locked_field_names = []
+        for field_id, new_value in values.items():
+            field = field_map.get(str(field_id))
+            if not field:
+                continue
+            options = field.options if isinstance(field.options, dict) else {}
+            if (
+                options.get('editableOnce')
+                and _has_field_value(old_values.get(field_id))
+                and old_values.get(field_id) != new_value
+            ):
+                locked_field_names.append(field.name)
+        if locked_field_names:
+            raise EditableOnceViolation(locked_field_names)
+
     @staticmethod
     def update_record(record: Record, values: Dict[str, Any] = None,
                      updated_by: str = None,
@@ -143,7 +176,24 @@ class RecordServiceGroup02Mixin:
             # 获取表格的所有字段，用于处理日期字段
             fields = FieldService.get_all_fields(str(record.table_id))
             field_map = {str(field.id): field for field in fields}
-    
+
+            # 「只能编辑一次」：记录该字段已有值时禁止修改（后端强制，防绕过前端）
+            from app.services.record_service import EditableOnceViolation, _has_field_value
+            locked_field_names = []
+            for _fid, _new_val in values.items():
+                _field = field_map.get(str(_fid))
+                if not _field:
+                    continue
+                _opts = _field.options if isinstance(_field.options, dict) else {}
+                if (
+                    _opts.get('editableOnce')
+                    and _has_field_value(old_values.get(_fid))
+                    and old_values.get(_fid) != _new_val
+                ):
+                    locked_field_names.append(_field.name)
+            if locked_field_names:
+                raise EditableOnceViolation(locked_field_names)
+
             # 过滤掉自动编号字段的修改（自动编号字段不可编辑）
             auto_number_field_ids = {
                 str(field.id) for field in fields

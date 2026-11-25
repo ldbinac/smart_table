@@ -84,6 +84,26 @@ def _format_date_value(value: str, field: Field) -> str:
         # 如果解析失败，返回原始值
         return value
 
+
+class EditableOnceViolation(Exception):
+    """字段「只能编辑一次」违规：记录该字段已有值时尝试修改。"""
+
+    def __init__(self, field_names=None):
+        self.field_names = field_names or []
+        super().__init__('field_editable_once_locked')
+
+
+def _has_field_value(value: Any) -> bool:
+    """判断字段值是否算作“已填写”（与前端 hasFieldValue 保持一致）。"""
+    if value is None:
+        return False
+    if isinstance(value, str):
+        return value.strip() != ''
+    if isinstance(value, (list, dict, tuple, set)):
+        return len(value) > 0
+    return True
+
+
 from .record_service_group01 import RecordServiceGroup01Mixin
 from .record_service_group02 import RecordServiceGroup02Mixin
 from .record_service_group03 import RecordServiceGroup03Mixin
