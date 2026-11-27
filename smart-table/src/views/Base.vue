@@ -1718,9 +1718,9 @@ async function handleCreateTable() {
       if (table) {
         ElMessage.success(t('view.base.tableCreated'));
         closeCreateTableDialog();
-        // 刷新当前 base 的表格列表并选中新创建的表格
+        // 刷新当前 base 的表格列表并通过统一入口选中新表，避免沿用旧视图的筛选/排序/分组
         await tableStore.loadTables(baseStore.currentBase!.id);
-        await tableStore.selectTable(table.id);
+        await handleTableSelect(table.id);
       } else {
         ElMessage.error(tableStore.error || t('view.base.createFailed'));
       }
