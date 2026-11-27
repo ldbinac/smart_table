@@ -22,6 +22,7 @@ import { useAuthStore } from "@/stores/authStore";
 import { generateId } from "@/utils/id";
 import dayjs from "dayjs";
 import { FormulaEngine } from "@/utils/formula/engine";
+import { formatFormulaResult } from "@/utils/formula/format";
 import { formatFormulaDateByConfig } from "@/utils/formula/formatFormula";
 import { formatNumberField, createNumberInputFormatter, createNumberInputParser, getNumberFieldPrefix, getNumberFieldSuffix, type NumberFormatOptions } from "@/utils/numberFormat";
 import { formatDateTime, formatDate } from "@/utils/timezone";
@@ -241,7 +242,7 @@ const calculateFormulaValue = (
       });
     }
 
-    return String(result);
+    return formatFormulaResult(result, t('record.calcError'));
   } catch (error) {
     console.error("Add record drawer formula calculation error:", error);
     return t("record.calcError");

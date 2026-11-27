@@ -19,6 +19,7 @@ import { useI18n } from "vue-i18n";
 import type { RecordEntity, FieldEntity } from "@/db/schema";
 import { FieldType } from "@/types";
 import { FormulaEngine } from "@/utils/formula/engine";
+import { formatFormulaResult } from "@/utils/formula/format";
 import { formatNumberField, createNumberInputFormatter, createNumberInputParser, getNumberFieldPrefix, getNumberFieldSuffix } from "@/utils/numberFormat";
 import {
   validateRequiredFields,
@@ -120,7 +121,7 @@ const calculateFormulaValue = (
       });
     }
 
-    return String(result);
+    return formatFormulaResult(result, t('record.calcError'));
   } catch (error) {
     console.error("Record dialog formula calculation error:", error);
     return t('record.calcError');

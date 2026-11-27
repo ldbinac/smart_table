@@ -8,6 +8,7 @@ import { groupRecords } from "../../utils/group";
 import { formatDateTime } from "@/utils/timezone";
 import { truncateRichText } from "@/utils/helpers";
 import { FormulaEngine } from "@/utils/formula/engine";
+import { formatFormulaResult } from "@/utils/formula/format";
 import {
   ZoomIn,
   Paperclip,
@@ -712,7 +713,7 @@ function getFormulaDisplay(field: FieldEntity, record: RecordEntity): string {
       });
     }
 
-    return String(result);
+    return formatFormulaResult(result, t("view.calcError"));
   } catch (error) {
     console.error("Grouped table formula calculation error:", error);
     return t("view.calcError");

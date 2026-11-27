@@ -19,6 +19,7 @@ import type { FieldEntity, RecordEntity } from "@/db/schema";
 import { FieldType } from "@/types";
 import { generateId } from "@/utils/id";
 import { FormulaEngine } from "@/utils/formula/engine";
+import { formatFormulaResult } from "@/utils/formula/format";
 import { formatNumberField, createNumberInputFormatter, createNumberInputParser, getNumberFieldPrefix, getNumberFieldSuffix } from "@/utils/numberFormat";
 import {
   validateRequiredFields,
@@ -144,7 +145,7 @@ const calculateFormulaValue = (
       });
     }
 
-    return String(result);
+    return formatFormulaResult(result, t('record.calcError'));
   } catch (error) {
     console.error("Add record dialog formula calculation error:", error);
     return t('record.calcError');

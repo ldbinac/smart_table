@@ -5,6 +5,7 @@ import type { RecordEntity, FieldEntity } from "@/db/schema";
 import FieldComponentFactory from "@/components/fields/FieldComponentFactory.vue";
 import { FieldType } from "@/types";
 import { FormulaEngine } from "@/utils/formula/engine";
+import { formatFormulaResult } from "@/utils/formula/format";
 import { formatDate, formatDateTime } from "@/utils/timezone";
 import { useTableStore } from "@/stores/tableStore";
 
@@ -88,7 +89,7 @@ const formulaValues = computed(() => {
       } else if (result === "#ERROR") {
         values[field.id] = t("view.calcError");
       } else {
-        values[field.id] = result as string | null;
+        values[field.id] = formatFormulaResult(result, t("view.calcError"));
       }
     } catch (e) {
       console.error('[KanbanCard] 公式计算错误:', e);

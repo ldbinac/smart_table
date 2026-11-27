@@ -8,6 +8,7 @@ import { ElMessage, ElMessageBox } from "element-plus";
 import { generateId } from "@/utils/id";
 import dayjs from "dayjs";
 import { FormulaEngine } from "@/utils/formula/engine";
+import { formatFormulaResult } from "@/utils/formula/format";
 import { formatNumberField, createNumberInputFormatter, createNumberInputParser, getNumberFieldPrefix, getNumberFieldSuffix } from "@/utils/numberFormat";
 import { isFieldRequired, isValueEmpty } from "@/utils/validation";
 import AttachmentField from "@/components/fields/AttachmentField.vue";
@@ -497,7 +498,7 @@ const calculateFormulaValue = (field: FieldEntity): string => {
       });
     }
 
-    return String(result);
+    return formatFormulaResult(result, t("view.calcError"));
   } catch (error) {
     console.error("Form formula calculation error:", error);
     return t("view.calcError");

@@ -23,6 +23,7 @@ import { normalizeFieldType, type FieldOptions } from "@/types/fields";
 import { Search as SearchIcon } from '@element-plus/icons-vue';
 import { useDebounceFn } from '@vueuse/core';
 import { FormulaEngine } from "@/utils/formula";
+import { formatFormulaResult } from "@/utils/formula/format";
 import { formatNumberField, createNumberInputFormatter, createNumberInputParser, getNumberFieldPrefix, getNumberFieldSuffix } from "@/utils/numberFormat";
 import { stripHtml } from "@/utils/helpers";
 import type { RecordEntity } from "@/db/schema";
@@ -785,7 +786,7 @@ function calculateFormulaValue(field: FormFieldSchema): string {
       });
     }
 
-    return String(result);
+    return formatFormulaResult(result, t("view.calcError"));
   } catch (error) {
     console.error("FormShare formula calculation error:", error);
     return t("view.calcError");

@@ -5,6 +5,7 @@ import type { RecordEntity, FieldEntity } from "@/db/schema";
 import { FieldType } from "@/types";
 import { ArrowLeft, ArrowRight, Clock, Calendar, EditPen } from "@element-plus/icons-vue";
 import { FormulaEngine } from "@/utils/formula/engine";
+import { formatFormulaResult } from "@/utils/formula/format";
 import { useCollaborationStore } from "@/stores/collaborationStore";
 import { realtimeEventEmitter } from "@/services/realtime/eventEmitter";
 import type {
@@ -120,7 +121,7 @@ const getRecordTitle = (record: RecordEntity): string => {
         const engine = new FormulaEngine(props.fields);
         const result = engine.calculate(record, formula);
         if (result !== "#ERROR") {
-          return String(result);
+          return formatFormulaResult(result, t("view.calcError"));
         }
       } catch (error) {
         console.error("Calendar formula calculation error:", error);
