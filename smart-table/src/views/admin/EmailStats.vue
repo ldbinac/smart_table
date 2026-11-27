@@ -108,6 +108,8 @@ import { ElMessage } from 'element-plus'
 import * as echarts from 'echarts'
 import { emailApiService } from '@/services/api/emailApiService'
 
+defineOptions({ name: 'EmailStats' })
+
 const { t } = useI18n()
 
 interface TemplateStat {

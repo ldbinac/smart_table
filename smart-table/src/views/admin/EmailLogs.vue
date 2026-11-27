@@ -120,6 +120,8 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { emailApiService } from '@/services/api/emailApiService'
 
+defineOptions({ name: 'EmailLogs' })
+
 const { t } = useI18n()
 
 interface EmailLog {
