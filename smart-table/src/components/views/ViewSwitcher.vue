@@ -396,7 +396,7 @@ function getViewLabel(type: string): string {
       <span>{{ t('view.share.tableShare.title') }}</span>
     </button>
 
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="showCreateMenu"
       :title="t('view.createViewTitle')"
       width="400px"

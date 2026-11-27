@@ -155,7 +155,7 @@ function getFieldName(fieldId: string): string {
 </script>
 
 <template>
-  <el-dialog
+  <el-dialog destroy-on-close
     :model-value="visible"
     @update:model-value="$emit('update:visible', $event)"
     :title="t('view.formConfigTitle')"

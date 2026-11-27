@@ -2671,7 +2671,7 @@ const handleDocumentExportPdf = async () => {
     </main>
 
     <!-- 创建数据表对话框 -->
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="createTableDialogVisible"
       :title="t('view.base.createTableTitle')"
       width="500px"
@@ -2711,7 +2711,7 @@ const handleDocumentExportPdf = async () => {
     </el-dialog>
 
     <!-- 创建仪表盘对话框 -->
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="createDashboardDialogVisible"
       :title="t('view.base.createDashboardTitle')"
       width="500px"
@@ -2753,7 +2753,7 @@ const handleDocumentExportPdf = async () => {
     </el-dialog>
 
     <!-- 创建文档对话框 -->
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="createDocumentDialogVisible"
       :title="t('view.base.createDocTitle')"
       width="500px"
@@ -2785,7 +2785,7 @@ const handleDocumentExportPdf = async () => {
     </el-dialog>
 
     <!-- 重命名数据表对话框 -->
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="renameTableDialogVisible"
       :title="t('view.base.editTableTitle')"
       width="500px"
@@ -3069,7 +3069,7 @@ const handleDocumentExportPdf = async () => {
       :table-name="tableStore.currentTable?.name" />
 
     <!-- 重命名仪表盘对话框 -->
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="renameDashboardDialogVisible"
       :title="t('view.base.editDashboardTitle')"
       width="500px"

@@ -84,7 +84,7 @@
       </div>
     </div>
 
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="showWechatQR"
       :title="t('auth.wechatTitle')"
       width="320px"

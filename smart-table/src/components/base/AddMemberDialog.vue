@@ -1,5 +1,5 @@
 <template>
-  <el-dialog
+  <el-dialog destroy-on-close
     v-model="visible"
     :title="t('member.addMember')"
     width="500px"

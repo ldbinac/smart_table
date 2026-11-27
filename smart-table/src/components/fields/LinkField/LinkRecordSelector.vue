@@ -1,5 +1,5 @@
 <template>
-  <el-dialog
+  <el-dialog destroy-on-close
     v-model="dialogVisible"
     :title="t('link.selectRecordTitle')"
     width="620px"

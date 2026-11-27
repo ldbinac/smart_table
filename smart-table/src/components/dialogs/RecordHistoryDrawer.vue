@@ -1,5 +1,5 @@
 <template>
-  <el-drawer
+  <el-drawer destroy-on-close
     v-model="visible"
     :title="t('recordHistory.title')"
     :size="drawerSize"

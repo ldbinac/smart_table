@@ -1,5 +1,5 @@
 <template>
-  <el-dialog
+  <el-dialog destroy-on-close
     v-model="dialogVisible"
     :title="t('view.member.memberManagement')"
     width="800px"
@@ -82,7 +82,7 @@
   </el-dialog>
 
   <!-- 添加成员对话框 -->
-  <el-dialog
+  <el-dialog destroy-on-close
     v-model="showAddMemberDialog"
     :title="t('view.member.addMemberTitle')"
     width="600px"
@@ -135,7 +135,7 @@
   </el-dialog>
 
   <!-- 转移所有权对话框 -->
-  <el-dialog
+  <el-dialog destroy-on-close
     v-model="showTransferDialog"
     :title="t('view.member.transferTitle')"
     width="480px"

@@ -35,7 +35,7 @@
     <AddMemberDialog v-model="showAddDialog" @submit="handleAddMember" />
 
     <!-- 编辑角色对话框 -->
-    <el-dialog v-model="showEditDialog" :title="t('member.editRoleTitle')" width="400px">
+    <el-dialog destroy-on-close v-model="showEditDialog" :title="t('member.editRoleTitle')" width="400px">
       <el-form label-width="80px">
         <el-form-item :label="t('member.currentRole')">
           <el-tag :type="getRoleType(editingMember?.role)">

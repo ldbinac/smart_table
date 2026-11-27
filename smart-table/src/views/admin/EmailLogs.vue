@@ -92,7 +92,7 @@
     </div>
 
     <!-- 详情对话框 -->
-    <el-dialog v-model="detailDialogVisible" :title="t('admin.emailLogs.detailTitle')" width="700px">
+    <el-dialog destroy-on-close v-model="detailDialogVisible" :title="t('admin.emailLogs.detailTitle')" width="700px">
       <el-descriptions :column="1" border>
         <el-descriptions-item :label="t('admin.emailLogs.labelRecipient')">{{ currentLog?.recipient_email }}</el-descriptions-item>
         <el-descriptions-item :label="t('admin.emailLogs.labelRecipientName')">{{ currentLog?.recipient_name || '-' }}</el-descriptions-item>

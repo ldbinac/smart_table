@@ -8593,7 +8593,7 @@ watch(
       :action-text="t('view.delete')" />
 
     <!-- 全局搜索弹窗 -->
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="searchVisible"
       :title="t('view.globalSearchTitle')"
       width="360px"

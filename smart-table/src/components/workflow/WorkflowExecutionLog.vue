@@ -178,7 +178,7 @@ function getDeliveryStatusType(status: string): "success" | "danger" | "warning"
       </div>
     </div>
 
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="showAllDeliveriesDialog"
       :title="t('workflow.execution.allWebhookLog')"
       width="80%"

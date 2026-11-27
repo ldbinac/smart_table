@@ -881,7 +881,7 @@ function downloadTemplate(format: "excel" | "csv" | "json") {
 </script>
 
 <template>
-  <el-dialog
+  <el-dialog destroy-on-close
     :model-value="visible"
     @update:model-value="handleClose"
     :title="t('import.title')"

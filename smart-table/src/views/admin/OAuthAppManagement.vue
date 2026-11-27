@@ -100,7 +100,7 @@
     </div>
 
     <!-- 创建 / 编辑抽屉 -->
-    <el-drawer append-to-body
+    <el-drawer destroy-on-close append-to-body
       v-model="formVisible"
       size="460px"
       @closed="resetForm">
@@ -166,7 +166,7 @@
     </el-drawer>
 
     <!-- 重置密钥结果 -->
-    <el-dialog v-model="secretVisible" :title="t('oauthApp.secretResetTitle')" width="520px"  append-to-body>
+    <el-dialog destroy-on-close v-model="secretVisible" :title="t('oauthApp.secretResetTitle')" width="520px"  append-to-body>
       <el-alert :title="t('oauthApp.secretResetDesc')" type="warning" :closable="false" show-icon />
       <div class="secret-block">
         <div class="secret-row">
@@ -185,7 +185,7 @@
     </el-dialog>
 
     <!-- 令牌列表 -->
-    <el-dialog v-model="tokenVisible" :title="t('oauthApp.tokens')" width="640px"  append-to-body>
+    <el-dialog destroy-on-close v-model="tokenVisible" :title="t('oauthApp.tokens')" width="640px"  append-to-body>
       <div class="dialog-toolbar">
         <el-button type="danger" plain :disabled="!hasActiveToken" @click="revokeAll">
           {{ t("oauthApp.revokeAll") }}
@@ -224,7 +224,7 @@
     </el-dialog>
 
     <!-- 审计日志 -->
-    <el-dialog v-model="auditVisible" :title="t('oauthApp.audit')" width="720px"  append-to-body>
+    <el-dialog destroy-on-close v-model="auditVisible" :title="t('oauthApp.audit')" width="720px"  append-to-body>
       <el-table :data="auditLogs" style="width: 100%">
         <el-table-column prop="action" :label="t('oauthApp.auditAction')" width="140" />
         <el-table-column prop="detail" :label="t('oauthApp.auditDetail')" min-width="240" />

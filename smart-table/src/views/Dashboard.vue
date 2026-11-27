@@ -3744,7 +3744,7 @@ onUnmounted(() => {
         @created="onShareCreated" />
 
     <!-- 创建数据表对话框 -->
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="createTableDialogVisible"
       :title="t('dashboard.newTable')"
       width="500px"

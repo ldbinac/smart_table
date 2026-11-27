@@ -663,7 +663,7 @@ function formatPermissions(plugin: PluginEntity): string[] {
     </div>
 
     <!-- 上传安装包 -->
-    <el-dialog append-to-body
+    <el-dialog destroy-on-close append-to-body
       v-model="uploadDialogVisible"
       :title="t('plugin.uploadDialog.title')"
       width="520px"
@@ -695,7 +695,7 @@ function formatPermissions(plugin: PluginEntity): string[] {
     </el-dialog>
 
     <!-- 回滚版本 -->
-    <el-dialog append-to-body
+    <el-dialog destroy-on-close append-to-body
       v-model="rollbackDialogVisible"
       :title="t('plugin.rollbackDialog.title')"
       width="480px">
@@ -727,7 +727,7 @@ function formatPermissions(plugin: PluginEntity): string[] {
     </el-dialog>
 
     <!-- 配置编辑 -->
-    <el-dialog append-to-body
+    <el-dialog destroy-on-close append-to-body
       v-model="configDialogVisible"
       :title="t('plugin.configDialog.title')"
       width="600px">
@@ -775,7 +775,7 @@ function formatPermissions(plugin: PluginEntity): string[] {
     </el-dialog>
 
     <!-- 运行脚本插件 -->
-    <el-dialog append-to-body
+    <el-dialog destroy-on-close append-to-body
       v-model="runDialogVisible"
       :title="t('plugin.runDialog.title')"
       width="480px">
@@ -809,7 +809,7 @@ function formatPermissions(plugin: PluginEntity): string[] {
     </el-dialog>
 
     <!-- 运行结果 -->
-    <el-dialog append-to-body
+    <el-dialog destroy-on-close append-to-body
       v-model="runResultVisible"
       :title="t('plugin.runResultDialog.title')"
       width="600px">
@@ -861,7 +861,7 @@ function formatPermissions(plugin: PluginEntity): string[] {
     </el-dialog>
 
     <!-- 运行日志 -->
-    <el-dialog append-to-body
+    <el-dialog destroy-on-close append-to-body
       v-model="logDialogVisible"
       :title="t('plugin.runLogDialog.title')"
       width="720px">
@@ -932,7 +932,7 @@ function formatPermissions(plugin: PluginEntity): string[] {
     </el-dialog>
 
     <!-- 日志详情 -->
-    <el-dialog append-to-body
+    <el-dialog destroy-on-close append-to-body
       v-model="logDetailVisible"
       :title="t('plugin.runLogDialog.detailTitle')"
       width="640px">

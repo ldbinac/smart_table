@@ -119,7 +119,7 @@
     </div>
 
     <!-- 详情抽屉 -->
-    <el-drawer v-model="detailVisible" :title="t('notification.detailTitle')" size="500px" append-to-body>
+    <el-drawer destroy-on-close v-model="detailVisible" :title="t('notification.detailTitle')" size="500px" append-to-body>
       <div v-if="currentNotification" class="detail-content">
         <h2 class="detail-title">{{ currentNotification.title }}</h2>
         <div class="detail-meta">

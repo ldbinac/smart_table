@@ -252,7 +252,7 @@ watch(
   <!-- 消息详情弹窗：点击下拉列表中的消息后直接展开查看。
        必须 append-to-body 传送到 body，否则会被 AppHeader 的层叠上下文
        （position: relative; z-index: 100）限制在导航栏区域内，导致内容不可见。 -->
-  <el-dialog
+  <el-dialog destroy-on-close
     v-model="detailVisible"
     :title="t('notification.detailTitle')"
     width="560px"

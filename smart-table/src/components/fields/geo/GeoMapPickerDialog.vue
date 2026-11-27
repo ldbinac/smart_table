@@ -1,5 +1,5 @@
 <template>
-  <el-dialog
+  <el-dialog destroy-on-close
     :model-value="modelValue"
     :title="t('field.geo.mapTitle')"
     width="1300px"

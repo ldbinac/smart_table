@@ -117,7 +117,7 @@
     </div>
 
     <!-- 日志详情对话框 -->
-    <el-dialog v-model="detailVisible" :title="t('logs.detailTitle')" width="800px" append-to-body>
+    <el-dialog destroy-on-close v-model="detailVisible" :title="t('logs.detailTitle')" width="800px" append-to-body>
       <el-descriptions :column="2" border v-if="selectedLog">
         <el-descriptions-item :label="t('logs.userId')">{{
           selectedLog.user_id

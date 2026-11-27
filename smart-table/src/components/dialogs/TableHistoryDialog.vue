@@ -112,7 +112,7 @@
     </div>
 
     <!-- 详情弹窗 -->
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="detailVisible"
       :title="t('recordHistory.table.changeDetail')"
       :width="detailWidth"

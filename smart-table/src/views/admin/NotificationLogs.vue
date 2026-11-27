@@ -103,7 +103,7 @@
     </div>
 
     <!-- 详情抽屉 -->
-    <el-drawer v-model="detailDrawerVisible" :title="t('admin.notificationLogs.detailTitle')" size="500px">
+    <el-drawer destroy-on-close v-model="detailDrawerVisible" :title="t('admin.notificationLogs.detailTitle')" size="500px">
       <el-descriptions :column="1" border>
         <el-descriptions-item :label="t('admin.notificationLogs.labelRecipient')">{{ currentLog?.recipient_user_id }}</el-descriptions-item>
         <el-descriptions-item :label="t('admin.notificationLogs.labelTitle')">{{ currentLog?.title }}</el-descriptions-item>

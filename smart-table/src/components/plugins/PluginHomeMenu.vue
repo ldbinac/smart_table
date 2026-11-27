@@ -81,7 +81,7 @@ function handleClosed(): void {
     </template>
   </el-dropdown>
 
-  <el-dialog
+  <el-dialog destroy-on-close
     v-model="dialogVisible"
     :title="activeTitle"
     width="60%"

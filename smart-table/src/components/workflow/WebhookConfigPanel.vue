@@ -439,7 +439,7 @@ const handleTest = async () => {
       <el-button :disabled="!webhook?.id" @click="handleTest">{{ t('workflow.webhook.testSend') }}</el-button>
     </div>
 
-    <el-dialog v-model="testResultVisible" :title="t('workflow.webhook.testResult')" width="600px">
+    <el-dialog destroy-on-close v-model="testResultVisible" :title="t('workflow.webhook.testResult')" width="600px">
       <pre class="test-result">{{ JSON.stringify(testResult, null, 2) }}</pre>
     </el-dialog>
   </div>

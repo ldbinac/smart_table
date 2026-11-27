@@ -447,7 +447,7 @@ watch(() => props.visible, () => {
 </script>
 
 <template>
-  <el-dialog
+  <el-dialog destroy-on-close
     :model-value="visible"
     @update:model-value="handleClose"
     :title="t('importExcel.title')"

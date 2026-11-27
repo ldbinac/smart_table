@@ -173,7 +173,7 @@ watch(
       </el-button>
     </el-button-group>
 
-    <el-drawer
+    <el-drawer destroy-on-close
       v-model="panelVisible"
       :title="activeTitle"
       size="50%"

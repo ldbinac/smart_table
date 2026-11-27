@@ -120,7 +120,7 @@ function formatDate(date: string): string {
 </script>
 
 <template>
-  <el-dialog
+  <el-dialog destroy-on-close
     v-model="visible"
     :title="t('workflow.list.galleryTitle')"
     width="900px"

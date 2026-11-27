@@ -1778,7 +1778,7 @@ async function handleCopyBase(base: Base, event: Event) {
     </div>
 
     <!-- 创建对话框 -->
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="createDialogVisible"
       :title="t('base.createTitle')"
       width="480px"
@@ -1842,7 +1842,7 @@ async function handleCopyBase(base: Base, event: Event) {
     </el-dialog>
 
     <!-- 编辑对话框 -->
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="editDialogVisible"
       :title="t('base.editTitle')"
       width="480px"
@@ -1906,7 +1906,7 @@ async function handleCopyBase(base: Base, event: Event) {
     </el-dialog>
 
     <!-- 新建选择对话框 -->
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="createChoiceDialogVisible"
       :title="t('base.createTitle')"
       width="560px"
@@ -1957,7 +1957,7 @@ async function handleCopyBase(base: Base, event: Event) {
     />
 
     <!-- 数据表分享信息对话框 -->
-    <el-dialog
+    <el-dialog destroy-on-close
       v-model="shareInfoVisible"
       :title="t('base.shareInfo')"
       width="420px"
