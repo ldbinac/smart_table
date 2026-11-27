@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted, onUnmounted, computed, watch } from "vue";
+import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 import { useBaseStore } from "@/stores";
 import { useAuthStore } from "@/stores/authStore";
@@ -20,6 +21,7 @@ import { formatDateTime, formatRelativeTime } from "@/utils/timezone";
 import type { SupportedLocale } from "@/i18n/types";
 
 const { t, locale } = useI18n();
+const router = useRouter();
 const baseStore = useBaseStore();
 const authStore = useAuthStore();
 const shareStore = useShareStore();
@@ -566,6 +568,7 @@ async function handleCreateBase() {
       if (base) {
         ElMessage.success(t('base.created'));
         closeCreateDialog();
+        await router.push({ name: "Base", params: { id: base.id } });
       } else {
         ElMessage.error(baseStore.error || t('base.createFailed'));
       }

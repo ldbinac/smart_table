@@ -2,9 +2,10 @@
 基础数据路由模块
 处理 Base（工作区/数据库）的 CRUD 操作和成员管理
 """
-from flask import Blueprint, request, g
+from flask import Blueprint, request, g, current_app
 
 from app.services.base_service import BaseService
+from app.services.table_service import TableService
 from app.models.base import MemberRole
 from app.i18n import translate
 from app.utils.decorators import jwt_required, query_rate_limit
@@ -90,7 +91,13 @@ def create_base() -> tuple:
     
     # 创建基础数据
     base = BaseService.create_base(data, user_id)
-    
+
+    # 新建 Base 默认带一张数据表，避免用户进入空工作区后再手动创建
+    try:
+        TableService.create_table(str(base.id), {'name': '数据表'})
+    except Exception:
+        current_app.logger.exception('[bases] 创建默认数据表失败: base=%s', base.id)
+
     return success_response(
         data=base.to_dict(include_stats=True),
         message='base_created_successfully',
