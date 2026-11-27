@@ -82,9 +82,9 @@ def search_users():
         search_pattern = f'%{escaped}%'
         user_query = user_query.filter(
             or_(
-                func.lower(User.name).like(func.lower(search_pattern)),
-                func.lower(User.email).like(func.lower(search_pattern)),
-                func.lower(User.username).like(func.lower(search_pattern))
+                func.lower(User.name).like(func.lower(search_pattern), escape="\\"),
+                func.lower(User.email).like(func.lower(search_pattern), escape="\\"),
+                func.lower(User.username).like(func.lower(search_pattern), escape="\\")
             )
         )
     
