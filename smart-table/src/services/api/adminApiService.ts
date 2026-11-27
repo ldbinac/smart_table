@@ -188,7 +188,13 @@ export const getOperationLogs = async (params: OperationLogListParams): Promise<
 
 export const exportOperationLogs = async (params: OperationLogListParams): Promise<Blob> => {
   return apiClient.raw().get('/admin/operation-logs/export', {
-    params,
+    params: {
+      user_id: params.userId,
+      action: params.action,
+      entity_type: params.entityType,
+      start_date: params.startDate,
+      end_date: params.endDate,
+    },
     responseType: 'blob',
   }).then((response) => response.data as Blob);
 };

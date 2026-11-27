@@ -246,7 +246,11 @@ const fetchLogs = async () => {
     await adminStore.fetchOperationLogs({
       page: currentPage.value,
       pageSize: pageSize.value,
-      ...filters,
+      userId: filters.user_id,
+      action: filters.action,
+      entityType: filters.entity_type,
+      startDate: filters.start_date,
+      endDate: filters.end_date,
     });
   } catch (error) {
     ElMessage.error(t("logs.fetchFailed"));
@@ -284,7 +288,11 @@ const showDetail = (log: any) => {
 const handleExport = async () => {
   try {
     await adminStore.exportOperationLogs({
-      ...filters,
+      userId: filters.user_id,
+      action: filters.action,
+      entityType: filters.entity_type,
+      startDate: filters.start_date,
+      endDate: filters.end_date,
     });
     ElMessage.success(t('admin.logExportSuccess'));
   } catch (error) {
