@@ -5,6 +5,8 @@
 
 import type { NavigationGuardNext, RouteLocationNormalized } from 'vue-router'
 import { useAuthStore } from '@/stores/authStore'
+import { useBaseStore } from '@/stores/baseStore'
+import { useMemberStore } from '@/stores/memberStore'
 import { isRegistrationEnabled } from '@/utils/securityConfig'
 import { t } from '@/i18n'
 
@@ -57,6 +59,22 @@ export const authGuard = async (
   console.log('[authGuard] 认证检查结果:', isAuthenticated)
   
   if (isAuthenticated) {
+    // 进入 Base 前刷新成员与所有者信息，避免会话期间角色变更后仍使用旧权限缓存
+    if (to.path.startsWith('/base/') && to.params.id) {
+      const baseId = String(to.params.id)
+      const baseStore = useBaseStore()
+      const memberStore = useMemberStore()
+      try {
+        await baseStore.fetchBase(baseId)
+      } catch (error) {
+        console.warn('[authGuard] 刷新 Base 信息失败:', error)
+      }
+      try {
+        await memberStore.fetchMembers(baseId)
+      } catch (error) {
+        console.warn('[authGuard] 刷新成员权限失败:', error)
+      }
+    }
     console.log('[authGuard] 认证成功,允许访问')
     next()
   } else {
