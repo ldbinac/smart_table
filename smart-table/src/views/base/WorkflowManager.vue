@@ -14,6 +14,8 @@ import {
 } from "@element-plus/icons-vue";
 import { useWorkflowStore } from "@/stores/workflowStore";
 import { useTableStore } from "@/stores/tableStore";
+import { useBaseStore } from "@/stores/baseStore";
+import { useMemberStore } from "@/stores/memberStore";
 import { apiClient } from "@/api/client";
 import { fieldService } from "@/db/services/fieldService";
 import { formatDateTime } from "@/utils/timezone";
@@ -44,6 +46,8 @@ const baseId = route.params.id as string;
 
 const workflowStore = useWorkflowStore();
 const tableStore = useTableStore();
+const baseStore = useBaseStore();
+const memberStore = useMemberStore();
 
 type TabType = "editor" | "history" | "webhook";
 
@@ -153,6 +157,18 @@ async function init() {
 
   workflowStore.$reset();
   resetDetailState();
+
+  // 直达工作流路由时同样需要初始化 Base 与成员权限，否则无法判断是否可新建
+  try {
+    await baseStore.fetchBase(baseId);
+  } catch (e) {
+    console.warn("[WorkflowManager] fetchBase failed:", e);
+  }
+  try {
+    await memberStore.fetchMembers(baseId);
+  } catch (e) {
+    console.warn("[WorkflowManager] fetchMembers failed:", e);
+  }
 
   await tableStore.loadTables(baseId);
   await workflowStore.loadWorkflows(baseId);
