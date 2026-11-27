@@ -195,7 +195,7 @@ const handleCancel = () => {
 }
 
 const handleSubmit = async () => {
-  if (!formRef.value) return
+  if (!formRef.value || submitting.value) return
 
   await formRef.value.validate(async (valid) => {
     if (!valid) return
@@ -219,6 +219,7 @@ const handleSubmit = async () => {
           username: formData.username
         })
       }
+      emit('update:visible', false)
       emit('success')
     } catch (error) {
       console.error('用户操作失败:', error)
