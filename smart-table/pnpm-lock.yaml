@@ -37,6 +37,15 @@ importers:
       '@opentiny/fluent-editor':
         specifier: ^4.1.2
         version: 4.1.2
+      '@opentiny/tiny-robot':
+        specifier: 1.0.0
+        version: 1.0.0(@opentiny/tiny-robot-kit@1.0.0(vue@3.5.44(typescript@5.9.3)))(dompurify@3.4.17)(markdown-it@15.0.3)(vue@3.5.44(typescript@5.9.3))
+      '@opentiny/tiny-robot-kit':
+        specifier: 1.0.0
+        version: 1.0.0(vue@3.5.44(typescript@5.9.3))
+      '@opentiny/tiny-robot-svgs':
+        specifier: 1.0.0
+        version: 1.0.0(vue@3.5.44(typescript@5.9.3))
       '@visactor/vtable':
         specifier: ^1.26.3
         version: 1.26.5
@@ -58,6 +67,9 @@ importers:
       '@vue-flow/core':
         specifier: ^1.48.2
         version: 1.48.2(vue@3.5.44(typescript@5.9.3))
+      '@vue-flow/minimap':
+        specifier: ^1.5.4
+        version: 1.5.4(@vue-flow/core@1.48.2(vue@3.5.44(typescript@5.9.3)))(vue@3.5.44(typescript@5.9.3))
       '@vueuse/core':
         specifier: ^14.2.1
         version: 14.3.0(vue@3.5.44(typescript@5.9.3))
@@ -88,9 +100,15 @@ importers:
       html2pdf.js:
         specifier: ^0.14.0
         version: 0.14.0
+      jquery:
+        specifier: ^3.7.1
+        version: 3.8.0
       lodash-es:
         specifier: ^4.18.1
         version: 4.18.1
+      markdown-it:
+        specifier: ^15.0.2
+        version: 15.0.3
       pdfjs-dist:
         specifier: ^6.3.289
         version: 6.3.289
@@ -127,6 +145,9 @@ importers:
       vue-codemirror:
         specifier: ^6.1.1
         version: 6.1.1(codemirror@6.0.2)(vue@3.5.44(typescript@5.9.3))
+      vue-draggable-plus:
+        specifier: ^0.6.1
+        version: 0.6.1(@types/sortablejs@1.15.9)
       vue-echarts:
         specifier: ^7.0.3
         version: 7.0.3(@vue/runtime-core@3.5.44)(echarts@6.1.0)(vue@3.5.44(typescript@5.9.3))
@@ -136,9 +157,15 @@ importers:
       vue-pdf-embed:
         specifier: ^2.1.6
         version: 2.1.6(vue@3.5.44(typescript@5.9.3))
+      vue-plugin-hiprint:
+        specifier: ^0.0.60
+        version: 0.0.60
       vue-router:
         specifier: ^4.6.4
         version: 4.6.4(vue@3.5.44(typescript@5.9.3))
+      vue3-grid-layout:
+        specifier: ^1.0.0
+        version: 1.0.0(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)(typescript@5.9.3)
       vxe-table:
         specifier: ^4.18.7
         version: 4.20.7
@@ -152,9 +179,15 @@ importers:
       '@iconify-json/ep':
         specifier: ^1.2.4
         version: 1.2.4
+      '@types/dompurify':
+        specifier: ^3.0.5
+        version: 3.2.0
       '@types/lodash-es':
         specifier: ^4.17.12
         version: 4.17.12
+      '@types/markdown-it':
+        specifier: ^14.2.0
+        version: 14.2.0
       '@types/node':
         specifier: ^24.12.0
         version: 24.13.3
@@ -166,7 +199,7 @@ importers:
         version: 1.15.9
       '@vitejs/plugin-vue':
         specifier: ^6.0.5
-        version: 6.0.8(vite@8.1.5(@types/node@24.13.3)(esbuild@0.28.1)(sass@1.101.7))(vue@3.5.44(typescript@5.9.3))
+        version: 6.0.8(vite@8.1.5(@types/node@24.13.3)(esbuild@0.28.1)(sass@1.101.7)(yaml@2.9.1))(vue@3.5.44(typescript@5.9.3))
       '@vitest/coverage-v8':
         specifier: ^3.2.4
         version: 3.2.7(supports-color@7.2.0)(vitest@3.2.7)
@@ -205,10 +238,10 @@ importers:
         version: 31.1.0(vue@3.5.44(typescript@5.9.3))
       vite:
         specifier: ^8.0.1
-        version: 8.1.5(@types/node@24.13.3)(esbuild@0.28.1)(sass@1.101.7)
+        version: 8.1.5(@types/node@24.13.3)(esbuild@0.28.1)(sass@1.101.7)(yaml@2.9.1)
       vitest:
         specifier: ^3.2.4
-        version: 3.2.7(@types/node@24.13.3)(@vitest/ui@3.2.7)(jsdom@29.1.1)(lightningcss@1.33.0)(sass@1.101.7)(supports-color@7.2.0)
+        version: 3.2.7(@types/node@24.13.3)(@vitest/ui@3.2.7)(jsdom@29.1.1)(lightningcss@1.33.0)(sass@1.101.7)(supports-color@7.2.0)(yaml@2.9.1)
       vue-tsc:
         specifier: ^3.2.5
         version: 3.3.8(typescript@5.9.3)
@@ -275,9 +308,20 @@ packages:
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
 
+  '@better-scroll/core@2.5.0':
+    resolution: {integrity: sha512-+3aKf8T3kUl4Gj1M7NKV3fNFhsrBpTWwHoDClkXVmQ8S3TxMMHf6Kyw6l1zKsg4r+9ukW5lDDkyif7/gY76qXQ==}
+
+  '@better-scroll/shared-utils@2.5.1':
+    resolution: {integrity: sha512-AplkfSjXVYP9LZiD6JsKgmgQJ/mG4uuLmBuwLz8W5OsYc7AYTfN8kw6GqZ5OwCGoXkVhBGyd8NeC4xwYItp0aw==}
+
   '@bramus/specificity@2.4.2':
     resolution: {integrity: sha512-ctxtJ/eA+t+6q2++vj5j7FYX3nRu311q1wfYH3xjlLOsczhlhxAg2FWNUXhpGvAw3BWo1xBcvOV6/YLc2r5FJw==}
     hasBin: true
+
+  '@claviska/jquery-minicolors@2.3.6':
+    resolution: {integrity: sha512-8Ro6D4GCrmOl41+6w4NFhEOpx8vjxwVRI69bulXsFDt49uVRKhLU5TnzEV7AmOJrylkVq+ugnYNMiGHBieeKUQ==}
+    peerDependencies:
+      jquery: '>= 1.7.x'
 
   '@codemirror/autocomplete@6.20.3':
     resolution: {integrity: sha512-tlosUqb+3BbxCxZdu4tKeRghPFC+QM7q4X5YhKV2eCmPG+1r2F3f4AaSz5sCrFqUtX4Jh20VFTKecl16MgiV9g==}
@@ -549,6 +593,79 @@ packages:
   '@iconify/utils@3.1.4':
     resolution: {integrity: sha512-b1S7B1k9ohZ+iNTi2ATxbRYG9fTrJmUT0rc46bvVnNxqNRGW7dyo/vRREwyniI5IRN2RSJHDcm+s3BjWrSAjHw==}
 
+  '@interactjs/actions@1.10.29':
+    resolution: {integrity: sha512-pzXc80W2Kwdkq0hx46+5LeXGrb3h3wdsuJd7BLBYQzP+z+rwLZWXyvxvaZHnClEc/jRhPwm05Nc9+hR+Z69KKg==}
+    peerDependencies:
+      '@interactjs/core': 1.10.29
+      '@interactjs/utils': 1.10.29
+
+  '@interactjs/auto-scroll@1.10.29':
+    resolution: {integrity: sha512-vUTr5Rwomi6pc7Mjyi1s+LnQx/he5PJskN5sGrDPJLTFYm/3RmqeYSFqWedZ3DTzEhJpGbcwxHQqPyToMIO3jg==}
+    peerDependencies:
+      '@interactjs/utils': 1.10.29
+
+  '@interactjs/auto-start@1.10.29':
+    resolution: {integrity: sha512-27z726nfPCZHqL5t86VBz5iB0j5X2XhQZgMfRvGESB1aMvSGF85lRl9C5/JRSC7udJqXygdgphNwSUT5AfdNaw==}
+    peerDependencies:
+      '@interactjs/core': 1.10.29
+      '@interactjs/utils': 1.10.29
+
+  '@interactjs/core@1.10.29':
+    resolution: {integrity: sha512-hWTrLcUxHkJfkjOJj6/ltFuDaPP7pj/jZGJN+bafMLXdnuFzv8gZ0GPzPf7QGATYbqYGHEMnAlnq+J71pObdjQ==}
+    peerDependencies:
+      '@interactjs/utils': 1.10.29
+
+  '@interactjs/dev-tools@1.10.29':
+    resolution: {integrity: sha512-wofzdW+57HEujz3FfFbjtXYVo8md09VAYfbp3ENvpLKkTE/qTECgzwM/7dC9njJzxyzXMkkPdZCRxiwQ9zuIHA==}
+    peerDependencies:
+      '@interactjs/modifiers': 1.10.29
+      '@interactjs/utils': 1.10.29
+
+  '@interactjs/inertia@1.10.29':
+    resolution: {integrity: sha512-sgysyloBZlgBy4XnD8vDSzq1TE1o3uga5wFJ5JtOb+J9/CRBfyDwoAp3qVc6QE0kRaFrIW95f5+8BqVT8ycrbA==}
+    peerDependencies:
+      '@interactjs/core': 1.10.29
+      '@interactjs/modifiers': 1.10.29
+      '@interactjs/utils': 1.10.29
+
+  '@interactjs/interact@1.10.29':
+    resolution: {integrity: sha512-7zfDU+J9Ggvflvf1j/2cwYaVyZCj5SGtnmwAeQSwANo1GzR59L8eMoHeAhYyQXBPMBVinuqpln1yk3ZtkdDFuQ==}
+
+  '@interactjs/interactjs@1.10.29':
+    resolution: {integrity: sha512-rfNSJ2tb2VB0Dsu42b4pEYPMS6Hur/dn6jXRfQ1ecCr1W87r+nFRtdxdS06xBSnuvA0E2nsAWmJNmrkD1CZ+Vw==}
+
+  '@interactjs/modifiers@1.10.29':
+    resolution: {integrity: sha512-rt9ebbcfCeUVkuvRTuHpOvx6m4TQ7rVgxFV+cPgm573VgibeEKlzNVW8elSVAMhS4m/WWtuiJJKLHR9i+o/cnQ==}
+    peerDependencies:
+      '@interactjs/core': 1.10.29
+      '@interactjs/utils': 1.10.29
+
+  '@interactjs/offset@1.10.29':
+    resolution: {integrity: sha512-hyoYWyMhFXov+7QhUhQhl6Ek+I+UZiXyl+xj3NdgQVNixCi496Jn+QT5z+yczBeJTNHwH/qf9bnIr8O34LNs8w==}
+    peerDependencies:
+      '@interactjs/core': 1.10.29
+      '@interactjs/utils': 1.10.29
+
+  '@interactjs/pointer-events@1.10.29':
+    resolution: {integrity: sha512-ND5IBEBPtJKs+RBhvFPVWGNqbZ12vaPhoLn8GlHCAoarVQtOIVJ+zBm2O4/cQApqMN0WHFpsjS1Rb/JgJprXBw==}
+    peerDependencies:
+      '@interactjs/core': 1.10.29
+      '@interactjs/utils': 1.10.29
+
+  '@interactjs/reflow@1.10.29':
+    resolution: {integrity: sha512-bL+ORoOG9a/lTJQNtIzxD4MlhouQu/nVPUDBQW/AYcgKn4tcX0F3rNQAAya0h66kC/ceY7E5wN9Kfm/RU89PmQ==}
+    peerDependencies:
+      '@interactjs/core': 1.10.29
+      '@interactjs/utils': 1.10.29
+
+  '@interactjs/snappers@1.10.29':
+    resolution: {integrity: sha512-mWlOGgYutS7CZdkv/Bm4p1zRtr4CK6LbzSAVd44azesahpgK5zL40mJKSNRS3wXDLDJtnJ1Q2RkfXZf/U7HX2w==}
+    peerDependencies:
+      '@interactjs/utils': 1.10.29
+
+  '@interactjs/utils@1.10.29':
+    resolution: {integrity: sha512-yXhzRPhtT8L7rd0UqGstbfbWMtreQp1HAJJsGi1DG0R/JrCdEsUvHOU0NdjNfxHrev3w8zYsvPcUJ31DhTqO5A==}
+
   '@intlify/core-base@11.4.16':
     resolution: {integrity: sha512-xB8nMdMRLNx7b0zPvrHy0+N9uq9Vfi1aUxHqWgn2e2/TbjCKy8HfoFpnUXXxVP8I0p1ccd6LFSC3XsFjZ3vweA==}
     engines: {node: '>= 22'}
@@ -705,8 +822,653 @@ packages:
   '@one-ini/wasm@0.1.1':
     resolution: {integrity: sha512-XuySG1E38YScSJoMlqovLru4KTUNSjgVTIjyh7qMX6aNN5HY5Ct5LhRJdxO79JtTzKfzV/bnWpz+zquYrISsvw==}
 
+  '@opentiny/fluent-editor@3.25.12':
+    resolution: {integrity: sha512-bEjt1AaiH2kkaSmL0tt67AJlXXVlhkl76DLH8FdoobgWE0NLgWtngmZerWlX+Mr/5/pw4ue733eaxP34IIvo1g==}
+
   '@opentiny/fluent-editor@4.1.2':
     resolution: {integrity: sha512-Qn1kjW1HMdisxn6w+SgWl+VYbJ4cSJoiXDHy3ph0j+MS6xAVU/GN0tQS9BeouanzULzNIIc+j/puBKaP2Dvd1A==}
+
+  '@opentiny/tiny-robot-kit@1.0.0':
+    resolution: {integrity: sha512-2zKFMu8n1DwEageIuDVml0SCio12aZPfheQFNHF3eehyF+bEhztsQp+MLfyX5Ff6Op7vfsZQignGQ1A0yR674Q==}
+    peerDependencies:
+      vue: '>=3.0.0'
+
+  '@opentiny/tiny-robot-svgs@1.0.0':
+    resolution: {integrity: sha512-8sksucUMD+HGzfTaAnvVK8m91Qc9vz4slbJLLcJ60slBWNRdNs/h9+fpVkVP/zTdyKAnfifFgU5TD0GFXBoKJw==}
+    peerDependencies:
+      vue: '>=3.0.0'
+
+  '@opentiny/tiny-robot@1.0.0':
+    resolution: {integrity: sha512-NW9VvvfWfaNWeQe21KcSJ6AbyBT7kO2Y/K2XvnSjSu5mWSHHGScPnNOvIxnuEq1Sdo3dtc7fU5WHnb/dcmuUtA==}
+    peerDependencies:
+      '@opentiny/tiny-robot-kit': ^1.0.0
+      dompurify: ^3.4.17
+      markdown-it: ^14.1.0
+      vue: ^3.3.11
+
+  '@opentiny/utils@3.32.0':
+    resolution: {integrity: sha512-i6ek+ZSWJnRW8wwGVfub9fOJV8NpNWKnx2iEbMU7UcReZZICs6kf5UD6nIOCZzWigFcyG0gV7qH2F3p19xDe8g==}
+
+  '@opentiny/vue-action-menu@3.32.0':
+    resolution: {integrity: sha512-a/7BJ7KLDDA4hYiREoslrWC19mFes2jKk07ZZNk7D5WLPv/HUeVcZOt5shBspo3Pt+6FWkH2nsrA9fhTvRgDHw==}
+
+  '@opentiny/vue-action-sheet@3.32.0':
+    resolution: {integrity: sha512-FGEA12TSGIzfHt94nZvr8QI/urfo+0j0RBCF0hMor2yCfzjbK52j3BIC3YFXaBkrdBdHIUHPp34CYNQPS8VL+g==}
+
+  '@opentiny/vue-alert@3.32.0':
+    resolution: {integrity: sha512-9NdwfRcgy9Vgg06B+0zB70+OFN6njO/LXAmprzHK4t7gWdkmpt4SjpoYXkU1MaD9ueye7Upg8I/LYIN3Tq+q4w==}
+
+  '@opentiny/vue-amount@3.32.0':
+    resolution: {integrity: sha512-+ypHMusOs6yxfUifaexND6KAVZY0hRG+JCPrDlva9/GqULW0tAXjEQ/itgZbWEoMgWIrxFipIXcBjYow9xd9vw==}
+
+  '@opentiny/vue-anchor@3.32.0':
+    resolution: {integrity: sha512-s/pkRwHFNvLgAY74u85sZ0TFTMvG+784e+n+8tbOYXjGuGidHAoFmJFRYYQ0JvSKdPCSMKrkg2uoraSAIJSVLQ==}
+
+  '@opentiny/vue-area@3.32.0':
+    resolution: {integrity: sha512-Gr4B145whdmQ3W44oaFK2FIRJci/eGby4xk3qBwx7CzfwUgCHIgQitPFpxi8VSDqoKP4NZ4pPU4U6j5ur5/K3A==}
+
+  '@opentiny/vue-async-flowchart@3.32.0':
+    resolution: {integrity: sha512-llLmObczST08tSGEQIflaD4pC5z8W4zK7K6sgOlRl7cPj03XSKJC/nEy6nFM+/HTn0REipH8yvN27wEqqH0q2A==}
+
+  '@opentiny/vue-autocomplete@3.32.0':
+    resolution: {integrity: sha512-7res6Pe76ilC9Oljjbsskta5hTWvBguCKhuvRBM0ljOnx10TSmMdDXIu2Yhp3q/IO8AcbTVRnztj9VfXGdE5Hw==}
+
+  '@opentiny/vue-badge@3.32.0':
+    resolution: {integrity: sha512-xtgKxwJrhpNynJx7JroHO1seiCcxNY479keEQgAqeSZvoD67ANhgcJLVHW4hc8ddtuATlLG2Zqtd69WhYaLmJg==}
+
+  '@opentiny/vue-base-select@3.32.0':
+    resolution: {integrity: sha512-BMAN6qZqPDRvogFGUNEd6qst2qFTYQh4b1bxQ1nNLALnk3e4KMLN6RJz2gc9Dz5Msu04MlUXs6bUxuutsNNm/A==}
+
+  '@opentiny/vue-breadcrumb-item@3.32.0':
+    resolution: {integrity: sha512-4ionKeEZgM7eGkFf+iFixSYtKXW4ihq8gGK6/n7fwKnwQ17ViR1y8JbpTgSSwKwzOhYDKxi9f1qN4XfmJUQU0A==}
+
+  '@opentiny/vue-breadcrumb@3.32.0':
+    resolution: {integrity: sha512-tvb6xluF47IVngLoSdac0IgEdsdfAhPNxld382vMNUNwNOpN7Evy6ZCjCNcOu2LwQi1QIL+M3OjgRvwC0uzBWw==}
+
+  '@opentiny/vue-bulletin-board@3.32.0':
+    resolution: {integrity: sha512-569ag1DNhqPEC4Pr96X5n8xwHVMXMNWA2I5DPkeqv9UGr6Ybt+kna3oBWZUXROneoOn3qQi0tN1t/DsUu1127g==}
+
+  '@opentiny/vue-button-group@3.32.0':
+    resolution: {integrity: sha512-GIdt/8V+kh2XUH0CACRV9bT0CH+4sOuDmzfqtksSiwE8+NrkMXe8ndi/Z+GjJ7t5sXPtzDNxTIjA/25I7UacMQ==}
+
+  '@opentiny/vue-button@3.32.0':
+    resolution: {integrity: sha512-2qTVfl5J+tzOVQfE6HYouFqI4n7i48f4PaBTNENGFcIB/+ywZWDsTFUuFnxduQnAyTHySh7f+WaMG5zH0M1k0g==}
+
+  '@opentiny/vue-calendar-bar@3.32.0':
+    resolution: {integrity: sha512-dkEbTa8vFnp+zzoi4wxwj/E+RRzTM1KqwbbOphPv5cmSH9AyPeble+z1Fw/RhRCMxw5ET9xI8ovOCiqIEacPZw==}
+
+  '@opentiny/vue-calendar-view@3.32.0':
+    resolution: {integrity: sha512-RtDO5MbMQfSYLcd4xOr3pC++iG6XZ3ja+x0vAPxxrHFRbxtxdlBANwvp1TzASqFMRImR8qXwIMAnQfZ+t8mDlQ==}
+
+  '@opentiny/vue-calendar@3.32.0':
+    resolution: {integrity: sha512-uezacBC5nb7hmdKtEKZUphK7IRBeZpHsFeRFnoZV71xhZLq+GO7ZXW8m64T0U7BuzDDVDZJeaf0jQVIBJ3RfTg==}
+
+  '@opentiny/vue-card-group@3.32.0':
+    resolution: {integrity: sha512-80ooYmLSvxvlfWq7M48mMWR4OSALqzrAghDMdkABgSM9yqfQ5jMPewwzbBtUaA+jcMHM2wp+YXYs0ZaAbRxvwQ==}
+
+  '@opentiny/vue-card-template@3.32.0':
+    resolution: {integrity: sha512-m20RcXcjQ2W5XEsTuYTFd0upFClGZDoe0PAO8FbUxcxcD+MxjniYAZrC/8wtmyaVLvj+j8dhcKhKGuQhoWyttg==}
+
+  '@opentiny/vue-card@3.32.0':
+    resolution: {integrity: sha512-Uv9Nz7o1sELm74c25F4KTxUBELIIgnH0myj3t2ilpxRsVHu6TaO3PPA/chX3m0JguTDOraasm0wKgPTScO5Z2Q==}
+
+  '@opentiny/vue-carousel-item@3.32.0':
+    resolution: {integrity: sha512-Lkj4nZyvOOVOIu/DyOBLkUni5k0RIzhjyuviLaE8mcAFM3H7CqpVeWg0fqJISIuXnop6nH0cY8iVTPQeLASTKQ==}
+
+  '@opentiny/vue-carousel@3.32.0':
+    resolution: {integrity: sha512-+poWqKJPrM45XLd2wuHPXTumRBt+trqmAhDC1dupvvplw53BTQhKkliolDd+fFjHO9/E3dwMUnmZlFwqWLelAQ==}
+
+  '@opentiny/vue-cascader-menu@3.32.0':
+    resolution: {integrity: sha512-CVv91+PWzdj8I1R3uKtTTBwVl6LKcEAIfoVwnitwsBtdyAa0a1Rwz75YHJSKdMAL9U1uCwQy5EfeLxxZ7Llltw==}
+
+  '@opentiny/vue-cascader-mobile@3.32.0':
+    resolution: {integrity: sha512-YE2FDSmaCLiG9On7VkwPVV9nOIONI+n89DMp4hdBZXJk5RUng54L0rsuuEAqqSxJUtkhL+Bbjhf7VWnI+1uzIw==}
+
+  '@opentiny/vue-cascader-node@3.32.0':
+    resolution: {integrity: sha512-mJ1Dd9jPZyoXA0fpNNRg2S+0C3Xne3NrzaCNhvlqWz+aEaT3sp3325qnv83qHBKg/isWnEZMuMix3riA2ylLSw==}
+
+  '@opentiny/vue-cascader-panel@3.32.0':
+    resolution: {integrity: sha512-2e3z5e5yCkyq9a36/+oDz595WI4NWOAqsXgzBRNH/Tz7wBuVx2dvxkkKkzJO+9Oo3qNDbq/VoSxrEPpuAq8qGw==}
+
+  '@opentiny/vue-cascader-select@3.32.0':
+    resolution: {integrity: sha512-t4ELojwnrJk1M1jI5kFYrwXTivbjMBmTGyQra4urS7yKXzzFz0/hS9IxiDtnyqRkJJZWdxyrwwTpWeQzjF7tlw==}
+
+  '@opentiny/vue-cascader-view@3.32.0':
+    resolution: {integrity: sha512-O77qtHeHi2wm/LC6tsKXcUf6mmWTyDQuAEk1G3N7FptKw8G4gh+xL257bvEWgdvHuQXAxWbneqhqkZFEfyuYdA==}
+
+  '@opentiny/vue-cascader@3.32.0':
+    resolution: {integrity: sha512-UOxX2DdZlGliKecwfxs3WsSjMjYJdLFL087kdXJFl5dQd7/G2GxPsiz1Q9VVV9dxAytfOhVhljuWs1c/1pFikA==}
+
+  '@opentiny/vue-cell@3.32.0':
+    resolution: {integrity: sha512-8Iw0VZEHA5HS0wlBQ7nA4EkCRmdEAI4oDfwVih7MFL4Mo/sHEMnAqTy2pJHldi4YiGUmGJ8+ypW9ObV79hx/xw==}
+
+  '@opentiny/vue-checkbox-button@3.32.0':
+    resolution: {integrity: sha512-Na4HEFA3Q0Gc1DFajGLEHV0+6udI3EQTBwE7sOKf2XLu5oCzkzVKQ6y7jVNKjqlcH5d/eYLRVV+9y5OOE1jxoQ==}
+
+  '@opentiny/vue-checkbox-group@3.32.0':
+    resolution: {integrity: sha512-7VfWGKMVIXG54DveaM2DsK5VEq3e22pbporHUR1DsyHXTadCKS6p5Bwu2h/PavrFmFXnN5L9coFVz3ZrgYC/Ag==}
+
+  '@opentiny/vue-checkbox@3.32.0':
+    resolution: {integrity: sha512-yC+tEFjRdQGunUnUpLU7uH4GrDmrYcdcX8CLZg+OmVvsKI3Lc+aq3wYMeRcvdMglnFPBgR4uIqzPO2oAMos+Fw==}
+
+  '@opentiny/vue-col@3.32.0':
+    resolution: {integrity: sha512-dHnckO8NxLLrYHnW9BsXr3QTdyeysqRmo+NW9C0XgwzHNhwO0uHQlm17V/xeJlBzdG9497axTL3sF25+HpMOHQ==}
+
+  '@opentiny/vue-collapse-item@3.32.0':
+    resolution: {integrity: sha512-3dJsqC8pR3+M0Rm8xZLmud5p1MZBVu81tuyQj8QbKJsz2na0lpRtBpEDGtTBmjTLG86azBcgeQIbEE513U++Qg==}
+
+  '@opentiny/vue-collapse-transition@3.32.0':
+    resolution: {integrity: sha512-HJsdXl6OePSAAG2xdewpOhLXKdndb0D/ki/0vfvRvl3T+goDbkqR/NkvOqqtwXkyqkBb/Ue5l38al8lZOXFeEQ==}
+
+  '@opentiny/vue-collapse@3.32.0':
+    resolution: {integrity: sha512-b709Sqdf+r6WvWelWMs8OcRnMX4MEDetq8BJZoKe2vevywbgoF3LRzhKAO5Ei0uTJ9GqvcWfh9Q8Ar9P/FX46Q==}
+
+  '@opentiny/vue-color-picker@3.32.0':
+    resolution: {integrity: sha512-QuB8idvvnLRyQuHZekWYRj1amt9elR3nfBNlZz7Hg0O22gJgrjFUUvol4HQanIdGXu+1hhYs+PzH3Feq+9TFAA==}
+
+  '@opentiny/vue-color-select-panel@3.32.0':
+    resolution: {integrity: sha512-3tJ3rDO88R7d+2vi+OyJ4Ia5J8ph1dxKYLNg0PA4CJXpSgQPZYQ1NdtBMNgwVUEMNn6POVfV8xSCU1rTTVcLfQ==}
+
+  '@opentiny/vue-column-list-group@3.32.0':
+    resolution: {integrity: sha512-TnX7s9ViV7KBJB78coqFlXMe3DSGus5vVMSyCyFgkoEIRUkhxbMfsa23RYRL5P5c56hfFCDRollsuOWgCvBwsA==}
+
+  '@opentiny/vue-column-list-item@3.32.0':
+    resolution: {integrity: sha512-G6lmyCguVBlIU0XQ5hDjTsOsFC+CFJkTjF3dOHZKNKQ5L88dHTAGTeadERm8grKZaKDyyeV6Q7lctnldCKcwXQ==}
+
+  '@opentiny/vue-common@3.32.0':
+    resolution: {integrity: sha512-CzE+J5KDtlgh1m3eo5cDqiLvyxnia3ZzXE0PitaeuVCzdBVwiW6zv7A4wUi9eoZ7eRB5fx04lF6fMs1Qf7zgNg==}
+
+  '@opentiny/vue-company@3.32.0':
+    resolution: {integrity: sha512-4DUUXuFhqish3DrLlbZ79i4gMpHhv+FxTpFSaWK2tMBYrnjx7LuNb3kFlo+9f5eumDL/TDNqgK2A3ouyj93K7Q==}
+
+  '@opentiny/vue-config-provider@3.32.0':
+    resolution: {integrity: sha512-h1ALgBW2BQfjX3olR378PRhDk+z1HjfAPbgTXQkko2d1j4Iiu1faYc619/ZT3fD4RRl9pKZCbmf7jPhrDs+/cQ==}
+
+  '@opentiny/vue-container@3.32.0':
+    resolution: {integrity: sha512-vmNrAc/4kznGkIYD178PS3GF0ZFvEqw0NZScMgnN7trxwNq2Dhx7t9khDVO9AJMTIp7nJZxpQPt4KDQ3jskgQQ==}
+
+  '@opentiny/vue-country@3.32.0':
+    resolution: {integrity: sha512-23I7yLAKGSgo+QDeeGzPAp1RnhTEIrnwuTSwSKIN6mLLFD4H24NdnQitKaK7bL4MvAfRwDOSfI//r6KLrv9dug==}
+
+  '@opentiny/vue-crop@3.32.0':
+    resolution: {integrity: sha512-4lxeBEJtCC8n8sZTNYislogOZlY2TEhywO80ZPdtbNK+EGBvmW2SfLeuNlaNb+YTO4AE5BoSmXQrK2WBThHh5A==}
+
+  '@opentiny/vue-currency@3.32.0':
+    resolution: {integrity: sha512-IiOKtLYvAdzRhzndnGK+gLdujZWY5M0Wrur7gYbtn3/xHWSbIL3fJqv9/vFkRcYx2WuB/2gpxoM4g9RlKm+7Eg==}
+
+  '@opentiny/vue-date-panel@3.32.0':
+    resolution: {integrity: sha512-nHOlPjGYJX/gW2vbm6GQlVGnnyFMzpNXl01JqncfkO9XqsmsQAFyEg5lv0XyGWuMQxWNJoIoaC1gEntSDAQieQ==}
+
+  '@opentiny/vue-date-picker-mobile-first@3.32.0':
+    resolution: {integrity: sha512-0/dPWoS0KWf0F5DhWj0he0bDdZs6OnjR6QEOj/6/Ot1LXBBzRhXskc2l7LTJ/eWzfTBdn+Ix+pzQ/ocLkyZwiA==}
+
+  '@opentiny/vue-date-picker@3.32.0':
+    resolution: {integrity: sha512-r9uCcLH3TnTx6qQsALcDmhJsWGQYlsEmrddsnu0bniw5BXwumBy+dJPBPY/E4WGJDm7/onxIys6dBdP0TGQTmg==}
+
+  '@opentiny/vue-date-range@3.32.0':
+    resolution: {integrity: sha512-nIr55e2NsP8LoRRdWGpIVgw1hWb3+yZML2vKdijxckYgZqVdkAHyCKGpWK6W9W23ws+qSljIIF8ivHUVLuTJIw==}
+
+  '@opentiny/vue-date-table@3.32.0':
+    resolution: {integrity: sha512-a8vN2UHhlL0ZWyrjfb1/mL9RgAra++MHOj9iUaZUzbdymYNgnxRFZanN1wFSUlCOUdwg3buqov1ltfUQjVK0ww==}
+
+  '@opentiny/vue-dept@3.32.0':
+    resolution: {integrity: sha512-HcRPvnjP7XxJF+QkcwlPTQM8q0BRwzDG4ZcgDAQ0s8Y456v/FPtWT5m/G7hk2xrsap69jGwNZT6mJgoY/pHwXg==}
+
+  '@opentiny/vue-dialog-box@3.32.0':
+    resolution: {integrity: sha512-ZqkqGbHRZTBYLUtDKD4ZraScSoUBNfnT8dbjINOkI7eqcyfdoYxnO4jUULz4Iq6gC18451/82NtfjCae6qyjag==}
+
+  '@opentiny/vue-dialog-select@3.32.0':
+    resolution: {integrity: sha512-5ttRLxYXqAFRYXk8DvuNdPI6Btjs/ldZkOQPoGHVwBRopbOEEUa8xu8Ggqs5qKAGUKO6kapzTt0Ta77nuLGzgA==}
+
+  '@opentiny/vue-directive@3.32.0':
+    resolution: {integrity: sha512-zkVXCShCLMsBhUwNRXJ6ddp0572bMRJ4h6GukZp2efTqFSfaMrUYQfqFsl9WZYBRsjEPGY4BQr9iyA+hkw18Lw==}
+
+  '@opentiny/vue-divider@3.32.0':
+    resolution: {integrity: sha512-VtERMNDtkpQr74jFB9V6oJ0v5C7+LZ6r0NNOhSDZph6b5+AB+gjOd0Q2o6Ea7YOVy989gkxeby/T4a0owJiQAw==}
+
+  '@opentiny/vue-drawer@3.32.0':
+    resolution: {integrity: sha512-YE352vqzxDIMFwgEZafUdV7ENcxyz0g9ug8MRP8TK387gv3Eq6/Uo1WU/ET2jZISmZrRmKp9MjNYsycUyWNqsw==}
+
+  '@opentiny/vue-drop-roles@3.32.0':
+    resolution: {integrity: sha512-usWTwiF05GkRgzSBPGTeMMeD3cr1rk3MoqaSd2nuQK7ZVENlllxlCEWk3pCmDxxdPOhmA+QqczpftiyQARKG7w==}
+
+  '@opentiny/vue-drop-times@3.32.0':
+    resolution: {integrity: sha512-5HmXvds2ta/WmRPmd0AV0t84lHPU1c5Y69SmhYc+b9Uz43XEGRbKN3cpo3ADb+pt5HdB0ijnS9KQP2//d3mkwA==}
+
+  '@opentiny/vue-dropdown-item@3.32.0':
+    resolution: {integrity: sha512-6KWjHRaaji72KWuH9XrqWjP5Kuk8uQw9KQAJqKftNoUkR527q3x+R4rXwyD/FOqv/o5OLLxlbg8DyB+Ou+mDHA==}
+
+  '@opentiny/vue-dropdown-menu@3.32.0':
+    resolution: {integrity: sha512-TdxVdojVN2UcwiSvp3nDrfreZj24y4y5eshl4oHKJ5E2iAwCfI9b6BzN4PirvZ1CKP5oSD93zx4OMFYbvNA0pg==}
+
+  '@opentiny/vue-dropdown@3.32.0':
+    resolution: {integrity: sha512-9EinwDLN11AUfDn3E7oksOYj7qnO886/m9psw9j1xanGfID01LR9U3hm/auz+48RjbvxMuHxmz8SaqiN/cNClw==}
+
+  '@opentiny/vue-dynamic-scroller-item@3.32.0':
+    resolution: {integrity: sha512-DPhNZFsoiCX1C098AR13hGJR0ddkEC+iItzeCro5eZKHBxF77bonm1yOv8Harm6HxSjRhokvGqPrkB/Pbnqo7Q==}
+
+  '@opentiny/vue-dynamic-scroller@3.32.0':
+    resolution: {integrity: sha512-MFybmTghfvkyU4VlYm4D4XmSJgBtEyjHsK0u00bk2QI7JTkJflQZvI41xNl6/frofjEU3QG4OTetMM9S9WwI3A==}
+
+  '@opentiny/vue-espace@3.32.0':
+    resolution: {integrity: sha512-ARrnfKyej6lSfqj/UUFAGjUd/CioS/EYqPijBdydU96IAHaTNuTq9p2mdr+lx36zRTAcvNwMsDbGsVVPrFPKHg==}
+
+  '@opentiny/vue-exception@3.32.0':
+    resolution: {integrity: sha512-azyCzzEjEEKdDr/O++xFtyWxIf+adBfjY99VXLmrISK2/rYORX8kDJzqY4zNQHREY5yaPUzsnJ8YRtuhdPOpFQ==}
+
+  '@opentiny/vue-fall-menu@3.32.0':
+    resolution: {integrity: sha512-DBnzEO/cdl6godQymJQYPAXKqnFxKqNnwN+Rx+CjXQdRi+syBHlHKUCs+RZMuZE6LSHXWkzakLYKUGNe4Yo5iA==}
+
+  '@opentiny/vue-file-upload@3.32.0':
+    resolution: {integrity: sha512-HbDllehy6tVO/8ZuBOzbwg0MuADaNAZazAR90OcBgYaz/G7aiWMQTX/SSAOslxqVOUNl1AgkNtqzE5BGeIqtJg==}
+
+  '@opentiny/vue-filter-bar@3.32.0':
+    resolution: {integrity: sha512-IyDAmChFsn/S+15/tlfJU4G7jkft2pOz8IhkZC72SU8m9/Vrkq1WItATqh+FmAAkexVHiIOQQdnfZxNHDpgD5g==}
+
+  '@opentiny/vue-filter-box@3.32.0':
+    resolution: {integrity: sha512-1sEtZWR+4rcnxSpcL9U6LaV5cqBEk/zX+BW9pLORyF6lNg4RBlLJQG8UlxU3/IBKbKnWSpBC+tcpmLRaETNg2Q==}
+
+  '@opentiny/vue-filter-panel@3.32.0':
+    resolution: {integrity: sha512-CQXgg9qXXO1xHo3Q+T16HuZc+SuxRzriM8n2RevOLifRKNaUvk9l5T6xqsO3vVuJEew7FhNyQNjOMexOTxwxNA==}
+
+  '@opentiny/vue-filter@3.32.0':
+    resolution: {integrity: sha512-LtdoGX6Biru6YxtkUNJ2SIpISYsS9Cmw2SiQqik+pP1DPXz2DYsuoO8jHNxL/IwsQAov3JJmuQN36Kaxb2NgSA==}
+
+  '@opentiny/vue-float-button@3.32.0':
+    resolution: {integrity: sha512-kSISkW4358bqvvjJ9C935NHdCu1PZwmMMSlFhI7q6SqiGs++4H8U1hy/qYYuZPvARJIsQnFAy6NftmZCnQeMWg==}
+
+  '@opentiny/vue-floatbar@3.32.0':
+    resolution: {integrity: sha512-QkJcgUB4tg7Pk10MXIYyh7FXy+1QOI450FBRU6QIaLY497b6wCd3q58ts5ujKDJd926Fo74/YB+JHhvmAMI5aA==}
+
+  '@opentiny/vue-floating-button@3.32.0':
+    resolution: {integrity: sha512-R8ZNgNLkrjrvjarjFDauA8aVN4hIQM9zcn32ts+hJRY3pfOB4zbkz8nCh8D4A5qmNeDWV9PdcGrR4o0GBm1zUQ==}
+
+  '@opentiny/vue-flowchart@3.32.0':
+    resolution: {integrity: sha512-Pyow3wXwXB08VM1jl2AqQpjF2+Upq7qRivN6BujMr8lWsfHf5YoGViiCutivrevG7p3sDEmz0F8gQ9yOH2TZCA==}
+
+  '@opentiny/vue-fluent-editor@3.32.0':
+    resolution: {integrity: sha512-U8rhRRJgGAZ1+ChuQSTIbgpPOg/kwVdQO4vpOGsnHyEQI1J7StmQRdVXkLYm1AyvGqbaOYTCWDsIY+DLKVZhYA==}
+
+  '@opentiny/vue-form-item@3.32.0':
+    resolution: {integrity: sha512-6CZdY4o+3qIgjcAp3MRrvlSbXBzHp5hyusGW3C9FWdL3Ft2CB+SABQxsX8PN77biycgT46Vio/sLQJg20b4uHQ==}
+
+  '@opentiny/vue-form@3.32.0':
+    resolution: {integrity: sha512-saHYdZS1xWrm+Xa0MDRf3pJXGuQALPu3Wz89PhtQnHjj9/vGO/+WmtRsJ8zXWLz4caypVav5pcCwiHIk8/n3WA==}
+
+  '@opentiny/vue-fullscreen@3.32.0':
+    resolution: {integrity: sha512-Mmm1Qt03iHs4QlDARgpV/l2PTlfPrpfTBuPorwg19LWmlm/ycayuk6gHxloDk9wh8O6vdE01WblXzONhoMbXyA==}
+
+  '@opentiny/vue-grid-column@3.32.0':
+    resolution: {integrity: sha512-efPXUqjrvdFe4IOWgzEkIgzkS6wm6cLJGq+qxZ8C7WkrNoowZCHzjbhlaZkuaBNC1CYPOOot6sB9T+Hh3Devcw==}
+
+  '@opentiny/vue-grid-manager@3.32.0':
+    resolution: {integrity: sha512-mwal9SjkzRalYsXbGGAbj+j0WwBEoRdbtrPSdRdVy6Y6kWirW4OJxu53126uTzbFb3ItGmSSP6MdZWJ6gglggw==}
+
+  '@opentiny/vue-grid-select@3.32.0':
+    resolution: {integrity: sha512-/SuOzrLtZLvg1HLsH1Aaafej9oLZ/CSHLdzGvQaL9qpNfbcReN44CBokXgnRMSCS80v5hbaVBnYxjckQSG6NFQ==}
+
+  '@opentiny/vue-grid-toolbar@3.32.0':
+    resolution: {integrity: sha512-KEyuPKC9m99kRzJKwAP70n2Q6H52ZO1Ov33L04fiqSf93fq9zxTGngySyhykaWjEeo3j95BKOp6xNupWSeLWlA==}
+
+  '@opentiny/vue-grid@3.32.0':
+    resolution: {integrity: sha512-qRcF2D7C7oOAjsaqYCpIO6NqrlfoJ/nACNPi5Eok319liHgcL1hUdwsRIC+Jf4JPmIXghwmcIXQQ4MjfuVAbsQ==}
+
+  '@opentiny/vue-guide@3.32.0':
+    resolution: {integrity: sha512-w7uDaFimiuJgSTzBQ28cWxTee7SKtUzbYRFeBhivLlHjW9l57XcPqSg6dFUkrNfiv4dLUk9FwrzjPq4S9aDTpg==}
+
+  '@opentiny/vue-hooks@3.32.0':
+    resolution: {integrity: sha512-HcI+Y1LjQI8ovdH9cpq4WPgJ6AvSe5W+pyQoHEeRsb0GLA/aS6P5Ke6IWMoHAgugJCQN7zUIFVgtwGOjudsNtQ==}
+
+  '@opentiny/vue-hrapprover@3.32.0':
+    resolution: {integrity: sha512-ixE18+46cOEf3qriXF3tma7ulyieB1jc11/VlBZEpTpn7GOqZ13CFquEDa/Ru8stWjWcFeZXM5g0e1zZqUBZ5A==}
+
+  '@opentiny/vue-icon@3.32.0':
+    resolution: {integrity: sha512-yo4WT7bA/Kwe+eFnsN3Q3vvcvpaoni99ld27h7J/JSpAnDoHjawkdbMgWX4jodShKlAKH/WcH0bq90rWjPl8dg==}
+
+  '@opentiny/vue-image-viewer@3.32.0':
+    resolution: {integrity: sha512-FIg7SxEodCe8nN1Sid0NxsVxFCSmZhqQsEZUccioOYo7Kz+5aszqrSFwCZkN423rfg22N7MiyEv5NStfkORjIA==}
+
+  '@opentiny/vue-image@3.32.0':
+    resolution: {integrity: sha512-9plso9US6SIYalfONOLZxyZHcvutOlwgREwdAR8j3G9+WNQT46bDBsJKlIGRs5sPxiQTDah4SoyAJu+axckJUQ==}
+
+  '@opentiny/vue-input@3.32.0':
+    resolution: {integrity: sha512-D4MdHfSKKZASdKpDZeoB6oUX+hwKVPhq8KA29FereL9gTPZyBOC5Aizh3lrXeOrv8xJtbNgwKNeuJBaO+Jr90w==}
+
+  '@opentiny/vue-ip-address@3.32.0':
+    resolution: {integrity: sha512-aY0gP5qSlel7OQ86sue8gIoFdltAQ+j/AouleFQGAzD9WX6Hz2YNfvJ5qjPaXesIuDHtfol7Zr3iqWZCRjUQTA==}
+
+  '@opentiny/vue-layout@3.32.0':
+    resolution: {integrity: sha512-V6wuvNPeb5ZMVmw1v3V/ff6yxaQDFgE3MucoG6wT3Rt4HWmSrGMYUSbOTx+uXGBIrudAL41GFUomAVlyrCAWzw==}
+
+  '@opentiny/vue-link-menu@3.32.0':
+    resolution: {integrity: sha512-1ehcUrtyicDafr9fFoxIt+HhHYEzWl+x6gXHcBJxpaPk0aRryVPKMSP/Pa5tRZppL2UyH9PDl1WQuqN2aPVQsQ==}
+
+  '@opentiny/vue-link@3.32.0':
+    resolution: {integrity: sha512-g+WTWIxx8YvMc4HkmlT0G2QDKumjbQ0IsHYIEaLwQRAetkOGrZZiXU3pWhGJKBHCd+SNKJqqfudoqrjCqwjD1Q==}
+
+  '@opentiny/vue-load-list@3.32.0':
+    resolution: {integrity: sha512-RVB4TiKM65+CMYVLVX/KRbYcejDHI8FFbfRJsp3j18JuJcDQt26Rb672Bdk0N9cxWsmp4ZWYLiRC5m8MTuTpHw==}
+
+  '@opentiny/vue-loading@3.32.0':
+    resolution: {integrity: sha512-2Au7HXt54r8Hc/xPXBI8KgFvfKHl+Xd65s3+/mam6EXh5tTqPoCckJTk5yprwrolQT2ByMVvCbkjANUvJaHwKg==}
+
+  '@opentiny/vue-locale@3.32.0':
+    resolution: {integrity: sha512-TyeEMfyucoTDtFDfC8V5STh/Tjt2gGqd8lSTTfTYkCQAdYDb1kuUwSmTvXRRpx/eUPaDbQwf70i3Akrtr9JUXA==}
+
+  '@opentiny/vue-locales@3.32.0':
+    resolution: {integrity: sha512-g7uCqKi6ynJo3wdJtIvQbZneuyA5CLT4XTSLabc9MFalF6UZ0zJHs0qAakc57ZW8ozseDDxu6112W6NaqB7cnA==}
+
+  '@opentiny/vue-logon-user@3.32.0':
+    resolution: {integrity: sha512-K6R13Ceu6FJ36Mu4JLKYLsBB4mx6KmsozcyF4vOOimbZDBt75b6CNdqgqUEE8zgLJg5XAZuGd20ED8SXnf11Hw==}
+
+  '@opentiny/vue-logout@3.32.0':
+    resolution: {integrity: sha512-RMoVn+uSW6trid5btEYbdOYitCamgJCas4mAcMpgCTx3MSHWT4tb/+67+Wx9a5Ql3BUtDlFLdQWoQMGZteX5jw==}
+
+  '@opentiny/vue-menu@3.32.0':
+    resolution: {integrity: sha512-IaVUQpGpCxPpWo+rlRD0eEItF2Nxq4r0e2cUbC+xk3A6kggMA9VLfdcU2diJaj2zVQ8Fgiz33U4HvxJu+Kj9Zw==}
+
+  '@opentiny/vue-message@3.32.0':
+    resolution: {integrity: sha512-8+Gc5yGGSsDoAWXr3OIh+nrXZNwyE3ybrvQJcEYc5LeWu8bLi0eNxy2U2akpkrYDv4g4ncHtCsf6r81Wt3NEMQ==}
+
+  '@opentiny/vue-milestone@3.32.0':
+    resolution: {integrity: sha512-AEDgS/iCF4LxctWNcd6zC515Ox/9+UPxWdFoJECRS15Qm8chqxXzqSIloLAcdS0geDrtGn73HhtWTuXToDMfrw==}
+
+  '@opentiny/vue-mind-map@3.32.0':
+    resolution: {integrity: sha512-AdacVoZTMSyHe/PH5MRHU/TGQF6n/lop/eDNghyY/IsgmILfSRSJv5ydgqV7ceb5vTkmTfcqkhHll4V0CFYcmg==}
+
+  '@opentiny/vue-modal@3.32.0':
+    resolution: {integrity: sha512-5cLPLwOZiZ8rq4BMemtZ3KVOmNnQ3bN8wOOLjzChKxUMOt39ZY7vGo3p5PO3vGzKwnqZ5Pu5d7OZKptevDPo6A==}
+
+  '@opentiny/vue-month-range@3.32.0':
+    resolution: {integrity: sha512-Ss30YA+Q5ZfVYC6zxp9g3vE+jzCJCYnNTsbCgodIBiFsojwDYWUB3l7W++eWSNLN+cTDVwyeSfpSNLIyyIyNew==}
+
+  '@opentiny/vue-month-table@3.32.0':
+    resolution: {integrity: sha512-pdUsf7bo6Zckyy+RypV9K3XBcgWTw/YnbWLu15X49W4lEGkV8NAuE5tj/ASdJ48Rn8OHSvJAUkkZkC4je2uCRg==}
+
+  '@opentiny/vue-nav-menu@3.32.0':
+    resolution: {integrity: sha512-sdUNoZ3ADRzq7zbIWLed8o9norWvn2VgqaKy7TYUoEQ7RRX+l5vhDocu+bl0usBm8A6+XeI7WF6eV01GLXFxRg==}
+
+  '@opentiny/vue-notify@3.32.0':
+    resolution: {integrity: sha512-2iwv/Z/6AUEBHwhT7N3kDxKeW/domzk7MIT3z5OcceVz1pKq9ZikN/SLLnT0qNGsd06XbA7FkfOszZSc/mndbw==}
+
+  '@opentiny/vue-number-animation@3.32.0':
+    resolution: {integrity: sha512-yt9Xfaty06RqsKylksRj8W9Yx2NTum+ZJEhfq+Jsm+O+7HP9yJyQ1yEKpXZQu5oxvulchUTlo6fHgqKc+MiZfw==}
+
+  '@opentiny/vue-numeric@3.32.0':
+    resolution: {integrity: sha512-7fnd5+Q9og8vnpsxrtcfnPeRUMKeTOhdl7LPf2QUcPZl/wRf3r9+4vIJJ4EjCjgwkWEcbYVgas+CNj0gA6mPuw==}
+
+  '@opentiny/vue-option-group@3.32.0':
+    resolution: {integrity: sha512-v9BEXd25EQVIEDOYJm7u5+bH/UZu8y2HGko98TvrvZ1k3z8dEwYd2+Pxd4C6ZeryQlwdtjcJF8t3BYRbXIV9AA==}
+
+  '@opentiny/vue-option@3.32.0':
+    resolution: {integrity: sha512-StnKYKh75vx4XG7bvZg1pcNEOFPt1JZAmm8dZgVkFwljyp6Mn+YWopWRAnsSz2/vXBxQ82hHmDthvu18ZVKy1Q==}
+
+  '@opentiny/vue-pager-item@3.32.0':
+    resolution: {integrity: sha512-FHJ2O/4D9SFM+UzsR1/TZAmSjjykllPnxXXAXF7uLTTMMNNz0FJRvcUF/6v7LG1g35WYP7gJhlhpq66UrLXRIA==}
+
+  '@opentiny/vue-pager@3.32.0':
+    resolution: {integrity: sha512-aCw5d2+l4OkbPpo/jMshukwrJeUlqezd59oSg+POjGpJoRZZB+hQk8fQKpW1+A4dNZcBYpQW8PY08n7hlHViXg==}
+
+  '@opentiny/vue-panel@3.32.0':
+    resolution: {integrity: sha512-ms8mKZt6j8rqS+zz/63EfNL8t0poKXldvQxUnIgEzE9kK9uhJl8DAV5BDl7M7Fn6TgUaJ4KWe6zuk45Ijpsdqw==}
+
+  '@opentiny/vue-picker@3.32.0':
+    resolution: {integrity: sha512-TKmjlGcNbHlgfqJmWqQFrx3RDxg9hEuIoe0ZTGUvBUT8AZNOuZZalim0Y4uJpWA/PUfxBABjHB5IjKy5TNYtGQ==}
+
+  '@opentiny/vue-pop-upload@3.32.0':
+    resolution: {integrity: sha512-XPtGqqKmGK9i4mGWAom41HYTV79yFkw9fYaCqbxsxcRLrob4t1hTyEkgzc7Dbu6tJsZiPGqLALZHlMpsYRNavg==}
+
+  '@opentiny/vue-popconfirm@3.32.0':
+    resolution: {integrity: sha512-IPpQfsMu0HBKfTwR0+4IS7iqQpA7k4O27FawOSyiqt894vBBeCQsmb4oLThGD71Vm7pk4SBQuwOnbP7N/EjN7Q==}
+
+  '@opentiny/vue-popeditor@3.32.0':
+    resolution: {integrity: sha512-Mc6ICN99a8GtpnlEqXyrVTqr4Hxu+jC1MjNQut/K+NKayYa5wQP7SJOiZzwse6rPdZqcc5PG3h7o/cgg3h8xsQ==}
+
+  '@opentiny/vue-popover@3.32.0':
+    resolution: {integrity: sha512-HiLOmmLYQA5TTnmIyvxMal3zkhm6Zvo8NKKFe+EZlkWwc7N5HlGIUg+/oyxs0KS/9TJS/AfIWRlNKnX22eITuQ==}
+
+  '@opentiny/vue-popup@3.32.0':
+    resolution: {integrity: sha512-ZpKuhTCHfBo/x5bECyCJnFdqCKL/fq2uFGRCqvtURi3Zg1FQ5omAYf1ltj8Swzzk8CY9/db8v8Onc11LnzLvCw==}
+
+  '@opentiny/vue-progress@3.32.0':
+    resolution: {integrity: sha512-LYZgxFuOuYizG7Vw3HqudJl75uBkU12uNyAzjKDD8l1zFddKh34FjfDdZbBOf80T5ESyAkN/gfuH8r0LXIlkhw==}
+
+  '@opentiny/vue-pull-refresh@3.32.0':
+    resolution: {integrity: sha512-I2yViSSP7weYhniwul8UNUK6dtZkp79PxIi4djJFdB4BTK4S/Y80OvHs/kDzdqPAdxmVqQeBzTy2wpsMJ3yLHQ==}
+
+  '@opentiny/vue-qr-code@3.32.0':
+    resolution: {integrity: sha512-ddgfWwLgoU3gNSejYReQ5OSpVtWPWD/0BdmXVvwtJq0v10DEwbFJinysxtfWRZBqH3BYcwaUtDiywztX4zeSaQ==}
+
+  '@opentiny/vue-quarter-panel@3.32.0':
+    resolution: {integrity: sha512-qxEGJ/XRhJsabkjG2vZw3P4rm4Cls/zX326hCOva+Pctqpxn6Q3uJ1YeLm4See7V9pSvTc23OtB+YNqQr9ar3w==}
+
+  '@opentiny/vue-query-builder@3.32.0':
+    resolution: {integrity: sha512-LZZR072TiPozXXSPBYeDxJDrpaiHzAWak/nFUXXOSxhbmfVexdNgsPB84K+Qw4zPIiYd+Rzd+Q4TGjd2F7PvKQ==}
+
+  '@opentiny/vue-radio-button@3.32.0':
+    resolution: {integrity: sha512-rN/qwZLiQPlPtqzt4yD4qjy3R8TAobx4waVykHR2NyQQz3iC8kUIMZ8TtXJHH0AKvpVXGnJx7E5K9sXWJWAh1g==}
+
+  '@opentiny/vue-radio-group@3.32.0':
+    resolution: {integrity: sha512-CHVuE+tII3D1gyYFRbg9RuMRaXImK/2LhygHTLL0J0LJuFCegNzFcWFcZ5gW3Tcr70RPIDHZnpcgRvFroVODzg==}
+
+  '@opentiny/vue-radio@3.32.0':
+    resolution: {integrity: sha512-UjKraHAwX3c9dKHERvpIC0BUa8MyrVPBFZ6ZaiTgEuXxxXncgjwVzgIfaskt3HJ7X77Kd2zR5Crw0olOVrItlA==}
+
+  '@opentiny/vue-rate@3.32.0':
+    resolution: {integrity: sha512-YDuBsjCOFfI0eFjVfVvbdqkvu4Ka7RM+gzYbxDOGgV78lsNl7QmQwcWDL3e32aUKgp7yCZnH75rWLZf49bG/EQ==}
+
+  '@opentiny/vue-record@3.32.0':
+    resolution: {integrity: sha512-IoIaiC11TkkSwGfa6qWMznXoywpe+0J4t2VgFtD09KFiI9gkG/Fv9iJUhBqAOT09lCAbxtdeiV5H9baGeh/jYw==}
+
+  '@opentiny/vue-recycle-scroller@3.32.0':
+    resolution: {integrity: sha512-Ng59n1l7e8VSib9bqp57vpnnbT3D1maPquDxsY/37ZqOJp2YH5190P5zZDGwg7dt3DBx7C0iZbcUHHu/ojbUXQ==}
+
+  '@opentiny/vue-renderless@3.32.0':
+    resolution: {integrity: sha512-Xv3v5fzpsgfNQKqCnjo8v7lRpwhy3pPVFZVb6KVn6H6SHOekoKqxzupNirSXN6DYTzjEfJ+IW6amKM74jL8h7Q==}
+
+  '@opentiny/vue-river@3.32.0':
+    resolution: {integrity: sha512-pE/xw8bjjWj71uySqZJGSQD/UaWuakP4erQRnaGDSbfpwTvyuxYuhm9LzQZL+ltLO76IhpwQJSb2lI1YFfcE/w==}
+
+  '@opentiny/vue-roles@3.32.0':
+    resolution: {integrity: sha512-h2EqOUMy9tD+E1miU3ZguSw28XAyABnMtUWEWYamz/rsFCKx39ZesfA2IKUs2nI/+tcD/pSyNjz7Ig+oWwFk5A==}
+
+  '@opentiny/vue-row@3.32.0':
+    resolution: {integrity: sha512-C/gENd2JONBjn+JUId0MWreWZYhAoCdyzKjYtE59WDJYKzo6p0TmJsHW3086hAwv+dpolrYX/1c6kvL/hPFSJQ==}
+
+  '@opentiny/vue-scroll-text@3.32.0':
+    resolution: {integrity: sha512-koyne3l37kTAIPVPm/buL8/zuBRawx+0vWqJPDuU8MEoVRQ+sD8AcWrgV5a/SY6VGofCXwUSweQB2Y3ay4Us/g==}
+
+  '@opentiny/vue-scrollbar@3.32.0':
+    resolution: {integrity: sha512-IXjA7+CpoAlXxYl9ADuX20GM6T14DnKuoyOMyjc18Ynj+LCSXjI4Ixfd7h0hNf06CeMoDYA8y98jTM0NrdeHXg==}
+
+  '@opentiny/vue-search@3.32.0':
+    resolution: {integrity: sha512-ZBP964ImmQUFSvombyugJHaZ+fc0Uq04Xjx+YXcz/JNUhT3Ccuy+MHE6jctfL0ca/8J1UE/OFELUoVoJ9WI9vw==}
+
+  '@opentiny/vue-select-dropdown@3.32.0':
+    resolution: {integrity: sha512-k+uHj1VLoWhM5KvW5YxNGKZXiPhOMx4SBC7LDLiGu+LKT50CQ+33Stczag7DEbV9tiHmQ3mOVl+RCvbT3mAirQ==}
+
+  '@opentiny/vue-select-mobile@3.32.0':
+    resolution: {integrity: sha512-l3xyOtM4vPK841DOjs4k8BD5hxYYrNoARa0wnCZIVLI3ATwf5TbP5bGSE+p2/+elFv+2ENXVv2rJyP4sg1+2Ww==}
+
+  '@opentiny/vue-select-view@3.32.0':
+    resolution: {integrity: sha512-DO3LMIlHbyLogQZDg+1XUYDxMAbaprmbBQcj3lfRUVrqfpFdTe8NmjEA1guzBRYlm6bbPfv4ZYYYtUWgluYKxg==}
+
+  '@opentiny/vue-select-wrapper@3.32.0':
+    resolution: {integrity: sha512-AG3/t1Fxsw+eyAP2ulaqfX9IlKDs02dMRzVmUna1IWyAERfyP6DFpu+NEbqxQv4yvljCvJSCb7nAIIW/TfMy+w==}
+
+  '@opentiny/vue-select@3.32.0':
+    resolution: {integrity: sha512-Dw4bvM9gh1t0QeUrms60FcBTbXqRy//6Eh1ZQywoHNqlCez7gxlU0/fBWB80oGVPSrZu+YRInzrQgG6rKZVhqg==}
+
+  '@opentiny/vue-selected-box@3.32.0':
+    resolution: {integrity: sha512-a94Y1cmvSLdQvUDY457PQNUbrkoZVZjt4EAMxDe7Nj81/EqYMGrpJkXKOiuhHhWbPXDQk8t001WtXsCv36hnKQ==}
+
+  '@opentiny/vue-signature@3.32.0':
+    resolution: {integrity: sha512-cnxYZ5HDxlps3++S5vUXyBM6CRJSc8kFeIJmxPlNrA9guJJSdOaUVN8O2gJcgtIf2topIAWFs087yVEw6WEb7w==}
+
+  '@opentiny/vue-skeleton-item@3.32.0':
+    resolution: {integrity: sha512-H1eBZ23Ru0VZDogBEJsNOLxrmcO9f7xaWQTQwbl/Wz8L/BMLNyav4uLTIdicexpVhx/hvuggmm/ms6Mk4ShxtQ==}
+
+  '@opentiny/vue-skeleton@3.32.0':
+    resolution: {integrity: sha512-D6uaVKGPpVAKVGXAxE5+638Wdd+K7Wvne+ZM9axR1QU80YALSaU12p3CGyTXt3hsuHaRxGYB7ip0ylp2itVxLw==}
+
+  '@opentiny/vue-slider-button-group@3.32.0':
+    resolution: {integrity: sha512-FJ2zKqyk3Lp3V9F7daEf8uD4TbsSH9sEKhk/hoPWG/KP959fiSLlchXUq0SxR7aavrzApSVnmdYrQqmdlKyyaw==}
+
+  '@opentiny/vue-slider-button@3.32.0':
+    resolution: {integrity: sha512-6RhqU/n1ol/G/39+wIa0iL8toMVe95tH8An345uzAeQNNOnadt0KBw2NGg/aSD4Ugpa3EBeHX0wAz9FOCXwLRQ==}
+
+  '@opentiny/vue-slider@3.32.0':
+    resolution: {integrity: sha512-I+TfiWk8tzZ6d7DUsPofNfdvUNgaw+XufIbwbXpAavMKgBHVc3TNjgyNRr4aO11Uq1nH5NDbU5ERWyi0yl9cZA==}
+
+  '@opentiny/vue-space@3.32.0':
+    resolution: {integrity: sha512-sD1carG2jap6+SpQyYSMTxIIKX8zkiqRYkAgWczeAMWQ4cQJCzw09dqOxrChj61y9BKL3I4bU0+Pz8Mg/KAR4Q==}
+
+  '@opentiny/vue-split@3.32.0':
+    resolution: {integrity: sha512-uM9f15iKIQapHYWBtJfz5UWOzGJ6rKslWbfpmLGjYIeK1Q0h6o4Nmyq3NfTT1Z5peTtRKaQRkM5fMnUA5404iQ==}
+
+  '@opentiny/vue-standard-list-item@3.32.0':
+    resolution: {integrity: sha512-gpr6Y3SBFMuKH0zakPpha0uy1Jr0ucGNsjkUYv3rbhg8paSHWNBpj8vTmEFEtD2wswyEwOwNg9AKR8tLOsO81Q==}
+
+  '@opentiny/vue-statistic@3.32.0':
+    resolution: {integrity: sha512-1GrMOMbS7E2LpqdOgkw0sYTDUS8Y9dI6QyTNQwTlxCY6SjRNAokQJytSkaERiMm/EwCHi8Z6BB+kYPJqeZyVwA==}
+
+  '@opentiny/vue-steps@3.32.0':
+    resolution: {integrity: sha512-g80y+oayznaPwPjPJhV+kW8hl/LG1AA3gYgl3QUz3MYJ2h4SUunfTcrMosw+cw0fVU5Ugxp28za2OJlVS3IdrA==}
+
+  '@opentiny/vue-sticky@3.32.0':
+    resolution: {integrity: sha512-8yL1FlIJlrkkGs6u+oFBWbHXaAG7K7fvkj7GObtgHH0SzvHX9izzjpkdc6fJR93FcfefZ1MBfpYIlAmtkuEhKQ==}
+
+  '@opentiny/vue-switch@3.32.0':
+    resolution: {integrity: sha512-4p/zVo8T4tcmo5wKJfoin7lyvnNYFWnH8CBeWcIano2Fv0XlAVU+a7uPaLdVoxQiHVOZpHk+LggyrjnUqDE3ng==}
+
+  '@opentiny/vue-tab-item@3.32.0':
+    resolution: {integrity: sha512-I/YBFC8exrYDyeWlT7hbEjRR0cTsJjjoWcw4i1zQBZ1d4EHiPFcXw7Wv3BkjkO8SpBOc5ko8NetJAqDk4iCpug==}
+
+  '@opentiny/vue-tabbar-item@3.32.0':
+    resolution: {integrity: sha512-Wa+dzVGRcLNHEfevCWQxhBevbvTA8UWNL9CXF9WzmRRVoMt5oClNma1bPosk2Y5vYdbymq4atzCpEcUv09hY6g==}
+
+  '@opentiny/vue-tabbar@3.32.0':
+    resolution: {integrity: sha512-Q7O7FzplhQZGrPrEdx71VGBp+bDzD180VoXPiClDuaR5UUH6BEDS6WCJzcs/xd2ZHG+Aj5gYuyzNC/Em5D+rCg==}
+
+  '@opentiny/vue-table@3.32.0':
+    resolution: {integrity: sha512-6bORJmFex3DAlKhhhs4cj30JI8BASlgEdomI3EjjOe4ZdKCLnTHnPjlsWljakCQ1Z3MWlXpCpBQ1GQP/Nvwt8g==}
+
+  '@opentiny/vue-tabs@3.32.0':
+    resolution: {integrity: sha512-4yVJPaq5vbJIQGht6gk44cfoC2f96H+dD4WnQrXB7Y3aiEw0g+DKJUUk3jU1gQuoPOOKb7nKD21WlA4VY7hiPQ==}
+
+  '@opentiny/vue-tag-group@3.32.0':
+    resolution: {integrity: sha512-j5OL4+NsJbAhz7aD2vz2DbSHZpK569ODDdhsb7T+dfb86QmltbyPhYqB5jyJxNZr5zkL5fpkNNXikLwqPffHSA==}
+
+  '@opentiny/vue-tag-input@3.32.0':
+    resolution: {integrity: sha512-R7hEKgbiVlTj5v2mpjcvvLACOGXLpxWBJBjA493PmIRnFN0cYvCiZ3mzwCjlGHBI6weZI6nsGuqHJmGDF2HDTQ==}
+
+  '@opentiny/vue-tag@3.32.0':
+    resolution: {integrity: sha512-QsHJem9w0VpjCFB6Csyza0pAnWSYCwIC1n80uPSVowc5pUlH9MBOM2Fns4kItF7Qh+9dQbqfaZOVCTCR/9kNYg==}
+
+  '@opentiny/vue-text-popup@3.32.0':
+    resolution: {integrity: sha512-T9MoAXmX4vSf4tQfs6zmKFA21CuYtw8Zrn7160I2w3n1HHtothM0adg0/pUX9i34u4FGbn4RCVvOT5yPTW33Hw==}
+
+  '@opentiny/vue-theme@3.32.0':
+    resolution: {integrity: sha512-NuKdLmAovsBhlt/D9CpT7i9m7U0otKdWUd2Z3LM61gyDmWNk7rUiFerbgMe/+F9iplD6jqFOoshJRXhZyvwBvQ==}
+
+  '@opentiny/vue-time-line@3.32.0':
+    resolution: {integrity: sha512-2u3fnBO1vFWyvfAKUM+kVCTYqXfGpSZtpkM8pRdMwgFr6GpFwHXKxpfjj8BkWfpOviMg14wjT7A7aXA9C+aVIg==}
+
+  '@opentiny/vue-time-panel@3.32.0':
+    resolution: {integrity: sha512-cYoZE9niYIksuF/AMmTmYLbH7U1YGvbtJD35svkmIuO7DrngovmUCyX+wI4lhBzc+FnO8BFOCACfE01Nn64pJg==}
+
+  '@opentiny/vue-time-picker-mobile@3.32.0':
+    resolution: {integrity: sha512-XbpP49I8kS3YXKAGTTcQNmzXQRPdLdEa+6DaNm/MyZGaHVw0h9ZKA8FMblBkxblAWTijprCVU0IYBe8WUplJDA==}
+
+  '@opentiny/vue-time-picker@3.32.0':
+    resolution: {integrity: sha512-f+dL4H6YRr7UYD4zbefTwbSjf20qs3fJTwzguD3VD1KoDzJeHs9+QllN4KwvbME5py6K0xwL7f/77wOAHsyvmA==}
+
+  '@opentiny/vue-time-range@3.32.0':
+    resolution: {integrity: sha512-NWcVqJxCPetvHTgtd8BW0AzYgNudU4juidWWgPgjai7d92RRPPwgP9PfI+HftYoKHbxdxP/Otjw1UQ5drI6q0A==}
+
+  '@opentiny/vue-time-select@3.32.0':
+    resolution: {integrity: sha512-ZqNDljxq06Yu1VVk0Ycj/wjacZDKCPnrqzk9EKsLshwlRClni6LihJk8xsrOVPhCMHa9knVWJ5QcUx/UpdWEdA==}
+
+  '@opentiny/vue-time-spinner@3.32.0':
+    resolution: {integrity: sha512-voxAEGMzv/+HxfjWMY4AWPzpBzUGsBBre511SO6vOHoyDSuxm/cp4DizQ/7HC/15vkOFEYR+SFLPswgvseUDTQ==}
+
+  '@opentiny/vue-time@3.32.0':
+    resolution: {integrity: sha512-K6QQ8rNaqXdLXiw7GoHLmCx7203djJ9a7L/nAk/Ydr6JSmNhwYpAdNvwDxG1r24RZeWS6dd6kocqr+MZKrAjsw==}
+
+  '@opentiny/vue-timeline-item@3.32.0':
+    resolution: {integrity: sha512-C9DXhteZEG9PI3P3CZksfutYw1wYQEbRm8msdlgC6//Pj9YCH9ep7hygc/QLMXnc+l8tG/zvVWQJUcVftpSl2Q==}
+
+  '@opentiny/vue-toggle-menu@3.32.0':
+    resolution: {integrity: sha512-s2imSxsr7o8gw/2hi2cEKXnub8vh3iVZUo4AtpUvPcYVCJwiJr/CSHLCfkzcXqIHRGofWbvGm8d0GjuxkRzFAg==}
+
+  '@opentiny/vue-tooltip@3.32.0':
+    resolution: {integrity: sha512-W0kwvUTi9K3iBANAfQ22b0iXe2aa2qasbilwhAy5JjhHY+YU9+UlsfT1GeXsJCc8Vi+aJSPEe8r/pUukg5WL8g==}
+
+  '@opentiny/vue-top-box@3.32.0':
+    resolution: {integrity: sha512-T48lR8iUJ4faDnitInWBMjH0pK/QW62gMdo5saRFRvrADdbQmu//cZ35SyrW9EqOe81K8LdujAtWI8FkAFmzKw==}
+
+  '@opentiny/vue-transfer-panel@3.32.0':
+    resolution: {integrity: sha512-4jOaaT68lUqoUtvogm8J5KGMjvBkz0/6wBiJm1ZZvmpYXZGs5XL7Ez55Guprrl4O/hE59m1kZrCOs6+ddA/xVw==}
+
+  '@opentiny/vue-transfer@3.32.0':
+    resolution: {integrity: sha512-HyCqc4MqMHDqRuvkIiGOP2+PdJOeaPaoWDKpcW8h4o8W3rnCxpW/VX2V4HbSp6ITlmgknik06poUDsD+jgvZTA==}
+
+  '@opentiny/vue-tree-menu@3.32.0':
+    resolution: {integrity: sha512-Yi3dxT2JeNsu7726D/tsKzr0uGjkrr8kUvkE+CRZJgKndjdAhVtGvk5otzQSJQ4hd0zycmC7Ut7wPvTnOHPTbg==}
+
+  '@opentiny/vue-tree-select@3.32.0':
+    resolution: {integrity: sha512-Lruo0ZZq4Eis7XV/oFeTwaChfoNZMYXnSCDTBXOoOn2Lcm+g9KzHWka3rJQgt3f5dV9Ose5u38cCMJRR68T77w==}
+
+  '@opentiny/vue-tree@3.32.0':
+    resolution: {integrity: sha512-9pF3G9MMAmG/1xtYDewFbeMW5lNopL3hiPHB3bRmDk2VmPNX2nJoMzIPbXnDWLyJD9ux8MKz+FWWwDhscDyqyw==}
+
+  '@opentiny/vue-upload-dragger@3.32.0':
+    resolution: {integrity: sha512-328nIxDZFLmvIs3TvlOJjLEQ7aRbs2l1ErwkCYmflCjcDMCU1hJErQBs3vxGDrsXdQwiFGUEg70mnxcBVD4z5g==}
+
+  '@opentiny/vue-upload-list@3.32.0':
+    resolution: {integrity: sha512-dQvJyBwQNgAn8ZSM4P4o3iKE8+pD/FglZ2bphePNih1FPEb8qhKh8OKUyJ7btxpD3sgN9UVYjOvLZmJLp2Ur0w==}
+
+  '@opentiny/vue-upload@3.32.0':
+    resolution: {integrity: sha512-nyZdymwUE0Kzx+8CyebDDUGC/9+Cvr9Pljlf0B9AGXUp7qEqnq9czYnXGTmupa2XSvjHYzdw8ZhXLBAvVs1VPw==}
+
+  '@opentiny/vue-user-account@3.32.0':
+    resolution: {integrity: sha512-uFsh590xD70e5rNGN7LfLlXUDE+NlyMDNiTUZGLKy37yPGX1YwTcoUS5k82Ypr8uJiywuvxthIeymIO8sHBq1A==}
+
+  '@opentiny/vue-user-contact@3.32.0':
+    resolution: {integrity: sha512-8jSpzYTzuljr2GbeV918LkJuC5KzSyV1N3rxZBHZMOb4Oy4WrA5Ri6R/3NHT2nrZB44aK5jLCClHyhO5izV9dQ==}
+
+  '@opentiny/vue-user-head-group@3.32.0':
+    resolution: {integrity: sha512-uZAZco0RF0A5XLZhDwOQyJOFeMLXmfDlNpCH2Ch2QXY34+fqXp/y6DR5494WAJtB90/fKEHbeRKDzSFAPWEpow==}
+
+  '@opentiny/vue-user-head@3.32.0':
+    resolution: {integrity: sha512-zbLl6gvr5K+D1LeHLB0xCz5jdDLb1WUykJynoPzrBaAne35VYkzgUaZos7IC7tx1Ap1KHbVKyywCr7jdp47Erw==}
+
+  '@opentiny/vue-user-link@3.32.0':
+    resolution: {integrity: sha512-gNTJeCWl+WdaZE4Xf98vCOa/SpxMOyaH4US1RiaKCHQ+ZBL2povpI83+eXhb8pCIP49McUkFV/dobSflYbpDIg==}
+
+  '@opentiny/vue-user@3.32.0':
+    resolution: {integrity: sha512-lNcUK7zHGpk7Hs6bmTqC1B3EE1QjlC1ZXIVFTx3d1L0f6bVhGwIHuANXW9z7gLT6zX03RNB054dwxDnBK1aooQ==}
+
+  '@opentiny/vue-virtual-scroll-box@3.32.0':
+    resolution: {integrity: sha512-cYqbhXATvoelrEbnqPm75AFfS7Err/vVOz8PWoNtMt+C01ZDm7uPUu7kxWag/ii5bFcYG2L8vNA/NatEAcAeeA==}
+
+  '@opentiny/vue-virtual-tree@3.32.0':
+    resolution: {integrity: sha512-AVZN8EG7L3Gv8UdUjgA5YJXL6cZ2bcEJdi80Ot+j7ZPqR43o8+O6wEK9fug4WDFwiCTqS0+h+PbuRHt6we8Ivw==}
+
+  '@opentiny/vue-watermark@3.32.0':
+    resolution: {integrity: sha512-TsxU6V4vOnol7meONLnCujOTwCCJdoEbzoRn1ZxUQJ8VGvzIZsaIV08Ksi92G5hEMppuldl/jFlWH8eyUTyR7w==}
+
+  '@opentiny/vue-wizard@3.32.0':
+    resolution: {integrity: sha512-Q1GtLGXcq9Dydsyby7ZCyZoo0ZfPb/KZPMfPRe/rKmO2YJ2TLcFifcQLq/djNDURcM+K79d4ucAb/9MEzfwe+g==}
+
+  '@opentiny/vue-year-range@3.32.0':
+    resolution: {integrity: sha512-RB1+E/87k5fXG3d4vyuXeYSvQK4SAVHUEazAVr7tBKOeROFInjiNfZwsKbY6SQDV6zPFtjVPrCO01PiwggPTCA==}
+
+  '@opentiny/vue-year-table@3.32.0':
+    resolution: {integrity: sha512-W6p3lCBerQdjSQR9lrCQUS1jJorDJPFqPMACfZOv+V9cLqrFijzBsQZdbq49Dvux4cmbafO+rzSLXXXJkLljnA==}
+
+  '@opentiny/vue@3.32.0':
+    resolution: {integrity: sha512-l1DOwFQTEnFCguNSCHs5tO0qE2LeRezAy4ZgV8PjS4S6GjSZOdFpkoMqj0YjrvrVqTukex4qMs/tfh6KnyPqSA==}
 
   '@oxc-project/types@0.139.0':
     resolution: {integrity: sha512-r9gHphtCs+1M7J0pw6Sn/hh/Wpa/iQrOOkrNAlVLF/gHq+/CJmHIWKKUUhdWjcD6CIa8idarspCsASiXCXvFUw==}
@@ -799,6 +1561,9 @@ packages:
 
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
+
+  '@remirror/core-constants@3.0.0':
+    resolution: {integrity: sha512-42aWfPrimMfDKDi4YegyS7x+/0tlzaqwPQCULLanv3DMIlu96KTJR0fM5isWX2UViOqlGnX6YFgqWepcX+XMNg==}
 
   '@resvg/resvg-js-android-arm-eabi@2.4.1':
     resolution: {integrity: sha512-AA6f7hS0FAPpvQMhBCf6f1oD1LdlqNXKCxAAPpKh6tR11kqV0YIB9zOlIYgITM14mq2YooLFl6XIbbvmY+jwUw==}
@@ -1122,6 +1887,71 @@ packages:
   '@sxzz/popperjs-es@2.11.8':
     resolution: {integrity: sha512-wOwESXvvED3S8xBmcPWHs2dUuzrE4XiZeFu7e1hROIJkm02a49N120pmOXxY33sBb6hArItm5W5tcg1cBtV+HQ==}
 
+  '@tiptap/core@3.17.1':
+    resolution: {integrity: sha512-f8hB9MzXqsuXoF9qXEDEH5Fb3VgwhEFMBMfk9EKN88l5adri6oM8mt2XOWVxVVssjpEW0177zXSLPKWzoS/vrw==}
+    peerDependencies:
+      '@tiptap/pm': ^3.17.1
+
+  '@tiptap/extension-bubble-menu@3.17.1':
+    resolution: {integrity: sha512-z3E8biLiWlzZJwNHnB6j/ZyBdFrJmpl1lqKHc72JqahUHZvidZHdCOYssvR3fc6IaI7MXV13XY1DXUdFbatnaw==}
+    peerDependencies:
+      '@tiptap/core': ^3.17.1
+      '@tiptap/pm': ^3.17.1
+
+  '@tiptap/extension-character-count@3.17.1':
+    resolution: {integrity: sha512-hlDtBTftExATw6s0voBxQI5CkE9HBTOIMrqB5MiE4x+W6CSNQmRABAFKfyMK3OaXtNtDVwySISfQjXLh0Ev8TQ==}
+    peerDependencies:
+      '@tiptap/extensions': ^3.17.1
+
+  '@tiptap/extension-document@3.17.1':
+    resolution: {integrity: sha512-F7Q5HoAU383HWFa6AXZQ5N6t6lTJzVjYM8z93XrtH/2GzDFwy1UmDSrsXqvgznedBLAOgCNVTNh9PjXpLoOUbg==}
+    peerDependencies:
+      '@tiptap/core': ^3.17.1
+
+  '@tiptap/extension-floating-menu@3.17.1':
+    resolution: {integrity: sha512-zYkoYsxp+cZ8tBDODm4E8hnSaMTdDWKJuCQWY2Ep14oMPkAkSJr8sCLL1tOnNSAnhGwLJQtRLkZ41nvUEP6xKA==}
+    peerDependencies:
+      '@floating-ui/dom': ^1.0.0
+      '@tiptap/core': ^3.17.1
+      '@tiptap/pm': ^3.17.1
+
+  '@tiptap/extension-history@3.17.1':
+    resolution: {integrity: sha512-YHW4HP9ovZ/zqc1u3+cDdAY/LITaMQNRnX5foLsDFLV5FU+zqonYo2CqDkVwaQs9UfCp9PM0ehZzxMI8hc58oA==}
+    peerDependencies:
+      '@tiptap/extensions': ^3.17.1
+
+  '@tiptap/extension-paragraph@3.17.1':
+    resolution: {integrity: sha512-Vl+xAlINaPtX8XTPvPmeveYMEIMLs8gA7ItcKpyyo4cCzAfVCY3DKuWzOkQGUf7DKrhyJQZhpgLNMaq+h5sTSw==}
+    peerDependencies:
+      '@tiptap/core': ^3.17.1
+
+  '@tiptap/extension-placeholder@3.17.1':
+    resolution: {integrity: sha512-cE8Rij5/1t4KnWE7GaDewhBek9DKNB+97yrxyggMegILg6v195hOmOkRZkyfnFMYZoBDlrfSAtX9wBvbZBqIsg==}
+    peerDependencies:
+      '@tiptap/extensions': ^3.17.1
+
+  '@tiptap/extension-text@3.17.1':
+    resolution: {integrity: sha512-rGml96vokQbvPB+w6L3+WKyYJWwqELaLdFUr1WMgg+py5uNYGJYAExYNAbDb5biWJBrX9GgMlCaNeiJj849L1w==}
+    peerDependencies:
+      '@tiptap/core': ^3.17.1
+
+  '@tiptap/extensions@3.17.1':
+    resolution: {integrity: sha512-aQ4WA5bdRpv9yPQ6rRdiqwlMZ1eJw1HyEaNPQhOr2HVhQ0EqSDIOEXF4ymCveGAHxXbxNvtQ+4t1ymQEikGfXA==}
+    peerDependencies:
+      '@tiptap/core': ^3.17.1
+      '@tiptap/pm': ^3.17.1
+
+  '@tiptap/pm@3.17.1':
+    resolution: {integrity: sha512-UyVLkN8axV/zop6Se2DCBJRu5DM21X0XEQvwEC5P/vk8eC9OcQZ3FLtxeYy2ZjpAZUzBGLw0/BGsmEip/n7olw==}
+
+  '@tiptap/vue-3@3.17.1':
+    resolution: {integrity: sha512-0NaAY3+S1KZuSY9Sl6e0zvgcX8JvKKwDamY+YOl/ZO4GRaA1VnVkS/OJtofuTAODJmoXWL8wS9NwOgAzKeAvkw==}
+    peerDependencies:
+      '@floating-ui/dom': ^1.0.0
+      '@tiptap/core': ^3.17.1
+      '@tiptap/pm': ^3.17.1
+      vue: ^3.0.0
+
   '@turf/boolean-clockwise@6.5.0':
     resolution: {integrity: sha512-45+C7LC5RMbRWrxh3Z0Eihsc8db1VGBO5d9BLTOAwU4jR6SgsunTfRWR16X7JUwIDYlCVEmnjcXJNi/kIU3VIw==}
 
@@ -1155,17 +1985,30 @@ packages:
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
 
+  '@types/dompurify@3.2.0':
+    resolution: {integrity: sha512-Fgg31wv9QbLDA0SpTOXO3MaxySc4DKGLi8sna4/Utjo4r3ZRPdCt4UQee8BWr+Q5z21yifghREPJGYaEOEIACg==}
+    deprecated: This is a stub types definition. dompurify provides its own type definitions, so you do not need this installed.
+
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
   '@types/file-saver@2.0.7':
     resolution: {integrity: sha512-dNKVfHd/jk0SkR/exKGj2ggkB45MAkzvWCaqLUUgkyjITkGNzH8H+yUwr+BLJUBjZOe9w8X3wgmXhZDRg1ED6A==}
 
+  '@types/linkify-it@5.0.0':
+    resolution: {integrity: sha512-sVDA58zAw4eWAffKOaQH5/5j3XeayukzDk+ewSsnv3p4yJEZHCCzMDiZM8e0OUrRvmpGZ85jf4yDHkHsgBNr9Q==}
+
   '@types/lodash-es@4.17.12':
     resolution: {integrity: sha512-0NgftHUcV4v34VhXm8QBSftKVXtbkBG3ViCjs6+eJ5a6y6Mi/jiFGPc1sC7QK+9BFhWrURE3EOggmWaSxL9OzQ==}
 
   '@types/lodash@4.17.24':
     resolution: {integrity: sha512-gIW7lQLZbue7lRSWEFql49QJJWThrTFFeIMJdp3eH4tKoxm1OvEPg02rm4wCCSHS0cL3/Fizimb35b7k8atwsQ==}
+
+  '@types/markdown-it@14.2.0':
+    resolution: {integrity: sha512-NoQ2yGlLWj4wpxMs+TYmRKk3thDrQ97agr7sFqfLsAlvoS8SNQuTrlObhFqG9iugdTtgOE9jpJ6FNM4ZGsa5xQ==}
+
+  '@types/mdurl@2.0.0':
+    resolution: {integrity: sha512-RGdgjQUZba5p6QEFAVx2OGb8rQDL/cPRG7GiedRzMcJ1tYnUANBncjbSB1NRGwbvjcPeikRABz2nshyPk1bhWg==}
 
   '@types/node@14.0.1':
     resolution: {integrity: sha512-FAYBGwC+W6F9+huFIDtn43cpy7+SzG+atzRiTfdp3inUKL2hXnd4rG8hylJLIh4+hqrQy1P17kvJByE/z825hA==}
@@ -1315,6 +2158,12 @@ packages:
     peerDependencies:
       vue: ^3.3.0
 
+  '@vue-flow/minimap@1.5.4':
+    resolution: {integrity: sha512-l4C+XTAXnRxsRpUdN7cAVFBennC1sVRzq4bDSpVK+ag7tdMczAnhFYGgbLkUw3v3sY6gokyWwMl8CDonp8eB2g==}
+    peerDependencies:
+      '@vue-flow/core': ^1.23.0
+      vue: ^3.3.0
+
   '@vue/compiler-core@3.5.40':
     resolution: {integrity: sha512-39E8IgOhTbVDnoJFMKc2DvYnypcZwUqgUhQkccva/0m6FUwtIKSGV7n1hpVmYcFaoRAwf9pBcwnKlCEsN63ZEQ==}
 
@@ -1384,6 +2233,11 @@ packages:
   '@vueuse/core@10.5.0':
     resolution: {integrity: sha512-z/tI2eSvxwLRjOhDm0h/SXAjNm8N5ld6/SC/JQs6o6kpJ6Ya50LnEL8g5hoYu005i28L0zqB5L5yAl8Jl26K3A==}
 
+  '@vueuse/core@13.9.0':
+    resolution: {integrity: sha512-ts3regBQyURfCE2BcytLqzm8+MmLlo5Ln/KLoxDVcsZ2gzIwVNnQpQOL/UKV8alUqjSZOlpFZcRNsLRqj+OzyA==}
+    peerDependencies:
+      vue: ^3.5.0
+
   '@vueuse/core@14.3.0':
     resolution: {integrity: sha512-aHfz47g0ZhMtTVHmIzMVpJy8ePhhOy68GY5bv110+5DVtZ+W7BsOx+m61UNQqfrWyPztIHIanWa3E2tib3NFIw==}
     peerDependencies:
@@ -1392,11 +2246,19 @@ packages:
   '@vueuse/metadata@10.5.0':
     resolution: {integrity: sha512-fEbElR+MaIYyCkeM0SzWkdoMtOpIwO72x8WsZHRE7IggiOlILttqttM69AS13nrDxosnDBYdyy3C5mR1LCxHsw==}
 
+  '@vueuse/metadata@13.9.0':
+    resolution: {integrity: sha512-1AFRvuiGphfF7yWixZa0KwjYH8ulyjDCC0aFgrGRz8+P4kvDFSdXLVfTk5xAN9wEuD1J6z4/myMoYbnHoX07zg==}
+
   '@vueuse/metadata@14.3.0':
     resolution: {integrity: sha512-BwxmbAzwAVF50+MW57GXOUEV61nFBGnlBvrTqj49PqWJu3uw7hdu72ztXeZ33RdZtDY6kO+bfCAE1PCn88Tktw==}
 
   '@vueuse/shared@10.5.0':
     resolution: {integrity: sha512-18iyxbbHYLst9MqU1X1QNdMHIjks6wC7XTVf0KNOv5es/Ms6gjVFCAAWTVP2JStuGqydg3DT+ExpFORUEi9yhg==}
+
+  '@vueuse/shared@13.9.0':
+    resolution: {integrity: sha512-e89uuTLMh0U5cZ9iDpEI2senqPGfbPRTHM/0AaQkcxnpqjkZqDYP8rpfm7edOz8s+pOCOROEy1PIveSW8+fL5g==}
+    peerDependencies:
+      vue: ^3.5.0
 
   '@vueuse/shared@14.3.0':
     resolution: {integrity: sha512-bZpge9eSXwa4ToSiqJ7j6KRwhAsneMFoSz3LMWKQDkqimm3D/tbFlrklrs/IOqC8tEcYmXQZJ6N0UrjhBirVCg==}
@@ -1407,6 +2269,10 @@ packages:
     resolution: {integrity: sha512-1w9eSWxUe5gIgkZB9QTTWiAcYd9fnnhWeyZNILIp7SwYA8s8962S6bNi2xYv4FFj5ipXrZjfIXdOUJzb3d3aYw==}
     peerDependencies:
       vue: ^3.2.0
+
+  '@wtto00/html2canvas@1.4.3':
+    resolution: {integrity: sha512-jwsb+xL8N+gjrSNABSaFdxmWtE4c7RNFjP20lo1G7gs63Qqo1phhxVBTzxc/apDVh6LgXsU2l5bwKtXd9uz65w==}
+    engines: {node: '>=8.0.0'}
 
   abbrev@1.0.3:
     resolution: {integrity: sha512-s07HMJf6O5iTLVDx9cH7c9VbOdrmzxE+AzWz9CPi94zVNBQQA3jIwIZKTrHQj4dGR1T/MdwMnVJzSpjaVEXtXw==}
@@ -1450,6 +2316,9 @@ packages:
     resolution: {integrity: sha512-AEWhJz6Yi6hWtN1Sqy/H4sZo/lLMJ/NftXxGaDy/TnOMmmjsRaZc/Ts+U4BsPoBQkuunTN6t8hk7iU9A+HBxLw==}
     engines: {node: '>= 10'}
 
+  argparse@3.0.4:
+    resolution: {integrity: sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==}
+
   array-source@0.0.4:
     resolution: {integrity: sha512-frNdc+zBn80vipY+GdcJkLEbMWj3xmzArYApmUGxoiV8uAu/ygcs9icPdsGdA26h0MkHUMW6EN2piIvVx+M5Mw==}
 
@@ -1485,6 +2354,9 @@ packages:
 
   base64-js@1.5.1:
     resolution: {integrity: sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==}
+
+  batch-processor@1.0.0:
+    resolution: {integrity: sha512-xoLQD8gmmR32MeuBHgH0Tzd5PuSZx71ZsbhVxOCRbgktZEPe4SQy7s9Z50uPp0F/f7iw2XmkHN2xkgbMfckMDA==}
 
   bidi-js@1.0.3:
     resolution: {integrity: sha512-RKshQI1R3YQ+n9YJz2QQ147P66ELpa1FQEg20Dk8oW9t2KgLbpDLLp9aGZ7y8WHSshDknG0bknqGw5/tyCs5tw==}
@@ -1531,6 +2403,10 @@ packages:
   buffers@0.1.1:
     resolution: {integrity: sha512-9q/rDEGSb/Qsvv2qvzIzdluL5k7AaJOTrw23z9reQthrbF7is4CtlT0DXyO1oei2DCp4uojjzQ7igaSHp1kAEQ==}
     engines: {node: '>=0.2.0'}
+
+  bwip-js@4.11.4:
+    resolution: {integrity: sha512-FOXnOQkinxog8FwxdnPB+8k2wRqwPnqXwxX37KcXOtMNW+9CinOkGv9MtIoRC4HX/UyogT0/9lIp6FDm2DcquQ==}
+    hasBin: true
 
   cac@6.7.14:
     resolution: {integrity: sha512-b6Ilus+c3RrdDk+JhLKUAQfzzgLEPy6wcXqS7f/xe1EETvsDP6GORG7SFuOs6cID5YkqchW/LXZbX5bc8j7ZcQ==}
@@ -1588,6 +2464,13 @@ packages:
   color-name@1.1.4:
     resolution: {integrity: sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==}
 
+  color-string@1.9.1:
+    resolution: {integrity: sha512-shrVawQFojnZv6xM40anx4CkoDP+fZsw/ZerEMsW/pyzsRbElpsL/DBVW7q3ExxwusdNXI3lXpuhEZkzs8p5Eg==}
+
+  color@4.2.3:
+    resolution: {integrity: sha512-1rXeuUUiGGrykh+CeBdu5Ie7OJwinCgQY0bc7GCRxy5xVHy+moaqkpL/jqQq0MtQOeYcrqEz4abc5f0KtU7W4A==}
+    engines: {node: '>=12.5.0'}
+
   combined-stream@1.0.8:
     resolution: {integrity: sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==}
     engines: {node: '>= 0.8'}
@@ -1599,6 +2482,9 @@ packages:
   commander@2.0.0:
     resolution: {integrity: sha512-qebjpyeaA/nJ4w3EO2cV2++/zEkccPnjWogzA2rff+Lk8ILI75vULeTmyd4wPxWdKwtP3J+G39IXVZadh0UHyw==}
     engines: {node: '>= 0.6.x'}
+
+  commander@2.20.3:
+    resolution: {integrity: sha512-GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ==}
 
   compress-commons@3.0.0:
     resolution: {integrity: sha512-FyDqr8TKX5/X0qo+aVfaZ+PVmNJHJeckFBlq8jZGSJOgnynhfifoyl24qaqdUdDIBe0EVTHByN6NAkqYvE/2Xg==}
@@ -1640,6 +2526,9 @@ packages:
   crelt@1.0.7:
     resolution: {integrity: sha512-aK6BbWfhf4U/wCcLHKPJl/xa6VkVstRaPywWtMKGwuOLc/wZTyQYuoxgvZnNsBvv7Kg3YTBQYYBCggcviQczuA==}
 
+  cropperjs@1.6.3:
+    resolution: {integrity: sha512-BRb0PRIzjbfM5n+i6L2D85pSbXI/w6cnnwb9W9cRKgAmbiP+OjDeq+Irhd86IujZDXm/7JWECfscllFIdrlmfw==}
+
   cross-spawn@7.0.6:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
     engines: {node: '>= 8'}
@@ -1650,6 +2539,9 @@ packages:
   css-tree@3.2.1:
     resolution: {integrity: sha512-X7sjQzceUhu1u7Y/ylrRZFU2FS6LRiFVp6rKLPg23y3x3c3DOKAwuXGDp+PAGjh6CSnCjYeAul8pcT8bAl+lSA==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0}
+
+  cssfilter@0.0.10:
+    resolution: {integrity: sha512-FAaLDaplstoRsDR8XGYH51znUN0UY7nMc6Z9/fvE8EXGwvJE9hu7W2vHwx1+bd6gCYnln9nLbzxFTrcO9YQDZw==}
 
   cssfontparser@1.2.1:
     resolution: {integrity: sha512-6tun4LoZnj7VN6YeegOVb67KBX/7JJsqvj+pv3ZA7F878/eN33AbGa5b/S/wXxS/tcp8nc40xRUrsPlxIyNUPg==}
@@ -1668,6 +2560,10 @@ packages:
     resolution: {integrity: sha512-rzUyPU/S7rwUflMyLc1ETDeBj0NRuHKKAcvukozwhshr6g6c5d8zh4c2gQjY2bZ0dXeGLWc1PF174P2tVvKhfg==}
     engines: {node: '>=12'}
 
+  d3-dispatch@3.0.2:
+    resolution: {integrity: sha512-sAzH4Y4nsLo8eSqw5jKiZt+LU2wZmL/qS+OkxQGjhwazB/D7TY34R/QK1eshfGr7cZEKymKZ/Haem7m+lu98Sg==}
+    engines: {node: '>=12'}
+
   d3-drag@3.0.0:
     resolution: {integrity: sha512-pWbUJLdETVA8lQNJecMxoXfH6x+mO2UQo8rSmZ+QqxcbyA3hfeprFgIT//HW2nlHChWeIIMwS2Fq+gEARkhTkg==}
     engines: {node: '>=12'}
@@ -1678,6 +2574,10 @@ packages:
 
   d3-ease@3.0.1:
     resolution: {integrity: sha512-wR/XK3D3XcLIZwpbvQwQ5fK+8Ykds1ip7A2Txe0yxncXSdq1L9skcG7blcedkOX+ZcgxGAmLX1FrRGbADwzi0w==}
+    engines: {node: '>=12'}
+
+  d3-ease@3.0.2:
+    resolution: {integrity: sha512-B5znKqRmKROAN4oHWQ50W/qisVjA9GXh2WMsVKdFVp4DxWmcrOsweqgUOUVsv5th96kwaZlokU6SlV4J3gak1w==}
     engines: {node: '>=12'}
 
   d3-geo@1.12.1:
@@ -1698,8 +2598,16 @@ packages:
     resolution: {integrity: sha512-fmTRWbNMmsmWq6xJV8D19U/gw/bwrHfNXxrIN+HfZgnzqTHp9jOmKMhsTUjXOJnZOdZY9Q28y4yebKzqDKlxlQ==}
     engines: {node: '>=12'}
 
+  d3-selection@3.0.1:
+    resolution: {integrity: sha512-ODSf35vqCrlCfp7hrm0eZjvOosSXSYLjqvIlhMBV9q9VOx7EBJG6pc+uXBswEZNJgCGJ+qnKYcWutbZDIxe/Xg==}
+    engines: {node: '>=12'}
+
   d3-timer@3.0.1:
     resolution: {integrity: sha512-ndfJ/JxxMd3nw31uyKoY2naivF+r29V+Lc0svZxe1JvvIRmi8hUsrMvdOwgS1o6uBHmiz91geQ0ylPP0aj1VUA==}
+    engines: {node: '>=12'}
+
+  d3-timer@3.0.2:
+    resolution: {integrity: sha512-1Il1aliroVSErrv5aulRBxAY+7+DnaoLIWGd1C6SsBTWDeobWiP/V69vwb8vT6abR1kKwaNe1196pmaQ1fK90A==}
     engines: {node: '>=12'}
 
   d3-transition@3.0.1:
@@ -1708,8 +2616,18 @@ packages:
     peerDependencies:
       d3-selection: 2 - 3
 
+  d3-transition@3.0.2:
+    resolution: {integrity: sha512-RcjCsdFgyFoDB+QXLC5m60ZkTN0k9zH+ovoLlTdJnDS1AbfbcuowiM4pCKSTOclNibS4f4J4cbv2m7O7y8NTOQ==}
+    engines: {node: '>=12'}
+    peerDependencies:
+      d3-selection: 2 - 3
+
   d3-zoom@3.0.0:
     resolution: {integrity: sha512-b8AmV3kfQaqWAuacbPuNbL6vahnOJflOhexLzMMNLga62+/nh0JzvJ0aO/5a5MVgUFGS7Hu1P9P03o3fJkDCyw==}
+    engines: {node: '>=12'}
+
+  d3-zoom@3.0.1:
+    resolution: {integrity: sha512-kfjD3BDQu/FOatpZ6JdMSyIoDwTxIpI29ySTI2J5ZlDaH1WbuJGQJ2Q9oJkWTEZEW98j6idezoomSD3Cn2zwiw==}
     engines: {node: '>=12'}
 
   data-urls@7.0.0:
@@ -1742,6 +2660,10 @@ packages:
   deep-equal@1.1.2:
     resolution: {integrity: sha512-5tdhKF6DbU7iIzrIOa1AOUt39ZRm13cmL1cGEh//aqR8x9+tNfbywRf0n5FD/18OKMdo7DNEtrX2t22ZAkI+eg==}
     engines: {node: '>= 0.4'}
+
+  deepmerge@4.3.1:
+    resolution: {integrity: sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A==}
+    engines: {node: '>=0.10.0'}
 
   define-data-property@1.1.4:
     resolution: {integrity: sha512-rBMvIzlpA8v6E+SJZoo++HAYqsLrkg7MSfIinMPFhmkorw7X+dOXVJQs+QT69zGkzMyfDnIMN2Wid1+NbL3T+A==}
@@ -1782,6 +2704,9 @@ packages:
   eastasianwidth@0.2.0:
     resolution: {integrity: sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==}
 
+  echarts@5.4.1:
+    resolution: {integrity: sha512-9ltS3M2JB0w2EhcYjCdmtrJ+6haZcW6acBolMGIuf01Hql1yrIV01L1aRj7jsaaIULJslEP9Z3vKlEmnJaWJVQ==}
+
   echarts@6.1.0:
     resolution: {integrity: sha512-q0yaFPggC9FUdsWH4blavRWFmxdrIodbkoKNAjJudAI6CA9gNPxHtV2RcZNEepZVlk4yvBYkOkbk6HIVpIyHZA==}
 
@@ -1795,11 +2720,17 @@ packages:
     peerDependencies:
       vue: ^3.3.7
 
+  element-resize-detector@1.2.4:
+    resolution: {integrity: sha512-Fl5Ftk6WwXE0wqCgNoseKWndjzZlDCwuPTcoVZfCP9R3EHQF8qUtr3YUPNETegRBOKqQKPW3n4kiIWngGi8tKg==}
+
   emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
 
   emoji-regex@9.2.2:
     resolution: {integrity: sha512-L18DaJsXSUk2+42pv8mLs5jJT2hqFkFE4j21wOmgbUqsZ2hL72NsUU785g9RXgo3s0ZNgVl42TiHp3ZtOv/Vyg==}
+
+  encode-utf8@1.0.3:
+    resolution: {integrity: sha512-ucAnuBEhUK4boH2HjVYG5Q2mQyPorvv0u/ocS+zhdw0S8AlHYY+GOFhP1Gio5z4icpP2ivFSvhtFjQi8+T9ppw==}
 
   end-of-stream@1.4.5:
     resolution: {integrity: sha512-ooEGc6HP26xXq/N+GCGOT0JKCLDGrq2bQUZrQ7gyrJiZANJ/8YDTxTpQBXGMn+WbIQXNVpyWymm7KYVICQnyOg==}
@@ -1817,6 +2748,10 @@ packages:
 
   entities@8.0.0:
     resolution: {integrity: sha512-zwfzJecQ/Uej6tusMqwAqU/6KL2XaB2VZ2Jg54Je6ahNBGNH6Ek6g3jjNCF0fG9EWQKGZNddNjU5F1ZQn/sBnA==}
+    engines: {node: '>=20.19.0'}
+
+  entities@8.1.0:
+    resolution: {integrity: sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==}
     engines: {node: '>=20.19.0'}
 
   es-define-property@1.0.1:
@@ -1842,6 +2777,10 @@ packages:
     resolution: {integrity: sha512-HrJrvZv5ayxBzPfwphOoNzkzOIIlifzk0KJrGK2c8R4+LKpMtpYLQeUdjnwjWv/LZlkH2laZk+4w78pi99D4Vw==}
     engines: {node: '>=18'}
     hasBin: true
+
+  escape-string-regexp@4.0.0:
+    resolution: {integrity: sha512-TtpcNJ3XAzx3Gq8sWRzJaVajRs0uVxA2YAkdb1jm2YkPz4G6egUFAyA3n5vtEIZefPk5Wa4UXbKuS5fKkJWdgA==}
+    engines: {node: '>=10'}
 
   escape-string-regexp@5.0.0:
     resolution: {integrity: sha512-/veY75JbMK4j1yjvuUxuVsiS/hr/4iHs9FTT6cgTexxdE0Ly/glccBAkloH/DofkjRbZU3bnoj38mOmhkZ0lHw==}
@@ -2065,6 +3004,9 @@ packages:
     resolution: {integrity: sha512-d7/ePgG4u3EjP5Q1bchwAmXzVi31co1iSzExDL+o2NtdGiLKZLO4LIPtWhfcMSfD37hyKpAEPF5PZFrZXhygCA==}
     engines: {node: '>=0.8.0'}
 
+  idb@8.0.4:
+    resolution: {integrity: sha512-jd0ITCrN+Zah4J7R/Z2jnR3W7A4BXDAjmo62MwWuSjxCiueUAf7X5rbodEdidWzeknwXHmLpdZkoiiCppNi30Q==}
+
   ieee754@1.2.1:
     resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
 
@@ -2094,6 +3036,9 @@ packages:
   is-arguments@1.2.0:
     resolution: {integrity: sha512-7bVbi0huj/wrIAOzb8U1aszg9kdi3KN/CyU19CTI7tAoZYEZoL9yCDXpbXN+uPsuWnP02cyug1gleqq+TU+YCA==}
     engines: {node: '>= 0.4'}
+
+  is-arrayish@0.3.4:
+    resolution: {integrity: sha512-m6UrgzFVUYawGBh1dUsWR5M2Clqic9RVXC/9f8ceNlv2IcO9j9J/z8UoCLPqtsPBFNzEpfR3xftohbfqDx8EQA==}
 
   is-date-object@1.1.0:
     resolution: {integrity: sha512-PwwhEakHVKTdRNVOw+/Gyh0+MzlCl4R6qKvkhuvLtPMggI1WAHt9sOwZxQLSGpUaDnrdyDsomoRgNnCfKNSXXg==}
@@ -2147,6 +3092,9 @@ packages:
     resolution: {integrity: sha512-kWmLKn2tRtfYMF/BakihVVRzBKOxz4gJMiL2Rj91WnAB5TPZumSH99R/Yf1qE1u4uRimvCSJfm6hnxohXeEXjQ==}
     engines: {node: '>=14'}
 
+  jquery@3.8.0:
+    resolution: {integrity: sha512-AOYt0viqPysMUTq45O8gF9DuOnBT3Il/8WtM/TT8z/2QeGsZ70ImwSJtNFxznn2R71v8yIgaEunOGo82OY/f0g==}
+
   js-beautify@1.14.9:
     resolution: {integrity: sha512-coM7xq1syLcMyuVGyToxcj2AlzhkDjmfklL8r0JgJ7A76wyGMpJ1oA35mr4APdYNO/o/4YY8H54NQIJzhMbhBg==}
     engines: {node: '>=12'}
@@ -2161,6 +3109,9 @@ packages:
   js-tokens@9.0.1:
     resolution: {integrity: sha512-mxa9E9ITFOt0ban3j6L5MpjwegGz6lBQmM1IJkWeBZGcMxto50+eWdjC/52xDbS2vy0k7vIMK0Fe2wfL9OQSpQ==}
 
+  jsbarcode@3.12.3:
+    resolution: {integrity: sha512-CuHU9hC6dPsHF5oVFMo8NW76uQVjH4L22CsP4hW+dNnGywJHC/B0ThA1CTDVLnxKLrrpYdicBLnd2xsgTfRnvg==}
+
   jsdom@29.1.1:
     resolution: {integrity: sha512-ECi4Fi2f7BdJtUKTflYRTiaMxIB0O6zfR1fX0GXpUrf6flp8QIYn1UT20YQqdSOfk2dfkCwS8LAFoJDEppNK5Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24.0.0}
@@ -2169,6 +3120,10 @@ packages:
     peerDependenciesMeta:
       canvas:
         optional: true
+
+  jsonrepair@3.15.0:
+    resolution: {integrity: sha512-wy8OTjwsJwQRnQJkKnMJJ9vcytRdBPAgIF/Hy6+s1dAj42BHMKiyL8JzEieIl3JY7idt8eyHwBWTO8mh/+mtwA==}
+    hasBin: true
 
   jspdf@4.2.1:
     resolution: {integrity: sha512-YyAXyvnmjTbR4bHQRLzex3CuINCDlQnBqoSYyjJwTP2x9jDLuKDzy7aKUl0hgx3uhcl7xzg32agn5vlie6HIlQ==}
@@ -2256,6 +3211,9 @@ packages:
   lightningcss@1.33.0:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
+
+  linkify-it@6.1.0:
+    resolution: {integrity: sha512-wJ/TwpSDTLepCrQoYWYIExIKg5Zchex2Nn5yk2mFnB+6PtdkHtyLx742md9csRjjOnGkKIS/RrbY7l8D6gT9Vw==}
 
   listenercount@1.0.1:
     resolution: {integrity: sha512-3mk/Zag0+IJxeDrxSgaDPy4zZ3w05PRZeJNnlWhzFz5OkX49J4krc+A8X2d2M69vGMBEX0uyl8M+W+8gH+kBqQ==}
@@ -2351,12 +3309,19 @@ packages:
     resolution: {integrity: sha512-hXdUTZYIVOt1Ex//jAQi+wTZZpUpwBj/0QsOzqegb3rGMMeJiSEu5xLHnYfBrRV4RH2+OCSOO95Is/7x1WJ4bw==}
     engines: {node: '>=10'}
 
+  markdown-it@15.0.3:
+    resolution: {integrity: sha512-+Az7Ojz3iRGu8KYMvJ6xVhvrxP3eE+vEtJX75Ow88XBpcQNV/0lGX5ZynIIBftREo4DC2jsveAMDaeltmm8QvQ==}
+    hasBin: true
+
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
     engines: {node: '>= 0.4'}
 
   mdn-data@2.27.1:
     resolution: {integrity: sha512-9Yubnt3e8A0OKwxYSXyhLymGW4sCufcLG6VdiDdUGVkPhpqLxlvP5vl1983gQjJl3tqbrM731mjaZaP68AgosQ==}
+
+  mdurl@2.1.0:
+    resolution: {integrity: sha512-1+HBaOx0zi/dQWht8rNv9MYf9qqpqL/kxI0hXImU6Y547zM6Sni8BQibt7ifgMcYtQg41ao3Ivd6cnSM86inpg==}
 
   memoize-one@6.0.0:
     resolution: {integrity: sha512-rkpe71W0N0c0Xz6QD0eJETuWAJGnJ9afsl1srmwPrI+yBCkge5EycXXbYRyvL29zZVUWQCY7InPRCv3GDXuZNw==}
@@ -2368,6 +3333,9 @@ packages:
   mime-types@2.1.35:
     resolution: {integrity: sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==}
     engines: {node: '>= 0.6'}
+
+  mind-elixir@3.3.2:
+    resolution: {integrity: sha512-SHHospQXT7ARaNMMnaZLFzBsOela9tc8rgSYHPhAPrV8Jxh6MCo1X8qQxJAvuqIVvN8uSGnXf+Po4nhzzSmWWQ==}
 
   minimatch@10.2.5:
     resolution: {integrity: sha512-MULkVLfKGYDFYejP07QOurDLLQpcjk7Fw+7jXS2R2czRQzR56yHRveU5NDJEOviH+hETZKSkIk5c+T23GjFUMg==}
@@ -2428,6 +3396,9 @@ packages:
   normalize-wheel-es@1.2.0:
     resolution: {integrity: sha512-Wj7+EJQ8mSuXr2iWfnujrimU35R2W4FAErEyTmJoJ7ucwTn2hOUSsRehMb5RSYkxXGTM7Y9QpvPmp++w5ftoJw==}
 
+  nzh@1.0.14:
+    resolution: {integrity: sha512-wKgaqCSZdrySvB4RWop5g+v6IDv2IErsT6rjq06Bg0yiT9hiHYZO12GMGx/xweGVLcO2lDjX5RqWD0S/Jy9z5Q==}
+
   object-is@1.1.6:
     resolution: {integrity: sha512-F8cZ+KfGlSGi09lJT7/Nd6KJZ9ygtvYC0/UYYLI9nmQKLMnydpB9yvbv9K1uSkEu7FU9vYPmVwLg328tX+ot3Q==}
     engines: {node: '>= 0.4'}
@@ -2442,6 +3413,9 @@ packages:
 
   once@1.4.0:
     resolution: {integrity: sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==}
+
+  orderedmap@2.1.1:
+    resolution: {integrity: sha512-TvAWxi0nDe1j/rtMcWcIj94+Ffe6n7zhow33h40SKxmsmozs6dz/e+EajymfoFcHd7sxNn8yHM8839uixMOV6g==}
 
   p-limit@2.2.0:
     resolution: {integrity: sha512-pZbTJpoUsCzV48Mc9Nh51VbwO0X9cuPFE8gYwx9BTCt9SF8/b7Zljd2fVgOxhIF/HDTKgpVzs+GPhyKfjLLFRQ==}
@@ -2564,6 +3538,64 @@ packages:
   process-nextick-args@2.0.1:
     resolution: {integrity: sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag==}
 
+  prosemirror-changeset@2.4.6:
+    resolution: {integrity: sha512-P0cY3DSLm4M2boUOCmHDyaID5o6HgWmb21Bvs9p8lLqfJjKBBEHG5Ma5qW5SCmwOYamtWOLf2k+yvt6077zlTg==}
+
+  prosemirror-collab@1.3.1:
+    resolution: {integrity: sha512-4SnynYR9TTYaQVXd/ieUvsVV4PDMBzrq2xPUWutHivDuOshZXqQ5rGbZM84HEaXKbLdItse7weMGOUdDVcLKEQ==}
+
+  prosemirror-commands@1.7.2:
+    resolution: {integrity: sha512-q6Q6szxqdu9Xd6EcdKsqXghu5nQdZTpB4Q9yd04WRc7/jt763e/rT60Owh0L1GYY+T46o5rD+9lEN36dZS43tw==}
+
+  prosemirror-dropcursor@1.8.4:
+    resolution: {integrity: sha512-VmKxhcA6a+h5oPSYmfF1ZNeQqPbyYaIxqZsKqeYCyTlPtrjUgNaHL3P8vVaO19oqAV0zuaM/axkowZHrB1P3Tg==}
+
+  prosemirror-gapcursor@1.4.1:
+    resolution: {integrity: sha512-pMdYaEnjNMSwl11yjEGtgTmLkR08m/Vl+Jj443167p9eB3HVQKhYCc4gmHVDsLPODfZfjr/MmirsdyZziXbQKw==}
+
+  prosemirror-history@1.5.2:
+    resolution: {integrity: sha512-/VCI9OUPT69PzzoKmLJ6xLTkMCXmpt/M6/tOlctR5DjSAinniYgjkw6Ao/Obmq/f5mG5csTQi6a9AWhwFVLSNA==}
+
+  prosemirror-inputrules@1.7.0:
+    resolution: {integrity: sha512-8osbijqTD9BtFWbtWbrJ47zvwwiC4/+Y993VzCKRYjPw3jK+CixvRlFu7UgT6mExqPnu12WOh+IF9l6921vqhA==}
+
+  prosemirror-keymap@1.2.3:
+    resolution: {integrity: sha512-4HucRlpiLd1IPQQXNqeo81BGtkY8Ai5smHhKW9jjPKRc2wQIxksg7Hl1tTI2IfT2B/LgX6bfYvXxEpJl7aKYKw==}
+
+  prosemirror-markdown@1.14.0:
+    resolution: {integrity: sha512-vfk0+TJfLX+Lja+wdDrMvSG9AqvHwLjnnhFJehn8dkZp9AiMryiM80EUS23wd0EVFQsGVGaXPjk5kgT9xEvl5g==}
+
+  prosemirror-menu@1.3.2:
+    resolution: {integrity: sha512-6VgUJTYod0nMBlCaYJGhXGLu7Gt4AvcwcOq0YfJCY/6Uh+3S7UsWhpy6rJFCBFOmonq1hD8KyWOtZhkppd4YPg==}
+
+  prosemirror-model@1.25.13:
+    resolution: {integrity: sha512-MlDMWGjYXaYOeCiO17jcybntCOzPnN+97U0809ke2QsgPtxW3n5/sD6ZKyJONUgMw1iP93ohZTjeKjnRJ7L6kQ==}
+
+  prosemirror-schema-basic@1.2.5:
+    resolution: {integrity: sha512-McBWhfgOfThyu3Nltbs8SOUbM4t/h0pxteibaaHd1QR4S+F1t0u7M1ETaCE6/cveFoF+2fowTIBNkJOyeZQjNg==}
+
+  prosemirror-schema-list@1.6.1:
+    resolution: {integrity: sha512-QiL/QjgCWr+3Mhukm48E5d3XCC8lVEIanixGkXbWKUyxCUGy4ntVffFapmMwQ4vxhZw+8i7117W2N6FSyqyWfA==}
+
+  prosemirror-state@1.4.4:
+    resolution: {integrity: sha512-6jiYHH2CIGbCfnxdHbXZ12gySFY/fz/ulZE333G6bPqIZ4F+TXo9ifiR86nAHpWnfoNjOb3o5ESi7J8Uz1jXHw==}
+
+  prosemirror-tables@1.8.5:
+    resolution: {integrity: sha512-V/0cDCsHKHe/tfWkeCmthNUcEp1IVO3p6vwN8XtwE9PZQLAZJigbw3QoraAdfJPir4NKJtNvOB8oYGKRl+t0Dw==}
+
+  prosemirror-trailing-node@3.0.0:
+    resolution: {integrity: sha512-xiun5/3q0w5eRnGYfNlW1uU9W6x5MoFKWwq/0TIRgt09lv7Hcser2QYV8t4muXbEr+Fwo0geYn79Xs4GKywrRQ==}
+    peerDependencies:
+      prosemirror-model: ^1.22.1
+      prosemirror-state: ^1.4.2
+      prosemirror-view: ^1.33.8
+
+  prosemirror-transform@1.12.7:
+    resolution: {integrity: sha512-/e87cbxcM5WJOJrL1IrM9gJqO3EK8LdQoPvs+r4ss1lRO5t5QeqkU0SlmDvcitCSDUbm8s/MxbBB6ds4pY6Xlg==}
+
+  prosemirror-view@1.44.0:
+    resolution: {integrity: sha512-Ga7889C0DYI1AI0zzgXBNVElPRLh6B2+K87XLjza90Bm/02XyEGXUr0gnla+Oefv7krvo3VIUDwM+YHKU9xGxg==}
+
   proto-list@1.2.4:
     resolution: {integrity: sha512-vtK/94akxsTMhe0/cbfpR+syPuszcuwhqVjJq26CuNDgFGj682oRBXOP5MJpv2r7JtE8MsiepGIqvvOTBwn2vA==}
 
@@ -2574,9 +3606,18 @@ packages:
     resolution: {integrity: sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==}
     engines: {node: '>=10'}
 
+  punycode.js@2.3.1:
+    resolution: {integrity: sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA==}
+    engines: {node: '>=6'}
+
   punycode@2.3.1:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
+
+  qrcode@1.5.1:
+    resolution: {integrity: sha512-nS8NJ1Z3md8uTjKtP+SGGhfqmTCs5flU/xR623oI0JX+Wepz9R8UrRVCTBTJm3qGw3rH6jJ6MUHjkDx15cxSSg==}
+    engines: {node: '>=10.13.0'}
+    hasBin: true
 
   qrcode@1.5.4:
     resolution: {integrity: sha512-1ca71Zgiu6ORjHqFBDpnSMTR2ReToX4l1Au1VFLyVeBTFavzQnv5JxMFr3ukHVKpSrSA2MCk0lNJSykjUfz7Zg==}
@@ -2696,6 +3737,9 @@ packages:
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
 
+  rope-sequence@1.3.4:
+    resolution: {integrity: sha512-UT5EDe2cu2E/6O4igUr5PSFs23nvvukicWHx6GnOPlHAiiYbzNuCRQCuiUdHJQcqKalLKlrYJnjY0ySGsXNQXQ==}
+
   roughjs@4.6.6:
     resolution: {integrity: sha512-ZUz/69+SYpFN/g/lUlo2FXcIjRkSu3nDarreVdGGndHEBJ6cXPdKguS8JGxwj5HA5xIbVKSmLgr5b3AWxtRfvQ==}
 
@@ -2755,6 +3799,10 @@ packages:
     resolution: {integrity: sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==}
     engines: {node: '>=8'}
 
+  shepherd.js@11.1.1:
+    resolution: {integrity: sha512-7nVEgLTZUu5qQCKTlzQeKL1AQd2rG9Y9iqzZUgGvCFwMUZZhfwtZ6eEyMWMYw0zl8qKjSrjgzxFOe+SpfO43aA==}
+    engines: {node: 16.* || >= 18}
+
   siginfo@2.0.0:
     resolution: {integrity: sha512-ybx0WO1/8bSBLEWXZvEd7gMW3Sn3JFlW3TvX1nREbDLRNQNaeNN8WK0meBwPdAaOI7TtRRRJn/Es1zhrrCHu7g==}
 
@@ -2764,6 +3812,9 @@ packages:
 
   simple-statistics@7.9.3:
     resolution: {integrity: sha512-WXpxUfo7BJCRpyl4besiuMV7wNj9xiPIq7IKmUQO4upIaF8pK2AXwhjttHN5L8KXZrLkGMCHGHq4p+pJXiIahQ==}
+
+  simple-swizzle@0.2.4:
+    resolution: {integrity: sha512-nAu1WFPQSMNr2Zn9PGSZK9AGn4t/y97lEm+MXTtUDwfP0ksAIX4nO+6ruD9Jwut4C49SB1Ws+fbXsm/yScWOHw==}
 
   simplify-geojson@1.0.5:
     resolution: {integrity: sha512-02l1W4UipP5ivNVq6kX15mAzCRIV1oI3tz0FUEyOsNiv1ltuFDjbNhO+nbv/xhbDEtKqWLYuzpWhUsJrjR/ypA==}
@@ -2807,6 +3858,9 @@ packages:
   stream-source@0.3.5:
     resolution: {integrity: sha512-ZuEDP9sgjiAwUVoDModftG0JtYiLUV8K4ljYD1VyUMRWtbVf92474o4kuuul43iZ8t/hRuiDAx1dIJSvirrK/g==}
 
+  streamsaver@2.0.6:
+    resolution: {integrity: sha512-LK4e7TfCV8HzuM0PKXuVUfKyCB1FtT9L0EGxsFk5Up8njj0bXK8pJM9+Wq2Nya7/jslmCQwRK39LFm55h7NBTw==}
+
   string-width@4.2.0:
     resolution: {integrity: sha512-zUz5JD+tgqtuDjMhwIg5uFVV3dtqZ9yQJlZVfq4I01/K5Paj5UHj7VyrQOJvzawSVlKpObApbfD0Ed6yJc+1eg==}
     engines: {node: '>=8'}
@@ -2848,6 +3902,9 @@ packages:
 
   symbol-tree@3.2.4:
     resolution: {integrity: sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw==}
+
+  tailwind-merge@1.8.0:
+    resolution: {integrity: sha512-tER/2SbYRdfPYg6m4pDWZSlbymLTmDi+dx4iCsJmgmz4UDGzgnVelOvBe3GNtGCw9Bmc4MiObfJJbKeVL+KnMQ==}
 
   tar-stream@2.1.2:
     resolution: {integrity: sha512-UaF6FoJ32WqALZGOIAApXx+OdxhekNMChu6axLJR85zMMjXKWFGjbIRe+J6P4UnRGg9rAwWvbTT0oI7hD/Un7Q==}
@@ -2940,6 +3997,9 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
+  uc.micro@3.0.0:
+    resolution: {integrity: sha512-U3PppEkleoTnIfi8BozMx3yju3qc/L6SwqWo2Sw+54PX+PX0q9I+r1Um5HCmqD7n9VDX5/v3vQH/AjA6deDdtw==}
+
   ufo@1.6.4:
     resolution: {integrity: sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA==}
 
@@ -2949,6 +4009,9 @@ packages:
   undici@7.28.0:
     resolution: {integrity: sha512-cRZYrTDwWznlnRiPjggAGxZXanty6M8RV1ff8Wm4LWXBp7/IG8v5DnOm74DtUBp9OONpK75YlPnIjQqX0dBDtA==}
     engines: {node: '>=20.18.1'}
+
+  unicode-segmenter@0.14.5:
+    resolution: {integrity: sha512-jHGmj2LUuqDcX3hqY12Ql+uhUTn8huuxNZGq7GvtF6bSybzH3aFgedYu/KTzQStEgt1Ra2F3HxadNXsNjb3m3g==}
 
   unimport@5.7.0:
     resolution: {integrity: sha512-njnL6sp8lEA8QQbZrt+52p/g4X0rw3bnGGmUcJnt1jeG8+iiqO779aGz0PirCtydAIVcuTBRlJ52F0u46z309Q==}
@@ -3164,6 +4227,15 @@ packages:
       '@vue/composition-api':
         optional: true
 
+  vue-draggable-plus@0.6.1:
+    resolution: {integrity: sha512-FbtQ/fuoixiOfTZzG3yoPl4JAo9HJXRHmBQZFB9x2NYCh6pq0TomHf7g5MUmpaDYv+LU2n6BPq2YN9sBO+FbIg==}
+    peerDependencies:
+      '@types/sortablejs': ^1.15.0
+      '@vue/composition-api': '*'
+    peerDependenciesMeta:
+      '@vue/composition-api':
+        optional: true
+
   vue-echarts@7.0.3:
     resolution: {integrity: sha512-/jSxNwOsw5+dYAUcwSfkLwKPuzTQ0Cepz1LxCOpj2QcHrrmUa/Ql0eQqMmc1rTPQVrh2JQ29n2dhq75ZcHvRDw==}
     peerDependencies:
@@ -3185,6 +4257,10 @@ packages:
     peerDependencies:
       vue: ^3.3.0
 
+  vue-plugin-hiprint@0.0.60:
+    resolution: {integrity: sha512-a5uOMn6Nr4qlYYaVNbQKwRZJa8UcNMTflfi6J430/NDtySJB+5ArE8I8+NLjgVV56x3/qdUBs/GWuZCX5Umv1w==}
+    engines: {node: '>=16'}
+
   vue-router@4.6.4:
     resolution: {integrity: sha512-Hz9q5sa33Yhduglwz6g9skT8OBPii+4bFn88w6J+J4MfEo4KRRpmiNG/hHHkdbRFlLBOqxN8y8gf2Fb0MTUgVg==}
     peerDependencies:
@@ -3195,6 +4271,9 @@ packages:
     hasBin: true
     peerDependencies:
       typescript: '>=5.0.0'
+
+  vue3-grid-layout@1.0.0:
+    resolution: {integrity: sha512-rFiHnlBFxkY9ojh0YB+cSKCE9A9/mhdbgaPARWD7r2yHPWxV9tHDPbMAN+uycsIDF7ikBpNgeQ9PfeiGaXHUWw==}
 
   vue@3.5.44:
     resolution: {integrity: sha512-dvvmaOCG7lAMkJTPqPwWeGMsPS6DIsFsfZDUgBp9V6mHf9b3+/wyVwYR4Es+WV6uJC0FKRxp81Obcq0ZwUcGFQ==}
@@ -3289,8 +4368,18 @@ packages:
     resolution: {integrity: sha512-TEU+nJVUUnA4CYJFLvK5X9AOeH4KvDvhIfm0vV1GaQRtchnG0hgK5p8hw/xjv8cunWYCsiPCSDzObPyhEwq3KQ==}
     engines: {node: '>=0.4.0'}
 
+  xss@1.0.14:
+    resolution: {integrity: sha512-og7TEJhXvn1a7kzZGQ7ETjdQVS2UfZyTlsEdDOqvQF7GoxNfY+0YLCzBy1kPdsDDx4QuNAonQPddpsn6Xl/7sw==}
+    engines: {node: '>= 0.10.0'}
+    hasBin: true
+
   y18n@4.0.3:
     resolution: {integrity: sha512-JKhqTOwSrqNA1NY5lSztJ1GrBiUodLMmIZuLiDaMRJ+itFd+ABVE8XBjOvIWL+rSqNDC74LCSFmlb/U4UZ4hJQ==}
+
+  yaml@2.9.1:
+    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
+    engines: {node: '>= 14.6'}
+    hasBin: true
 
   yargs-parser@18.1.3:
     resolution: {integrity: sha512-o50j0JeToy/4K6OZcaQmW6lyXXKhq7csREXcDwk2omFPJEwUNOVtJKvmDr9EI1fAJZUyZcRF7kxGBWmRXudrCQ==}
@@ -3303,6 +4392,9 @@ packages:
   zip-stream@4.0.0:
     resolution: {integrity: sha512-JhB4OLtlalLz1jXW7o+HcpEZA0LMVL2sumEaCJKrbRyug2z3Ki1xuqLg1yGUsnFMFdLmOkbwT4a67UavcgcThw==}
     engines: {node: '>= 10'}
+
+  zrender@5.4.1:
+    resolution: {integrity: sha512-M4Z05BHWtajY2241EmMPHglDQAJ1UyHQcYsxDNzD9XLSkPDqMq4bB28v9Pb4mvHnVQ0GxyTklZ/69xCFP6RXBA==}
 
   zrender@6.1.0:
     resolution: {integrity: sha512-oEGMDB6pOP2S6OwRR4PdVv610zrjnA3Bh+JnSG12fYJlBKjtNAoEb5fSUoCOOINlH96I2fU38/A2UpRKs67xYQ==}
@@ -3367,9 +4459,19 @@ snapshots:
 
   '@bcoe/v8-coverage@1.0.2': {}
 
+  '@better-scroll/core@2.5.0':
+    dependencies:
+      '@better-scroll/shared-utils': 2.5.1
+
+  '@better-scroll/shared-utils@2.5.1': {}
+
   '@bramus/specificity@2.4.2':
     dependencies:
       css-tree: 3.2.1
+
+  '@claviska/jquery-minicolors@2.3.6(jquery@3.8.0)':
+    dependencies:
+      jquery: 3.8.0
 
   '@codemirror/autocomplete@6.20.3':
     dependencies:
@@ -3603,6 +4705,108 @@ snapshots:
       '@iconify/types': 2.0.0
       import-meta-resolve: 4.2.0
 
+  '@interactjs/actions@1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)':
+    dependencies:
+      '@interactjs/core': 1.10.29(@interactjs/utils@1.10.29)
+      '@interactjs/utils': 1.10.29
+    optionalDependencies:
+      '@interactjs/interact': 1.10.29
+
+  '@interactjs/auto-scroll@1.10.29(@interactjs/utils@1.10.29)':
+    dependencies:
+      '@interactjs/utils': 1.10.29
+    optionalDependencies:
+      '@interactjs/interact': 1.10.29
+
+  '@interactjs/auto-start@1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)':
+    dependencies:
+      '@interactjs/core': 1.10.29(@interactjs/utils@1.10.29)
+      '@interactjs/utils': 1.10.29
+    optionalDependencies:
+      '@interactjs/interact': 1.10.29
+
+  '@interactjs/core@1.10.29(@interactjs/utils@1.10.29)':
+    dependencies:
+      '@interactjs/utils': 1.10.29
+
+  '@interactjs/dev-tools@1.10.29(@interactjs/modifiers@1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)(typescript@5.9.3)':
+    dependencies:
+      '@interactjs/modifiers': 1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)
+      '@interactjs/utils': 1.10.29
+    optionalDependencies:
+      '@interactjs/interact': 1.10.29
+      vue: 3.5.44(typescript@5.9.3)
+    transitivePeerDependencies:
+      - typescript
+
+  '@interactjs/inertia@1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/modifiers@1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)':
+    dependencies:
+      '@interactjs/core': 1.10.29(@interactjs/utils@1.10.29)
+      '@interactjs/modifiers': 1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)
+      '@interactjs/offset': 1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)
+      '@interactjs/utils': 1.10.29
+    optionalDependencies:
+      '@interactjs/interact': 1.10.29
+
+  '@interactjs/interact@1.10.29':
+    dependencies:
+      '@interactjs/core': 1.10.29(@interactjs/utils@1.10.29)
+      '@interactjs/utils': 1.10.29
+
+  '@interactjs/interactjs@1.10.29(typescript@5.9.3)':
+    dependencies:
+      '@interactjs/actions': 1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)
+      '@interactjs/auto-scroll': 1.10.29(@interactjs/utils@1.10.29)
+      '@interactjs/auto-start': 1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)
+      '@interactjs/core': 1.10.29(@interactjs/utils@1.10.29)
+      '@interactjs/dev-tools': 1.10.29(@interactjs/modifiers@1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)(typescript@5.9.3)
+      '@interactjs/inertia': 1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/modifiers@1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)
+      '@interactjs/interact': 1.10.29
+      '@interactjs/modifiers': 1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)
+      '@interactjs/offset': 1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)
+      '@interactjs/pointer-events': 1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)
+      '@interactjs/reflow': 1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)
+      '@interactjs/utils': 1.10.29
+    transitivePeerDependencies:
+      - typescript
+
+  '@interactjs/modifiers@1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)':
+    dependencies:
+      '@interactjs/core': 1.10.29(@interactjs/utils@1.10.29)
+      '@interactjs/snappers': 1.10.29(@interactjs/utils@1.10.29)
+      '@interactjs/utils': 1.10.29
+    optionalDependencies:
+      '@interactjs/interact': 1.10.29
+
+  '@interactjs/offset@1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)':
+    dependencies:
+      '@interactjs/core': 1.10.29(@interactjs/utils@1.10.29)
+      '@interactjs/utils': 1.10.29
+    optionalDependencies:
+      '@interactjs/interact': 1.10.29
+
+  '@interactjs/pointer-events@1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)':
+    dependencies:
+      '@interactjs/core': 1.10.29(@interactjs/utils@1.10.29)
+      '@interactjs/utils': 1.10.29
+    optionalDependencies:
+      '@interactjs/interact': 1.10.29
+
+  '@interactjs/reflow@1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)':
+    dependencies:
+      '@interactjs/core': 1.10.29(@interactjs/utils@1.10.29)
+      '@interactjs/utils': 1.10.29
+    optionalDependencies:
+      '@interactjs/interact': 1.10.29
+
+  '@interactjs/snappers@1.10.29(@interactjs/utils@1.10.29)':
+    dependencies:
+      '@interactjs/utils': 1.10.29
+    optionalDependencies:
+      '@interactjs/interact': 1.10.29
+
+  '@interactjs/utils@1.10.29': {}
+
   '@intlify/core-base@11.4.16':
     dependencies:
       '@intlify/devtools-types': 11.4.16
@@ -3741,6 +4945,11 @@ snapshots:
 
   '@one-ini/wasm@0.1.1': {}
 
+  '@opentiny/fluent-editor@3.25.12':
+    dependencies:
+      lodash-es: 4.18.1
+      quill: 2.0.3
+
   '@opentiny/fluent-editor@4.1.2':
     dependencies:
       quill: 2.0.3
@@ -3748,6 +4957,2021 @@ snapshots:
       quill-i18n: 0.2.0(quill@2.0.3)
       quill-shortcut-key: 0.2.1(quill@2.0.3)
       quill-table-up: 3.5.2(quill@2.0.3)
+
+  '@opentiny/tiny-robot-kit@1.0.0(vue@3.5.44(typescript@5.9.3))':
+    dependencies:
+      idb: 8.0.4
+      vue: 3.5.44(typescript@5.9.3)
+      yaml: 2.9.1
+
+  '@opentiny/tiny-robot-svgs@1.0.0(vue@3.5.44(typescript@5.9.3))':
+    dependencies:
+      vue: 3.5.44(typescript@5.9.3)
+
+  '@opentiny/tiny-robot@1.0.0(@opentiny/tiny-robot-kit@1.0.0(vue@3.5.44(typescript@5.9.3)))(dompurify@3.4.17)(markdown-it@15.0.3)(vue@3.5.44(typescript@5.9.3))':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@opentiny/tiny-robot-kit': 1.0.0(vue@3.5.44(typescript@5.9.3))
+      '@opentiny/tiny-robot-svgs': 1.0.0(vue@3.5.44(typescript@5.9.3))
+      '@opentiny/vue': 3.32.0
+      '@tiptap/core': 3.17.1(@tiptap/pm@3.17.1)
+      '@tiptap/extension-character-count': 3.17.1(@tiptap/extensions@3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1))
+      '@tiptap/extension-document': 3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))
+      '@tiptap/extension-history': 3.17.1(@tiptap/extensions@3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1))
+      '@tiptap/extension-paragraph': 3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))
+      '@tiptap/extension-placeholder': 3.17.1(@tiptap/extensions@3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1))
+      '@tiptap/extension-text': 3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))
+      '@tiptap/extensions': 3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1)
+      '@tiptap/pm': 3.17.1
+      '@tiptap/vue-3': 3.17.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1)(vue@3.5.44(typescript@5.9.3))
+      '@vueuse/core': 13.9.0(vue@3.5.44(typescript@5.9.3))
+      dompurify: 3.4.17
+      jsonrepair: 3.15.0
+      markdown-it: 15.0.3
+      unicode-segmenter: 0.14.5
+      vue: 3.5.44(typescript@5.9.3)
+    optionalDependencies:
+      '@tiptap/extension-bubble-menu': 3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1)
+      '@tiptap/extension-floating-menu': 3.17.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1)
+
+  '@opentiny/utils@3.32.0':
+    dependencies:
+      xss: 1.0.14
+
+  '@opentiny/vue-action-menu@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dropdown': 3.32.0
+      '@opentiny/vue-dropdown-item': 3.32.0
+      '@opentiny/vue-dropdown-menu': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-action-sheet@3.32.0':
+    dependencies:
+      '@better-scroll/core': 2.5.0
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-drawer': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-alert@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-amount@3.32.0':
+    dependencies:
+      '@opentiny/vue-action-sheet': 3.32.0
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-currency': 3.32.0
+      '@opentiny/vue-date-picker': 3.32.0
+      '@opentiny/vue-date-picker-mobile-first': 3.32.0
+      '@opentiny/vue-filter-box': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-radio': 3.32.0
+      '@opentiny/vue-radio-group': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-anchor@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-area@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-select': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-async-flowchart@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-flowchart': 3.32.0
+      '@opentiny/vue-loading': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-autocomplete@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-scrollbar': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-badge@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-base-select@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-checkbox': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-filter-box': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-recycle-scroller': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-scrollbar': 3.32.0
+      '@opentiny/vue-select-dropdown': 3.32.0
+      '@opentiny/vue-tag': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+      '@opentiny/vue-tree': 3.32.0
+
+  '@opentiny/vue-breadcrumb-item@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-breadcrumb@3.32.0':
+    dependencies:
+      '@opentiny/vue-breadcrumb-item': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-bulletin-board@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-tab-item': 3.32.0
+      '@opentiny/vue-tabs': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-button-group@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-button@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-calendar-bar@3.32.0':
+    dependencies:
+      '@opentiny/vue-cascader-select': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-calendar-view@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-date-picker': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-radio-button': 3.32.0
+      '@opentiny/vue-radio-group': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-slider-button': 3.32.0
+      '@opentiny/vue-slider-button-group': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-calendar@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-card-group@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-card-template@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-card@3.32.0':
+    dependencies:
+      '@opentiny/vue-checkbox': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dropdown': 3.32.0
+      '@opentiny/vue-dropdown-item': 3.32.0
+      '@opentiny/vue-dropdown-menu': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-radio': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-carousel-item@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-carousel@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-cascader-menu@3.32.0':
+    dependencies:
+      '@opentiny/vue-cascader-node': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-scrollbar': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-cascader-mobile@3.32.0':
+    dependencies:
+      '@opentiny/vue-action-sheet': 3.32.0
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-exception': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-cascader-node@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-checkbox': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-radio': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-cascader-panel@3.32.0':
+    dependencies:
+      '@opentiny/vue-cascader-menu': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-cascader-select@3.32.0':
+    dependencies:
+      '@opentiny/vue-action-sheet': 3.32.0
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-cascader-view@3.32.0':
+    dependencies:
+      '@opentiny/vue-action-sheet': 3.32.0
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-checkbox': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-exception': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-cascader@3.32.0':
+    dependencies:
+      '@opentiny/vue-cascader-mobile': 3.32.0
+      '@opentiny/vue-cascader-panel': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-filter-box': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-scrollbar': 3.32.0
+      '@opentiny/vue-tag': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-cell@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-checkbox-button@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-checkbox-group@3.32.0':
+    dependencies:
+      '@opentiny/vue-checkbox': 3.32.0
+      '@opentiny/vue-checkbox-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-checkbox@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-col@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-collapse-item@3.32.0':
+    dependencies:
+      '@opentiny/vue-collapse-transition': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-collapse-transition@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-collapse@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-color-picker@3.32.0':
+    dependencies:
+      '@opentiny/vue-color-select-panel': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-color-select-panel@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-collapse': 3.32.0
+      '@opentiny/vue-collapse-item': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-numeric': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-select': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-column-list-group@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-column-list-item@3.32.0':
+    dependencies:
+      '@opentiny/vue-checkbox': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dropdown': 3.32.0
+      '@opentiny/vue-dropdown-item': 3.32.0
+      '@opentiny/vue-dropdown-menu': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-radio': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-common@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-hooks': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      tailwind-merge: 1.8.0
+
+  '@opentiny/vue-company@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-select': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-config-provider@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-container@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-country@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-select': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-crop@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      cropperjs: 1.6.3
+
+  '@opentiny/vue-currency@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-select': 3.32.0
+      '@opentiny/vue-select-mobile': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-date-panel@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-date-table': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-month-table': 3.32.0
+      '@opentiny/vue-popup': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-time': 3.32.0
+      '@opentiny/vue-year-table': 3.32.0
+
+  '@opentiny/vue-date-picker-mobile-first@3.32.0':
+    dependencies:
+      '@opentiny/vue-action-sheet': 3.32.0
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-recycle-scroller': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-time-picker-mobile': 3.32.0
+
+  '@opentiny/vue-date-picker@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-picker': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-date-range@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-date-table': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-time': 3.32.0
+
+  '@opentiny/vue-date-table@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-dept@3.32.0':
+    dependencies:
+      '@opentiny/vue-col': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dialog-box': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-row': 3.32.0
+      '@opentiny/vue-select': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-dialog-box@3.32.0':
+    dependencies:
+      '@opentiny/vue-action-sheet': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-dialog-select@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dialog-box': 3.32.0
+      '@opentiny/vue-grid': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-pager': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-selected-box': 3.32.0
+      '@opentiny/vue-split': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tree': 3.32.0
+
+  '@opentiny/vue-directive@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-divider@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-drawer@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-drop-roles@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-select': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-drop-times@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-select': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-dropdown-item@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-dropdown-menu@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dropdown-item': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-dropdown@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-button-group': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-dropdown-menu': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-dynamic-scroller-item@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-dynamic-scroller@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-recycle-scroller': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-espace@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-exception@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-fall-menu@3.32.0':
+    dependencies:
+      '@opentiny/vue-col': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-row': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-file-upload@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dialog-box': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-modal': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-progress': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-switch': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+      '@opentiny/vue-upload': 3.32.0
+      '@opentiny/vue-upload-list': 3.32.0
+      streamsaver: 2.0.6
+
+  '@opentiny/vue-filter-bar@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-filter-box@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-filter-panel@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-filter-box': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-filter@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-filter-bar': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-float-button@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-floatbar@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-floating-button@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-flowchart@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-fluent-editor@3.32.0':
+    dependencies:
+      '@opentiny/fluent-editor': 3.25.12
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-image-viewer': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-form-item@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-form@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-fullscreen@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-grid-column@3.32.0':
+    dependencies:
+      '@opentiny/vue-grid': 3.32.0
+
+  '@opentiny/vue-grid-manager@3.32.0':
+    dependencies:
+      '@opentiny/vue-grid': 3.32.0
+
+  '@opentiny/vue-grid-select@3.32.0':
+    dependencies:
+      '@opentiny/vue-base-select': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-grid': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-grid-toolbar@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-alert': 3.32.0
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-checkbox': 3.32.0
+      '@opentiny/vue-checkbox-group': 3.32.0
+      '@opentiny/vue-col': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dialog-box': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-dropdown': 3.32.0
+      '@opentiny/vue-dropdown-item': 3.32.0
+      '@opentiny/vue-dropdown-menu': 3.32.0
+      '@opentiny/vue-grid': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-layout': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-modal': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-radio': 3.32.0
+      '@opentiny/vue-radio-group': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-row': 3.32.0
+      '@opentiny/vue-search': 3.32.0
+      '@opentiny/vue-select': 3.32.0
+      '@opentiny/vue-split': 3.32.0
+      '@opentiny/vue-tab-item': 3.32.0
+      '@opentiny/vue-tabs': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+      '@opentiny/vue-tree': 3.32.0
+
+  '@opentiny/vue-grid@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-dropdown': 3.32.0
+      '@opentiny/vue-dropdown-item': 3.32.0
+      '@opentiny/vue-dropdown-menu': 3.32.0
+      '@opentiny/vue-exception': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-loading': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-modal': 3.32.0
+      '@opentiny/vue-pager': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-tag': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-guide@3.32.0':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      shepherd.js: 11.1.1
+
+  '@opentiny/vue-hooks@3.32.0':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@opentiny/utils': 3.32.0
+
+  '@opentiny/vue-hrapprover@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dept': 3.32.0
+      '@opentiny/vue-loading': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-modal': 3.32.0
+      '@opentiny/vue-radio': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-icon@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-image-viewer@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-action-sheet': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dropdown': 3.32.0
+      '@opentiny/vue-dropdown-item': 3.32.0
+      '@opentiny/vue-dropdown-menu': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-image@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-image-viewer': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-input@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dialog-box': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-ip-address@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-layout@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-link-menu@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dialog-box': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tree': 3.32.0
+
+  '@opentiny/vue-link@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-load-list@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-loading@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-locale@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-locales@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-logon-user@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-logout@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-menu@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-exception': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-message@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-modal': 3.32.0
+
+  '@opentiny/vue-milestone@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-mind-map@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      mind-elixir: 3.3.2
+
+  '@opentiny/vue-modal@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-checkbox': 3.32.0
+      '@opentiny/vue-checkbox-group': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-popconfirm': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-month-range@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-month-table': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-month-table@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-nav-menu@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-notify@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-number-animation@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-modal': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-statistic': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-numeric@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-filter-panel': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-radio': 3.32.0
+      '@opentiny/vue-radio-group': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-tag': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-option-group@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-option@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-pager-item@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-pager@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-base-select': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-loading': 3.32.0
+      '@opentiny/vue-pager-item': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-panel@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-picker@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-date-panel': 3.32.0
+      '@opentiny/vue-date-picker-mobile-first': 3.32.0
+      '@opentiny/vue-date-range': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-filter-box': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-month-range': 3.32.0
+      '@opentiny/vue-quarter-panel': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-time': 3.32.0
+      '@opentiny/vue-time-panel': 3.32.0
+      '@opentiny/vue-time-picker-mobile': 3.32.0
+      '@opentiny/vue-time-range': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+      '@opentiny/vue-year-range': 3.32.0
+
+  '@opentiny/vue-pop-upload@3.32.0':
+    dependencies:
+      '@opentiny/vue-alert': 3.32.0
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-file-upload': 3.32.0
+      '@opentiny/vue-modal': 3.32.0
+      '@opentiny/vue-popconfirm': 3.32.0
+      '@opentiny/vue-progress': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-popconfirm@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-popeditor@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dialog-box': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-grid': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-pager': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-selected-box': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tree': 3.32.0
+
+  '@opentiny/vue-popover@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-popup@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-progress@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-pull-refresh@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-loading': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-qr-code@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      qrcode: 1.5.1
+
+  '@opentiny/vue-quarter-panel@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-year-table': 3.32.0
+
+  '@opentiny/vue-query-builder@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-checkbox': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-date-picker': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-numeric': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-option-group': 3.32.0
+      '@opentiny/vue-radio': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-select': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-time-picker': 3.32.0
+
+  '@opentiny/vue-radio-button@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-radio-group@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-radio': 3.32.0
+      '@opentiny/vue-radio-button': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-radio@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-rate@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-record@3.32.0':
+    dependencies:
+      '@opentiny/vue-action-sheet': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-recycle-scroller@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-renderless@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-hooks': 3.32.0
+      color: 4.2.3
+
+  '@opentiny/vue-river@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      echarts: 5.4.1
+
+  '@opentiny/vue-roles@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-row@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-scroll-text@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-scrollbar@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-search@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-select-dropdown@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-search': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-select-mobile@3.32.0':
+    dependencies:
+      '@opentiny/vue-action-sheet': 3.32.0
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-cell': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-exception': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-select-view@3.32.0':
+    dependencies:
+      '@opentiny/vue-action-sheet': 3.32.0
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-exception': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-select-wrapper@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-filter-box': 3.32.0
+      '@opentiny/vue-grid': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-recycle-scroller': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-scrollbar': 3.32.0
+      '@opentiny/vue-select-dropdown': 3.32.0
+      '@opentiny/vue-tag': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+      '@opentiny/vue-tree': 3.32.0
+
+  '@opentiny/vue-select@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-filter-box': 3.32.0
+      '@opentiny/vue-grid': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-recycle-scroller': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-scrollbar': 3.32.0
+      '@opentiny/vue-select-dropdown': 3.32.0
+      '@opentiny/vue-tag': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+      '@opentiny/vue-tree': 3.32.0
+
+  '@opentiny/vue-selected-box@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-signature@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-modal': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-skeleton-item@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-skeleton@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-skeleton-item': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-slider-button-group@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-slider-button': 3.32.0
+
+  '@opentiny/vue-slider-button@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-slider@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-space@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-split@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-standard-list-item@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dropdown': 3.32.0
+      '@opentiny/vue-dropdown-item': 3.32.0
+      '@opentiny/vue-dropdown-menu': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-tag-group': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+      '@opentiny/vue-user-head': 3.32.0
+
+  '@opentiny/vue-statistic@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-steps@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-sticky@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-switch@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-tab-item@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-tabbar-item@3.32.0':
+    dependencies:
+      '@opentiny/vue-badge': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-tabbar@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-tabbar-item': 3.32.0
+
+  '@opentiny/vue-table@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-tabs@3.32.0':
+    dependencies:
+      '@opentiny/vue-carousel': 3.32.0
+      '@opentiny/vue-carousel-item': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-dropdown': 3.32.0
+      '@opentiny/vue-dropdown-item': 3.32.0
+      '@opentiny/vue-dropdown-menu': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-locale': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-tag-group@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-tag': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-tag-input@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-tag': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-tag@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-text-popup@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-theme@3.32.0': {}
+
+  '@opentiny/vue-time-line@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-timeline-item': 3.32.0
+
+  '@opentiny/vue-time-panel@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-scrollbar': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-time-picker-mobile@3.32.0':
+    dependencies:
+      '@opentiny/vue-cascader-select': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-time-picker@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-picker': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-time-range@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-time-spinner': 3.32.0
+
+  '@opentiny/vue-time-select@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-picker': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-time-spinner@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-scrollbar': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-time@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-time-spinner': 3.32.0
+
+  '@opentiny/vue-timeline-item@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-toggle-menu@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tree': 3.32.0
+
+  '@opentiny/vue-tooltip@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-top-box@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-transfer-panel@3.32.0':
+    dependencies:
+      '@opentiny/vue-checkbox': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-pager': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-transfer@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-transfer-panel': 3.32.0
+
+  '@opentiny/vue-tree-menu@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-tree': 3.32.0
+
+  '@opentiny/vue-tree-select@3.32.0':
+    dependencies:
+      '@opentiny/vue-base-select': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-tree': 3.32.0
+
+  '@opentiny/vue-tree@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-checkbox': 3.32.0
+      '@opentiny/vue-collapse-transition': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-radio': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-switch': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-upload-dragger@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-upload-list@3.32.0':
+    dependencies:
+      '@opentiny/vue-action-sheet': 3.32.0
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-modal': 3.32.0
+      '@opentiny/vue-progress': 3.32.0
+      '@opentiny/vue-record': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+
+  '@opentiny/vue-upload@3.32.0':
+    dependencies:
+      '@opentiny/utils': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-modal': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+      '@opentiny/vue-upload-dragger': 3.32.0
+
+  '@opentiny/vue-user-account@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-logout': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-user-contact': 3.32.0
+
+  '@opentiny/vue-user-contact@3.32.0':
+    dependencies:
+      '@opentiny/vue-card-template': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-espace': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-user-head': 3.32.0
+
+  '@opentiny/vue-user-head-group@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-user-head': 3.32.0
+
+  '@opentiny/vue-user-head@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-user-link@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-loading': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-user@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-select': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-virtual-scroll-box@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+
+  '@opentiny/vue-virtual-tree@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-tree': 3.32.0
+      '@opentiny/vue-virtual-scroll-box': 3.32.0
+
+  '@opentiny/vue-watermark@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue-wizard@3.32.0':
+    dependencies:
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+      '@opentiny/vue-user-contact': 3.32.0
+
+  '@opentiny/vue-year-range@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-directive': 3.32.0
+      '@opentiny/vue-icon': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-year-table': 3.32.0
+
+  '@opentiny/vue-year-table@3.32.0':
+    dependencies:
+      '@opentiny/vue-common': 3.32.0
+      '@opentiny/vue-renderless': 3.32.0
+      '@opentiny/vue-theme': 3.32.0
+
+  '@opentiny/vue@3.32.0':
+    dependencies:
+      '@opentiny/vue-action-menu': 3.32.0
+      '@opentiny/vue-action-sheet': 3.32.0
+      '@opentiny/vue-alert': 3.32.0
+      '@opentiny/vue-amount': 3.32.0
+      '@opentiny/vue-anchor': 3.32.0
+      '@opentiny/vue-area': 3.32.0
+      '@opentiny/vue-async-flowchart': 3.32.0
+      '@opentiny/vue-autocomplete': 3.32.0
+      '@opentiny/vue-badge': 3.32.0
+      '@opentiny/vue-base-select': 3.32.0
+      '@opentiny/vue-breadcrumb': 3.32.0
+      '@opentiny/vue-breadcrumb-item': 3.32.0
+      '@opentiny/vue-bulletin-board': 3.32.0
+      '@opentiny/vue-button': 3.32.0
+      '@opentiny/vue-button-group': 3.32.0
+      '@opentiny/vue-calendar': 3.32.0
+      '@opentiny/vue-calendar-bar': 3.32.0
+      '@opentiny/vue-calendar-view': 3.32.0
+      '@opentiny/vue-card': 3.32.0
+      '@opentiny/vue-card-group': 3.32.0
+      '@opentiny/vue-card-template': 3.32.0
+      '@opentiny/vue-carousel': 3.32.0
+      '@opentiny/vue-carousel-item': 3.32.0
+      '@opentiny/vue-cascader': 3.32.0
+      '@opentiny/vue-cascader-menu': 3.32.0
+      '@opentiny/vue-cascader-mobile': 3.32.0
+      '@opentiny/vue-cascader-node': 3.32.0
+      '@opentiny/vue-cascader-panel': 3.32.0
+      '@opentiny/vue-cascader-select': 3.32.0
+      '@opentiny/vue-cascader-view': 3.32.0
+      '@opentiny/vue-cell': 3.32.0
+      '@opentiny/vue-checkbox': 3.32.0
+      '@opentiny/vue-checkbox-button': 3.32.0
+      '@opentiny/vue-checkbox-group': 3.32.0
+      '@opentiny/vue-col': 3.32.0
+      '@opentiny/vue-collapse': 3.32.0
+      '@opentiny/vue-collapse-item': 3.32.0
+      '@opentiny/vue-collapse-transition': 3.32.0
+      '@opentiny/vue-color-picker': 3.32.0
+      '@opentiny/vue-color-select-panel': 3.32.0
+      '@opentiny/vue-column-list-group': 3.32.0
+      '@opentiny/vue-column-list-item': 3.32.0
+      '@opentiny/vue-company': 3.32.0
+      '@opentiny/vue-config-provider': 3.32.0
+      '@opentiny/vue-container': 3.32.0
+      '@opentiny/vue-country': 3.32.0
+      '@opentiny/vue-crop': 3.32.0
+      '@opentiny/vue-currency': 3.32.0
+      '@opentiny/vue-date-panel': 3.32.0
+      '@opentiny/vue-date-picker': 3.32.0
+      '@opentiny/vue-date-picker-mobile-first': 3.32.0
+      '@opentiny/vue-date-range': 3.32.0
+      '@opentiny/vue-date-table': 3.32.0
+      '@opentiny/vue-dept': 3.32.0
+      '@opentiny/vue-dialog-box': 3.32.0
+      '@opentiny/vue-dialog-select': 3.32.0
+      '@opentiny/vue-divider': 3.32.0
+      '@opentiny/vue-drawer': 3.32.0
+      '@opentiny/vue-drop-roles': 3.32.0
+      '@opentiny/vue-drop-times': 3.32.0
+      '@opentiny/vue-dropdown': 3.32.0
+      '@opentiny/vue-dropdown-item': 3.32.0
+      '@opentiny/vue-dropdown-menu': 3.32.0
+      '@opentiny/vue-dynamic-scroller': 3.32.0
+      '@opentiny/vue-dynamic-scroller-item': 3.32.0
+      '@opentiny/vue-espace': 3.32.0
+      '@opentiny/vue-exception': 3.32.0
+      '@opentiny/vue-fall-menu': 3.32.0
+      '@opentiny/vue-file-upload': 3.32.0
+      '@opentiny/vue-filter': 3.32.0
+      '@opentiny/vue-filter-bar': 3.32.0
+      '@opentiny/vue-filter-box': 3.32.0
+      '@opentiny/vue-filter-panel': 3.32.0
+      '@opentiny/vue-float-button': 3.32.0
+      '@opentiny/vue-floatbar': 3.32.0
+      '@opentiny/vue-floating-button': 3.32.0
+      '@opentiny/vue-flowchart': 3.32.0
+      '@opentiny/vue-fluent-editor': 3.32.0
+      '@opentiny/vue-form': 3.32.0
+      '@opentiny/vue-form-item': 3.32.0
+      '@opentiny/vue-fullscreen': 3.32.0
+      '@opentiny/vue-grid': 3.32.0
+      '@opentiny/vue-grid-column': 3.32.0
+      '@opentiny/vue-grid-manager': 3.32.0
+      '@opentiny/vue-grid-select': 3.32.0
+      '@opentiny/vue-grid-toolbar': 3.32.0
+      '@opentiny/vue-guide': 3.32.0
+      '@opentiny/vue-hrapprover': 3.32.0
+      '@opentiny/vue-image': 3.32.0
+      '@opentiny/vue-image-viewer': 3.32.0
+      '@opentiny/vue-input': 3.32.0
+      '@opentiny/vue-ip-address': 3.32.0
+      '@opentiny/vue-layout': 3.32.0
+      '@opentiny/vue-link': 3.32.0
+      '@opentiny/vue-link-menu': 3.32.0
+      '@opentiny/vue-load-list': 3.32.0
+      '@opentiny/vue-loading': 3.32.0
+      '@opentiny/vue-locales': 3.32.0
+      '@opentiny/vue-logon-user': 3.32.0
+      '@opentiny/vue-logout': 3.32.0
+      '@opentiny/vue-menu': 3.32.0
+      '@opentiny/vue-message': 3.32.0
+      '@opentiny/vue-milestone': 3.32.0
+      '@opentiny/vue-mind-map': 3.32.0
+      '@opentiny/vue-modal': 3.32.0
+      '@opentiny/vue-month-range': 3.32.0
+      '@opentiny/vue-month-table': 3.32.0
+      '@opentiny/vue-nav-menu': 3.32.0
+      '@opentiny/vue-notify': 3.32.0
+      '@opentiny/vue-number-animation': 3.32.0
+      '@opentiny/vue-numeric': 3.32.0
+      '@opentiny/vue-option': 3.32.0
+      '@opentiny/vue-option-group': 3.32.0
+      '@opentiny/vue-pager': 3.32.0
+      '@opentiny/vue-pager-item': 3.32.0
+      '@opentiny/vue-panel': 3.32.0
+      '@opentiny/vue-picker': 3.32.0
+      '@opentiny/vue-pop-upload': 3.32.0
+      '@opentiny/vue-popconfirm': 3.32.0
+      '@opentiny/vue-popeditor': 3.32.0
+      '@opentiny/vue-popover': 3.32.0
+      '@opentiny/vue-popup': 3.32.0
+      '@opentiny/vue-progress': 3.32.0
+      '@opentiny/vue-pull-refresh': 3.32.0
+      '@opentiny/vue-qr-code': 3.32.0
+      '@opentiny/vue-quarter-panel': 3.32.0
+      '@opentiny/vue-query-builder': 3.32.0
+      '@opentiny/vue-radio': 3.32.0
+      '@opentiny/vue-radio-button': 3.32.0
+      '@opentiny/vue-radio-group': 3.32.0
+      '@opentiny/vue-rate': 3.32.0
+      '@opentiny/vue-record': 3.32.0
+      '@opentiny/vue-recycle-scroller': 3.32.0
+      '@opentiny/vue-river': 3.32.0
+      '@opentiny/vue-roles': 3.32.0
+      '@opentiny/vue-row': 3.32.0
+      '@opentiny/vue-scroll-text': 3.32.0
+      '@opentiny/vue-scrollbar': 3.32.0
+      '@opentiny/vue-search': 3.32.0
+      '@opentiny/vue-select': 3.32.0
+      '@opentiny/vue-select-dropdown': 3.32.0
+      '@opentiny/vue-select-mobile': 3.32.0
+      '@opentiny/vue-select-view': 3.32.0
+      '@opentiny/vue-select-wrapper': 3.32.0
+      '@opentiny/vue-selected-box': 3.32.0
+      '@opentiny/vue-signature': 3.32.0
+      '@opentiny/vue-skeleton': 3.32.0
+      '@opentiny/vue-skeleton-item': 3.32.0
+      '@opentiny/vue-slider': 3.32.0
+      '@opentiny/vue-slider-button': 3.32.0
+      '@opentiny/vue-slider-button-group': 3.32.0
+      '@opentiny/vue-space': 3.32.0
+      '@opentiny/vue-split': 3.32.0
+      '@opentiny/vue-standard-list-item': 3.32.0
+      '@opentiny/vue-statistic': 3.32.0
+      '@opentiny/vue-steps': 3.32.0
+      '@opentiny/vue-sticky': 3.32.0
+      '@opentiny/vue-switch': 3.32.0
+      '@opentiny/vue-tab-item': 3.32.0
+      '@opentiny/vue-tabbar': 3.32.0
+      '@opentiny/vue-tabbar-item': 3.32.0
+      '@opentiny/vue-table': 3.32.0
+      '@opentiny/vue-tabs': 3.32.0
+      '@opentiny/vue-tag': 3.32.0
+      '@opentiny/vue-tag-group': 3.32.0
+      '@opentiny/vue-tag-input': 3.32.0
+      '@opentiny/vue-text-popup': 3.32.0
+      '@opentiny/vue-time': 3.32.0
+      '@opentiny/vue-time-line': 3.32.0
+      '@opentiny/vue-time-panel': 3.32.0
+      '@opentiny/vue-time-picker': 3.32.0
+      '@opentiny/vue-time-picker-mobile': 3.32.0
+      '@opentiny/vue-time-range': 3.32.0
+      '@opentiny/vue-time-select': 3.32.0
+      '@opentiny/vue-time-spinner': 3.32.0
+      '@opentiny/vue-timeline-item': 3.32.0
+      '@opentiny/vue-toggle-menu': 3.32.0
+      '@opentiny/vue-tooltip': 3.32.0
+      '@opentiny/vue-top-box': 3.32.0
+      '@opentiny/vue-transfer': 3.32.0
+      '@opentiny/vue-transfer-panel': 3.32.0
+      '@opentiny/vue-tree': 3.32.0
+      '@opentiny/vue-tree-menu': 3.32.0
+      '@opentiny/vue-tree-select': 3.32.0
+      '@opentiny/vue-upload': 3.32.0
+      '@opentiny/vue-upload-dragger': 3.32.0
+      '@opentiny/vue-upload-list': 3.32.0
+      '@opentiny/vue-user': 3.32.0
+      '@opentiny/vue-user-account': 3.32.0
+      '@opentiny/vue-user-contact': 3.32.0
+      '@opentiny/vue-user-head': 3.32.0
+      '@opentiny/vue-user-head-group': 3.32.0
+      '@opentiny/vue-user-link': 3.32.0
+      '@opentiny/vue-virtual-scroll-box': 3.32.0
+      '@opentiny/vue-virtual-tree': 3.32.0
+      '@opentiny/vue-watermark': 3.32.0
+      '@opentiny/vue-wizard': 3.32.0
+      '@opentiny/vue-year-range': 3.32.0
+      '@opentiny/vue-year-table': 3.32.0
 
   '@oxc-project/types@0.139.0': {}
 
@@ -3812,6 +7036,8 @@ snapshots:
     optional: true
 
   '@polka/url@1.0.0-next.29': {}
+
+  '@remirror/core-constants@3.0.0': {}
 
   '@resvg/resvg-js-android-arm-eabi@2.4.1':
     optional: true
@@ -3994,6 +7220,84 @@ snapshots:
 
   '@sxzz/popperjs-es@2.11.8': {}
 
+  '@tiptap/core@3.17.1(@tiptap/pm@3.17.1)':
+    dependencies:
+      '@tiptap/pm': 3.17.1
+
+  '@tiptap/extension-bubble-menu@3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1)':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@tiptap/core': 3.17.1(@tiptap/pm@3.17.1)
+      '@tiptap/pm': 3.17.1
+    optional: true
+
+  '@tiptap/extension-character-count@3.17.1(@tiptap/extensions@3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1))':
+    dependencies:
+      '@tiptap/extensions': 3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1)
+
+  '@tiptap/extension-document@3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))':
+    dependencies:
+      '@tiptap/core': 3.17.1(@tiptap/pm@3.17.1)
+
+  '@tiptap/extension-floating-menu@3.17.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1)':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@tiptap/core': 3.17.1(@tiptap/pm@3.17.1)
+      '@tiptap/pm': 3.17.1
+    optional: true
+
+  '@tiptap/extension-history@3.17.1(@tiptap/extensions@3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1))':
+    dependencies:
+      '@tiptap/extensions': 3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1)
+
+  '@tiptap/extension-paragraph@3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))':
+    dependencies:
+      '@tiptap/core': 3.17.1(@tiptap/pm@3.17.1)
+
+  '@tiptap/extension-placeholder@3.17.1(@tiptap/extensions@3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1))':
+    dependencies:
+      '@tiptap/extensions': 3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1)
+
+  '@tiptap/extension-text@3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))':
+    dependencies:
+      '@tiptap/core': 3.17.1(@tiptap/pm@3.17.1)
+
+  '@tiptap/extensions@3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1)':
+    dependencies:
+      '@tiptap/core': 3.17.1(@tiptap/pm@3.17.1)
+      '@tiptap/pm': 3.17.1
+
+  '@tiptap/pm@3.17.1':
+    dependencies:
+      prosemirror-changeset: 2.4.6
+      prosemirror-collab: 1.3.1
+      prosemirror-commands: 1.7.2
+      prosemirror-dropcursor: 1.8.4
+      prosemirror-gapcursor: 1.4.1
+      prosemirror-history: 1.5.2
+      prosemirror-inputrules: 1.7.0
+      prosemirror-keymap: 1.2.3
+      prosemirror-markdown: 1.14.0
+      prosemirror-menu: 1.3.2
+      prosemirror-model: 1.25.13
+      prosemirror-schema-basic: 1.2.5
+      prosemirror-schema-list: 1.6.1
+      prosemirror-state: 1.4.4
+      prosemirror-tables: 1.8.5
+      prosemirror-trailing-node: 3.0.0(prosemirror-model@1.25.13)(prosemirror-state@1.4.4)(prosemirror-view@1.44.0)
+      prosemirror-transform: 1.12.7
+      prosemirror-view: 1.44.0
+
+  '@tiptap/vue-3@3.17.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1)(vue@3.5.44(typescript@5.9.3))':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@tiptap/core': 3.17.1(@tiptap/pm@3.17.1)
+      '@tiptap/pm': 3.17.1
+      vue: 3.5.44(typescript@5.9.3)
+    optionalDependencies:
+      '@tiptap/extension-bubble-menu': 3.17.1(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1)
+      '@tiptap/extension-floating-menu': 3.17.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.17.1(@tiptap/pm@3.17.1))(@tiptap/pm@3.17.1)
+
   '@turf/boolean-clockwise@6.5.0':
     dependencies:
       '@turf/helpers': 6.5.0
@@ -4040,15 +7344,28 @@ snapshots:
 
   '@types/deep-eql@4.0.2': {}
 
+  '@types/dompurify@3.2.0':
+    dependencies:
+      dompurify: 3.4.17
+
   '@types/estree@1.0.9': {}
 
   '@types/file-saver@2.0.7': {}
+
+  '@types/linkify-it@5.0.0': {}
 
   '@types/lodash-es@4.17.12':
     dependencies:
       '@types/lodash': 4.17.24
 
   '@types/lodash@4.17.24': {}
+
+  '@types/markdown-it@14.2.0':
+    dependencies:
+      '@types/linkify-it': 5.0.0
+      '@types/mdurl': 2.0.0
+
+  '@types/mdurl@2.0.0': {}
 
   '@types/node@14.0.1': {}
 
@@ -4062,8 +7379,7 @@ snapshots:
     dependencies:
       '@types/node': 24.13.3
 
-  '@types/raf@3.4.3':
-    optional: true
+  '@types/raf@3.4.3': {}
 
   '@types/sortablejs@1.15.9': {}
 
@@ -4176,10 +7492,10 @@ snapshots:
       '@turf/invariant': 6.5.0
       eventemitter3: 4.0.7
 
-  '@vitejs/plugin-vue@6.0.8(vite@8.1.5(@types/node@24.13.3)(esbuild@0.28.1)(sass@1.101.7))(vue@3.5.44(typescript@5.9.3))':
+  '@vitejs/plugin-vue@6.0.8(vite@8.1.5(@types/node@24.13.3)(esbuild@0.28.1)(sass@1.101.7)(yaml@2.9.1))(vue@3.5.44(typescript@5.9.3))':
     dependencies:
       '@rolldown/pluginutils': 1.0.1
-      vite: 8.1.5(@types/node@24.13.3)(esbuild@0.28.1)(sass@1.101.7)
+      vite: 8.1.5(@types/node@24.13.3)(esbuild@0.28.1)(sass@1.101.7)(yaml@2.9.1)
       vue: 3.5.44(typescript@5.9.3)
 
   '@vitest/coverage-v8@3.2.7(supports-color@7.2.0)(vitest@3.2.7)':
@@ -4197,7 +7513,7 @@ snapshots:
       std-env: 3.9.0
       test-exclude: 7.0.2
       tinyrainbow: 2.0.0
-      vitest: 3.2.7(@types/node@24.13.3)(@vitest/ui@3.2.7)(jsdom@29.1.1)(lightningcss@1.33.0)(sass@1.101.7)(supports-color@7.2.0)
+      vitest: 3.2.7(@types/node@24.13.3)(@vitest/ui@3.2.7)(jsdom@29.1.1)(lightningcss@1.33.0)(sass@1.101.7)(supports-color@7.2.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -4209,13 +7525,13 @@ snapshots:
       chai: 5.2.0
       tinyrainbow: 2.0.0
 
-  '@vitest/mocker@3.2.7(vite@7.3.6(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7))':
+  '@vitest/mocker@3.2.7(vite@7.3.6(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7)(yaml@2.9.1))':
     dependencies:
       '@vitest/spy': 3.2.7
       estree-walker: 3.0.3
       magic-string: 0.30.17
     optionalDependencies:
-      vite: 7.3.6(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7)
+      vite: 7.3.6(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7)(yaml@2.9.1)
 
   '@vitest/pretty-format@3.2.7':
     dependencies:
@@ -4246,7 +7562,7 @@ snapshots:
       sirv: 3.0.2
       tinyglobby: 0.2.17
       tinyrainbow: 2.0.0
-      vitest: 3.2.7(@types/node@24.13.3)(@vitest/ui@3.2.7)(jsdom@29.1.1)(lightningcss@1.33.0)(sass@1.101.7)(supports-color@7.2.0)
+      vitest: 3.2.7(@types/node@24.13.3)(@vitest/ui@3.2.7)(jsdom@29.1.1)(lightningcss@1.33.0)(sass@1.101.7)(supports-color@7.2.0)(yaml@2.9.1)
 
   '@vitest/utils@3.2.7':
     dependencies:
@@ -4286,6 +7602,13 @@ snapshots:
       vue: 3.5.44(typescript@5.9.3)
     transitivePeerDependencies:
       - '@vue/composition-api'
+
+  '@vue-flow/minimap@1.5.4(@vue-flow/core@1.48.2(vue@3.5.44(typescript@5.9.3)))(vue@3.5.44(typescript@5.9.3))':
+    dependencies:
+      '@vue-flow/core': 1.48.2(vue@3.5.44(typescript@5.9.3))
+      d3-selection: 3.0.1
+      d3-zoom: 3.0.1
+      vue: 3.5.44(typescript@5.9.3)
 
   '@vue/compiler-core@3.5.40':
     dependencies:
@@ -4394,6 +7717,13 @@ snapshots:
       - '@vue/composition-api'
       - vue
 
+  '@vueuse/core@13.9.0(vue@3.5.44(typescript@5.9.3))':
+    dependencies:
+      '@types/web-bluetooth': 0.0.21
+      '@vueuse/metadata': 13.9.0
+      '@vueuse/shared': 13.9.0(vue@3.5.44(typescript@5.9.3))
+      vue: 3.5.44(typescript@5.9.3)
+
   '@vueuse/core@14.3.0(vue@3.5.44(typescript@5.9.3))':
     dependencies:
       '@types/web-bluetooth': 0.0.21
@@ -4402,6 +7732,8 @@ snapshots:
       vue: 3.5.44(typescript@5.9.3)
 
   '@vueuse/metadata@10.5.0': {}
+
+  '@vueuse/metadata@13.9.0': {}
 
   '@vueuse/metadata@14.3.0': {}
 
@@ -4412,6 +7744,10 @@ snapshots:
       - '@vue/composition-api'
       - vue
 
+  '@vueuse/shared@13.9.0(vue@3.5.44(typescript@5.9.3))':
+    dependencies:
+      vue: 3.5.44(typescript@5.9.3)
+
   '@vueuse/shared@14.3.0(vue@3.5.44(typescript@5.9.3))':
     dependencies:
       vue: 3.5.44(typescript@5.9.3)
@@ -4421,6 +7757,11 @@ snapshots:
       dom-zindex: 1.0.7
       vue: 3.5.44(typescript@5.9.3)
       xe-utils: 4.0.11
+
+  '@wtto00/html2canvas@1.4.3':
+    dependencies:
+      css-line-break: 2.1.0
+      text-segmentation: 1.0.3
 
   abbrev@1.0.3: {}
 
@@ -4469,6 +7810,8 @@ snapshots:
       tar-stream: 2.1.2
       zip-stream: 4.0.0
 
+  argparse@3.0.4: {}
+
   array-source@0.0.4: {}
 
   assertion-error@2.0.1: {}
@@ -4502,6 +7845,8 @@ snapshots:
   base64-arraybuffer@1.0.2: {}
 
   base64-js@1.5.1: {}
+
+  batch-processor@1.0.0: {}
 
   bidi-js@1.0.3:
     dependencies:
@@ -4550,6 +7895,8 @@ snapshots:
 
   buffers@0.1.1: {}
 
+  bwip-js@4.11.4: {}
+
   cac@6.7.14: {}
 
   call-bind-apply-helpers@1.0.2:
@@ -4581,7 +7928,6 @@ snapshots:
       rgbcolor: 1.0.1
       stackblur-canvas: 2.0.0
       svg-pathdata: 6.0.3
-    optional: true
 
   chai@5.2.0:
     dependencies:
@@ -4625,6 +7971,16 @@ snapshots:
 
   color-name@1.1.4: {}
 
+  color-string@1.9.1:
+    dependencies:
+      color-name: 1.1.4
+      simple-swizzle: 0.2.4
+
+  color@4.2.3:
+    dependencies:
+      color-convert: 2.0.1
+      color-string: 1.9.1
+
   combined-stream@1.0.8:
     dependencies:
       delayed-stream: 1.0.0
@@ -4632,6 +7988,8 @@ snapshots:
   commander@10.0.0: {}
 
   commander@2.0.0: {}
+
+  commander@2.20.3: {}
 
   compress-commons@3.0.0:
     dependencies:
@@ -4664,8 +8022,7 @@ snapshots:
       ini: 1.3.4
       proto-list: 1.2.4
 
-  core-js@3.49.0:
-    optional: true
+  core-js@3.49.0: {}
 
   core-util-is@1.0.3: {}
 
@@ -4679,6 +8036,8 @@ snapshots:
       buffer: 5.7.1
 
   crelt@1.0.7: {}
+
+  cropperjs@1.6.3: {}
 
   cross-spawn@7.0.6:
     dependencies:
@@ -4695,6 +8054,8 @@ snapshots:
       mdn-data: 2.27.1
       source-map-js: 1.2.2
 
+  cssfilter@0.0.10: {}
+
   cssfontparser@1.2.1: {}
 
   csstype@3.2.3: {}
@@ -4705,10 +8066,12 @@ snapshots:
 
   d3-dispatch@3.0.1: {}
 
+  d3-dispatch@3.0.2: {}
+
   d3-drag@3.0.0:
     dependencies:
       d3-dispatch: 3.0.1
-      d3-selection: 3.0.0
+      d3-selection: 3.0.1
 
   d3-dsv@2.0.0:
     dependencies:
@@ -4717,6 +8080,8 @@ snapshots:
       rw: 1.3.3
 
   d3-ease@3.0.1: {}
+
+  d3-ease@3.0.2: {}
 
   d3-geo@1.12.1:
     dependencies:
@@ -4732,24 +8097,45 @@ snapshots:
 
   d3-selection@3.0.0: {}
 
+  d3-selection@3.0.1: {}
+
   d3-timer@3.0.1: {}
 
-  d3-transition@3.0.1(d3-selection@3.0.0):
+  d3-timer@3.0.2: {}
+
+  d3-transition@3.0.1(d3-selection@3.0.1):
     dependencies:
       d3-color: 3.1.0
       d3-dispatch: 3.0.1
       d3-ease: 3.0.1
       d3-interpolate: 3.0.1
-      d3-selection: 3.0.0
+      d3-selection: 3.0.1
       d3-timer: 3.0.1
+
+  d3-transition@3.0.2(d3-selection@3.0.1):
+    dependencies:
+      d3-color: 3.1.0
+      d3-dispatch: 3.0.2
+      d3-ease: 3.0.2
+      d3-interpolate: 3.0.1
+      d3-selection: 3.0.1
+      d3-timer: 3.0.2
 
   d3-zoom@3.0.0:
     dependencies:
       d3-dispatch: 3.0.1
       d3-drag: 3.0.0
       d3-interpolate: 3.0.1
-      d3-selection: 3.0.0
-      d3-transition: 3.0.1(d3-selection@3.0.0)
+      d3-selection: 3.0.1
+      d3-transition: 3.0.1(d3-selection@3.0.1)
+
+  d3-zoom@3.0.1:
+    dependencies:
+      d3-dispatch: 3.0.2
+      d3-drag: 3.0.0
+      d3-interpolate: 3.0.1
+      d3-selection: 3.0.1
+      d3-transition: 3.0.2(d3-selection@3.0.1)
 
   data-urls@7.0.0:
     dependencies:
@@ -4780,6 +8166,8 @@ snapshots:
       object-is: 1.1.6
       object-keys: 1.1.1
       regexp.prototype.flags: 1.5.4
+
+  deepmerge@4.3.1: {}
 
   define-data-property@1.1.4:
     dependencies:
@@ -4819,6 +8207,11 @@ snapshots:
 
   eastasianwidth@0.2.0: {}
 
+  echarts@5.4.1:
+    dependencies:
+      tslib: 2.3.0
+      zrender: 5.4.1
+
   echarts@6.1.0:
     dependencies:
       tslib: 2.3.0
@@ -4850,9 +8243,15 @@ snapshots:
       vue: 3.5.44(typescript@5.9.3)
       vue-component-type-helpers: 3.3.8
 
+  element-resize-detector@1.2.4:
+    dependencies:
+      batch-processor: 1.0.0
+
   emoji-regex@8.0.0: {}
 
   emoji-regex@9.2.2: {}
+
+  encode-utf8@1.0.3: {}
 
   end-of-stream@1.4.5:
     dependencies:
@@ -4875,6 +8274,8 @@ snapshots:
   entities@7.0.1: {}
 
   entities@8.0.0: {}
+
+  entities@8.1.0: {}
 
   es-define-property@1.0.1: {}
 
@@ -4921,6 +8322,8 @@ snapshots:
       '@esbuild/win32-arm64': 0.28.1
       '@esbuild/win32-ia32': 0.28.1
       '@esbuild/win32-x64': 0.28.1
+
+  escape-string-regexp@4.0.0: {}
 
   escape-string-regexp@5.0.0: {}
 
@@ -5151,6 +8554,8 @@ snapshots:
 
   iconv-lite@0.4.0: {}
 
+  idb@8.0.4: {}
+
   ieee754@1.2.1: {}
 
   immediate@3.0.6: {}
@@ -5174,6 +8579,8 @@ snapshots:
     dependencies:
       call-bound: 1.0.4
       has-tostringtag: 1.0.2
+
+  is-arrayish@0.3.4: {}
 
   is-date-object@1.1.0:
     dependencies:
@@ -5232,6 +8639,8 @@ snapshots:
     optionalDependencies:
       '@pkgjs/parseargs': 0.11.0
 
+  jquery@3.8.0: {}
+
   js-beautify@1.14.9:
     dependencies:
       config-chain: 1.1.13
@@ -5244,6 +8653,8 @@ snapshots:
   js-tokens@10.0.0: {}
 
   js-tokens@9.0.1: {}
+
+  jsbarcode@3.12.3: {}
 
   jsdom@29.1.1:
     dependencies:
@@ -5270,6 +8681,8 @@ snapshots:
       xml-name-validator: 5.0.0
     transitivePeerDependencies:
       - '@noble/hashes'
+
+  jsonrepair@3.15.0: {}
 
   jspdf@4.2.1:
     dependencies:
@@ -5345,6 +8758,10 @@ snapshots:
       lightningcss-linux-x64-musl: 1.33.0
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
+
+  linkify-it@6.1.0:
+    dependencies:
+      uc.micro: 3.0.0
 
   listenercount@1.0.1: {}
 
@@ -5422,9 +8839,20 @@ snapshots:
     dependencies:
       semver: 7.8.5
 
+  markdown-it@15.0.3:
+    dependencies:
+      argparse: 3.0.4
+      entities: 8.1.0
+      linkify-it: 6.1.0
+      mdurl: 2.1.0
+      punycode.js: 2.3.1
+      uc.micro: 3.0.0
+
   math-intrinsics@1.1.0: {}
 
   mdn-data@2.27.1: {}
+
+  mdurl@2.1.0: {}
 
   memoize-one@6.0.0: {}
 
@@ -5433,6 +8861,8 @@ snapshots:
   mime-types@2.1.35:
     dependencies:
       mime-db: 1.52.0
+
+  mind-elixir@3.3.2: {}
 
   minimatch@10.2.5:
     dependencies:
@@ -5484,6 +8914,8 @@ snapshots:
 
   normalize-wheel-es@1.2.0: {}
 
+  nzh@1.0.14: {}
+
   object-is@1.1.6:
     dependencies:
       call-bind: 1.0.9
@@ -5496,6 +8928,8 @@ snapshots:
   once@1.4.0:
     dependencies:
       wrappy: 1.0.2
+
+  orderedmap@2.1.1: {}
 
   p-limit@2.2.0:
     dependencies:
@@ -5558,8 +8992,7 @@ snapshots:
     optionalDependencies:
       '@napi-rs/canvas': 1.0.8
 
-  performance-now@2.1.0:
-    optional: true
+  performance-now@2.1.0: {}
 
   picocolors@1.1.1: {}
 
@@ -5610,13 +9043,124 @@ snapshots:
 
   process-nextick-args@2.0.1: {}
 
+  prosemirror-changeset@2.4.6:
+    dependencies:
+      prosemirror-transform: 1.12.7
+
+  prosemirror-collab@1.3.1:
+    dependencies:
+      prosemirror-state: 1.4.4
+
+  prosemirror-commands@1.7.2:
+    dependencies:
+      prosemirror-model: 1.25.13
+      prosemirror-state: 1.4.4
+      prosemirror-transform: 1.12.7
+
+  prosemirror-dropcursor@1.8.4:
+    dependencies:
+      prosemirror-state: 1.4.4
+      prosemirror-transform: 1.12.7
+      prosemirror-view: 1.44.0
+
+  prosemirror-gapcursor@1.4.1:
+    dependencies:
+      prosemirror-keymap: 1.2.3
+      prosemirror-model: 1.25.13
+      prosemirror-state: 1.4.4
+      prosemirror-view: 1.44.0
+
+  prosemirror-history@1.5.2:
+    dependencies:
+      prosemirror-state: 1.4.4
+      prosemirror-transform: 1.12.7
+      prosemirror-view: 1.44.0
+      rope-sequence: 1.3.4
+
+  prosemirror-inputrules@1.7.0:
+    dependencies:
+      prosemirror-state: 1.4.4
+      prosemirror-transform: 1.12.7
+
+  prosemirror-keymap@1.2.3:
+    dependencies:
+      prosemirror-state: 1.4.4
+      w3c-keyname: 2.2.8
+
+  prosemirror-markdown@1.14.0:
+    dependencies:
+      markdown-it: 15.0.3
+      prosemirror-model: 1.25.13
+
+  prosemirror-menu@1.3.2:
+    dependencies:
+      crelt: 1.0.7
+      prosemirror-commands: 1.7.2
+      prosemirror-history: 1.5.2
+      prosemirror-state: 1.4.4
+
+  prosemirror-model@1.25.13:
+    dependencies:
+      orderedmap: 2.1.1
+
+  prosemirror-schema-basic@1.2.5:
+    dependencies:
+      prosemirror-model: 1.25.13
+
+  prosemirror-schema-list@1.6.1:
+    dependencies:
+      prosemirror-model: 1.25.13
+      prosemirror-state: 1.4.4
+      prosemirror-transform: 1.12.7
+
+  prosemirror-state@1.4.4:
+    dependencies:
+      prosemirror-model: 1.25.13
+      prosemirror-transform: 1.12.7
+      prosemirror-view: 1.44.0
+
+  prosemirror-tables@1.8.5:
+    dependencies:
+      prosemirror-keymap: 1.2.3
+      prosemirror-model: 1.25.13
+      prosemirror-state: 1.4.4
+      prosemirror-transform: 1.12.7
+      prosemirror-view: 1.44.0
+
+  prosemirror-trailing-node@3.0.0(prosemirror-model@1.25.13)(prosemirror-state@1.4.4)(prosemirror-view@1.44.0):
+    dependencies:
+      '@remirror/core-constants': 3.0.0
+      escape-string-regexp: 4.0.0
+      prosemirror-model: 1.25.13
+      prosemirror-state: 1.4.4
+      prosemirror-view: 1.44.0
+
+  prosemirror-transform@1.12.7:
+    dependencies:
+      prosemirror-model: 1.25.13
+
+  prosemirror-view@1.44.0:
+    dependencies:
+      prosemirror-model: 1.25.13
+      prosemirror-state: 1.4.4
+      prosemirror-transform: 1.12.7
+
   proto-list@1.2.4: {}
 
   protocol-buffers-schema@3.6.1: {}
 
   proxy-from-env@2.1.0: {}
 
+  punycode.js@2.3.1: {}
+
   punycode@2.3.1: {}
+
+  qrcode@1.5.1:
+    dependencies:
+      dijkstrajs: 1.0.3
+      encode-utf8: 1.0.3
+      pngjs: 5.0.0
+      yargs: 15.3.1
 
   qrcode@1.5.4:
     dependencies:
@@ -5691,7 +9235,6 @@ snapshots:
   raf@3.4.1:
     dependencies:
       performance-now: 2.1.0
-    optional: true
 
   readable-stream@1.1.14:
     dependencies:
@@ -5722,8 +9265,7 @@ snapshots:
 
   readdirp@5.0.0: {}
 
-  regenerator-runtime@0.13.11:
-    optional: true
+  regenerator-runtime@0.13.11: {}
 
   regexp.prototype.flags@1.5.4:
     dependencies:
@@ -5744,8 +9286,7 @@ snapshots:
     dependencies:
       protocol-buffers-schema: 3.6.1
 
-  rgbcolor@1.0.1:
-    optional: true
+  rgbcolor@1.0.1: {}
 
   rimraf@2.0.0:
     optionalDependencies:
@@ -5802,6 +9343,8 @@ snapshots:
       '@rollup/rollup-win32-x64-gnu': 4.62.2
       '@rollup/rollup-win32-x64-msvc': 4.62.2
       fsevents: 2.3.3
+
+  rope-sequence@1.3.4: {}
 
   roughjs@4.6.6:
     dependencies:
@@ -5871,11 +9414,20 @@ snapshots:
 
   shebang-regex@3.0.0: {}
 
+  shepherd.js@11.1.1:
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      deepmerge: 4.3.1
+
   siginfo@2.0.0: {}
 
   signal-exit@4.1.0: {}
 
   simple-statistics@7.9.3: {}
+
+  simple-swizzle@0.2.4:
+    dependencies:
+      is-arrayish: 0.3.4
 
   simplify-geojson@1.0.5:
     dependencies:
@@ -5917,12 +9469,13 @@ snapshots:
 
   stackback@0.0.2: {}
 
-  stackblur-canvas@2.0.0:
-    optional: true
+  stackblur-canvas@2.0.0: {}
 
   std-env@3.9.0: {}
 
   stream-source@0.3.5: {}
+
+  streamsaver@2.0.6: {}
 
   string-width@4.2.0:
     dependencies:
@@ -5964,10 +9517,11 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  svg-pathdata@6.0.3:
-    optional: true
+  svg-pathdata@6.0.3: {}
 
   symbol-tree@3.2.4: {}
+
+  tailwind-merge@1.8.0: {}
 
   tar-stream@2.1.2:
     dependencies:
@@ -6045,11 +9599,15 @@ snapshots:
 
   typescript@5.9.3: {}
 
+  uc.micro@3.0.0: {}
+
   ufo@1.6.4: {}
 
   undici-types@7.18.2: {}
 
   undici@7.28.0: {}
+
+  unicode-segmenter@0.14.5: {}
 
   unimport@5.7.0:
     dependencies:
@@ -6135,13 +9693,13 @@ snapshots:
 
   uuid@8.3.0: {}
 
-  vite-node@3.2.4(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7)(supports-color@7.2.0):
+  vite-node@3.2.4(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7)(supports-color@7.2.0)(yaml@2.9.1):
     dependencies:
       cac: 6.7.14
       debug: 4.4.3(supports-color@7.2.0)
       es-module-lexer: 1.7.0
       pathe: 2.0.3
-      vite: 7.3.6(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7)
+      vite: 7.3.6(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@types/node'
       - jiti
@@ -6156,7 +9714,7 @@ snapshots:
       - tsx
       - yaml
 
-  vite@7.3.6(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7):
+  vite@7.3.6(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7)(yaml@2.9.1):
     dependencies:
       esbuild: 0.28.1
       fdir: 6.5.0(picomatch@4.0.5)
@@ -6169,8 +9727,9 @@ snapshots:
       fsevents: 2.3.3
       lightningcss: 1.33.0
       sass: 1.101.7
+      yaml: 2.9.1
 
-  vite@8.1.5(@types/node@24.13.3)(esbuild@0.28.1)(sass@1.101.7):
+  vite@8.1.5(@types/node@24.13.3)(esbuild@0.28.1)(sass@1.101.7)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.5
@@ -6182,12 +9741,13 @@ snapshots:
       esbuild: 0.28.1
       fsevents: 2.3.3
       sass: 1.101.7
+      yaml: 2.9.1
 
-  vitest@3.2.7(@types/node@24.13.3)(@vitest/ui@3.2.7)(jsdom@29.1.1)(lightningcss@1.33.0)(sass@1.101.7)(supports-color@7.2.0):
+  vitest@3.2.7(@types/node@24.13.3)(@vitest/ui@3.2.7)(jsdom@29.1.1)(lightningcss@1.33.0)(sass@1.101.7)(supports-color@7.2.0)(yaml@2.9.1):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/expect': 3.2.7
-      '@vitest/mocker': 3.2.7(vite@7.3.6(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7))
+      '@vitest/mocker': 3.2.7(vite@7.3.6(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7)(yaml@2.9.1))
       '@vitest/pretty-format': 3.2.7
       '@vitest/runner': 3.2.7
       '@vitest/snapshot': 3.2.7
@@ -6205,8 +9765,8 @@ snapshots:
       tinyglobby: 0.2.17
       tinypool: 1.1.1
       tinyrainbow: 2.0.0
-      vite: 7.3.6(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7)
-      vite-node: 3.2.4(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7)(supports-color@7.2.0)
+      vite: 7.3.6(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7)(yaml@2.9.1)
+      vite-node: 3.2.4(@types/node@24.13.3)(lightningcss@1.33.0)(sass@1.101.7)(supports-color@7.2.0)(yaml@2.9.1)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 24.13.3
@@ -6247,6 +9807,10 @@ snapshots:
     dependencies:
       vue: 3.5.44(typescript@5.9.3)
 
+  vue-draggable-plus@0.6.1(@types/sortablejs@1.15.9):
+    dependencies:
+      '@types/sortablejs': 1.15.9
+
   vue-echarts@7.0.3(@vue/runtime-core@3.5.44)(echarts@6.1.0)(vue@3.5.44(typescript@5.9.3)):
     dependencies:
       echarts: 6.1.0
@@ -6270,6 +9834,23 @@ snapshots:
       pdfjs-dist: 6.3.289
       vue: 3.5.44(typescript@5.9.3)
 
+  vue-plugin-hiprint@0.0.60:
+    dependencies:
+      '@claviska/jquery-minicolors': 2.3.6(jquery@3.8.0)
+      '@wtto00/html2canvas': 1.4.3
+      bwip-js: 4.11.4
+      canvg: 3.0.11
+      jquery: 3.8.0
+      jsbarcode: 3.12.3
+      jspdf: 4.2.1
+      lodash: 4.18.1
+      nzh: 1.0.14
+      socket.io-client: 4.8.3(supports-color@7.2.0)
+    transitivePeerDependencies:
+      - bufferutil
+      - supports-color
+      - utf-8-validate
+
   vue-router@4.6.4(vue@3.5.44(typescript@5.9.3)):
     dependencies:
       '@vue/devtools-api': 6.6.4
@@ -6280,6 +9861,20 @@ snapshots:
       '@volar/typescript': 2.4.28
       '@vue/language-core': 3.3.8
       typescript: 5.9.3
+
+  vue3-grid-layout@1.0.0(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)(typescript@5.9.3):
+    dependencies:
+      '@interactjs/actions': 1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)
+      '@interactjs/auto-start': 1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)
+      '@interactjs/dev-tools': 1.10.29(@interactjs/modifiers@1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)(typescript@5.9.3)
+      '@interactjs/interactjs': 1.10.29(typescript@5.9.3)
+      '@interactjs/modifiers': 1.10.29(@interactjs/core@1.10.29(@interactjs/utils@1.10.29))(@interactjs/utils@1.10.29)
+      element-resize-detector: 1.2.4
+      lodash: 4.18.1
+    transitivePeerDependencies:
+      - '@interactjs/core'
+      - '@interactjs/utils'
+      - typescript
 
   vue@3.5.44(typescript@5.9.3):
     dependencies:
@@ -6356,7 +9951,14 @@ snapshots:
 
   xmlhttprequest-ssl@2.1.2: {}
 
+  xss@1.0.14:
+    dependencies:
+      commander: 2.20.3
+      cssfilter: 0.0.10
+
   y18n@4.0.3: {}
+
+  yaml@2.9.1: {}
 
   yargs-parser@18.1.3:
     dependencies:
@@ -6382,6 +9984,10 @@ snapshots:
       archiver-utils: 2.1.0
       compress-commons: 3.0.0
       readable-stream: 3.6.2
+
+  zrender@5.4.1:
+    dependencies:
+      tslib: 2.3.0
 
   zrender@6.1.0:
     dependencies:

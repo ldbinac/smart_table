@@ -34,6 +34,8 @@ export interface UploadContext {
   tableId: string;
   baseId: string;
   formShareToken?: string;
+  /** 当前记录值中的附件，作为数量与大小校验的唯一口径 */
+  existingFiles?: AttachmentFile[];
 }
 
 /**
@@ -54,11 +56,10 @@ export class AttachmentService {
     options?: AttachmentFieldOptions,
     onProgress?: UploadProgressCallback
   ): Promise<AttachmentFile[]> {
-    // 获取现有附件
-    const existingAttachments = await this.getAttachmentsByField(
-      context.recordId,
-      context.fieldId
-    );
+    // 优先使用记录值中的附件作为校验口径，避免 IndexedDB 中的孤儿缓存造成幽灵计数
+    const existingAttachments = context.existingFiles
+      ? context.existingFiles
+      : await this.getAttachmentsByField(context.recordId, context.fieldId);
 
     // 校验文件
     const validation = validateFiles(files, existingAttachments, options);

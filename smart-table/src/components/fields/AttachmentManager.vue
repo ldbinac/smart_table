@@ -25,7 +25,14 @@ import {
 import type { FieldEntity } from '@/db/schema';
 import type { CellValue } from '@/types';
 import type { AttachmentFile, AttachmentFieldOptions } from '@/types/attachment';
-import { formatFileSize, isImageFile, isVideoFile, isAudioFile, isPdfFile } from '@/types/attachment';
+import {
+  DEFAULT_ATTACHMENT_LIMITS,
+  formatFileSize,
+  isImageFile,
+  isVideoFile,
+  isAudioFile,
+  isPdfFile
+} from '@/types/attachment';
 import { attachmentService } from '@/db/services';
 import { AttachmentError } from '@/utils/attachment';
 import { useBaseStore } from '@/stores';
@@ -50,6 +57,7 @@ const emit = defineEmits<{
 }>();
 
 // 状态
+const pasteTargetRef = ref<HTMLElement | null>(null);
 const files = ref<AttachmentFile[]>([]);
 const uploading = ref(false);
 const uploadProgress = ref(0);
@@ -145,15 +153,19 @@ const acceptTypes = computed(() => {
 });
 
 const maxSize = computed(() => {
-  return options.value.maxSize || 10 * 1024 * 1024; // 默认 10MB
+  return options.value.maxSize ?? DEFAULT_ATTACHMENT_LIMITS.maxFileSize;
 });
 
 const maxCount = computed(() => {
-  return options.value.maxCount || 20; // 默认 20 个文件
+  return options.value.maxCount ?? DEFAULT_ATTACHMENT_LIMITS.maxFileCount;
 });
 
 const canUpload = computed(() => {
   return files.value.length < maxCount.value;
+});
+
+const reachedMaxCount = computed(() => {
+  return files.value.length >= maxCount.value;
 });
 
 // 监听值变化
@@ -276,30 +288,77 @@ function buildModelValue(): CellValue {
   return files.value;
 }
 
+function focusPasteTarget() {
+  pasteTargetRef.value?.focus({ preventScroll: true });
+}
+
+function getClipboardFiles(event: ClipboardEvent): File[] {
+  const filesFromDataTransfer = Array.from(event.clipboardData?.files || []);
+  const seen = new Set(filesFromDataTransfer.map(f => `${f.name}:${f.size}:${f.lastModified}`));
+  const result = [...filesFromDataTransfer];
+
+  for (const item of Array.from(event.clipboardData?.items || [])) {
+    if (item.kind !== 'file') continue;
+    const file = item.getAsFile();
+    if (!file) continue;
+    const key = `${file.name}:${file.size}:${file.lastModified}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push(file);
+  }
+
+  return result;
+}
+
+// 处理粘贴上传
+function handlePaste(event: ClipboardEvent) {
+  const pastedFiles = getClipboardFiles(event);
+  if (pastedFiles.length === 0) return;
+  event.preventDefault();
+  void uploadFilesToField(pastedFiles);
+}
+
 // 处理上传
 async function handleUpload(uploadFile: UploadFile) {
-  const file = uploadFile.raw;
-  if (!file) return;
+  if (uploadFile.raw) {
+    await uploadFilesToField([uploadFile.raw]);
+  }
+}
+
+async function uploadFilesToField(selectedFiles: File[]) {
+  if (uploading.value || selectedFiles.length === 0) return;
 
   if (!props.recordId) {
     ElMessage.error(t('view.attachment.saveRecordFirst'));
     return;
   }
 
+  if (reachedMaxCount.value) {
+    ElMessage.warning(t('view.attachment.maxCountReached', { count: maxCount.value }));
+    return;
+  }
+
+  const remaining = maxCount.value - files.value.length;
+  const filesToUpload = selectedFiles.slice(0, remaining);
+  if (filesToUpload.length < selectedFiles.length) {
+    ElMessage.warning(t('view.attachment.pasteCountExceeded', { count: remaining }));
+  }
+
   uploading.value = true;
   uploadProgress.value = 0;
-  currentUploadFile.value = file.name;
+  currentUploadFile.value = filesToUpload[0]?.name || '';
 
   try {
     const context = {
       recordId: props.recordId,
       fieldId: props.field.id,
       tableId: props.field.tableId,
-      baseId: baseStore.currentBaseId || ''
+      baseId: baseStore.currentBaseId || '',
+      existingFiles: files.value
     };
 
     const uploadedFiles = await attachmentService.uploadFiles(
-      [file],
+      filesToUpload,
       context,
       options.value,
       (progress, name) => {
@@ -311,7 +370,11 @@ async function handleUpload(uploadFile: UploadFile) {
     files.value = [...files.value, ...uploadedFiles];
     emit('update:modelValue', buildModelValue());
 
-    ElMessage.success(t('view.attachment.fileUploadSuccess', { name: file.name }));
+    if (uploadedFiles.length === 1) {
+      ElMessage.success(t('view.attachment.fileUploadSuccess', { name: uploadedFiles[0].name }));
+    } else {
+      ElMessage.success(t('view.attachment.filesUploadSuccess', { count: uploadedFiles.length }));
+    }
   } catch (error) {
     if (error instanceof AttachmentError) {
       ElMessage.error(error.message);
@@ -476,6 +539,7 @@ function handleKeydown(e: KeyboardEvent) {
 onMounted(() => {
   document.addEventListener('keydown', handleKeydown);
   document.addEventListener('fullscreenchange', onFullscreenChange);
+  pasteTargetRef.value?.focus({ preventScroll: true });
 });
 
 onUnmounted(() => {
@@ -493,12 +557,15 @@ onUnmounted(() => {
 
     <!-- 面板 -->
     <div
+      ref="pasteTargetRef"
       class="attachment-manager-panel"
+      tabindex="0"
       :style="{
         left: position.x + 'px',
         top: position.y + 'px'
       }"
-      @click.stop
+      @click.stop="focusPasteTarget"
+      @paste="handlePaste"
     >
       <!-- 面板头部 -->
       <div class="panel-header">
@@ -542,9 +609,13 @@ onUnmounted(() => {
             <template #tip>
               <div class="upload-tip">
                 <div>{{ t('view.attachment.fileMax', { size: formatFileSize(maxSize) }) }}<span v-if="maxCount">&nbsp;{{ t('view.attachment.maxFiles', { count: maxCount }) }}</span></div>
+                <div>{{ t('view.attachment.pasteHint') }}</div>
               </div>
             </template>
           </el-upload>
+        </div>
+        <div v-else-if="reachedMaxCount" class="upload-limit-hint">
+          {{ t('view.attachment.maxCountReached', { count: maxCount }) }}
         </div>
 
         <!-- 文件列表 -->
@@ -726,6 +797,7 @@ onUnmounted(() => {
 }
 
 .attachment-manager-panel {
+  outline: none;
   position: fixed;
   z-index: 1999;
   max-width: 420px;
@@ -767,6 +839,16 @@ onUnmounted(() => {
   flex: 1;
   overflow-y: auto;
   padding: $spacing-md $spacing-lg;
+}
+
+.upload-limit-hint {
+  margin-bottom: $spacing-md;
+  padding: $spacing-md;
+  border: 1px dashed var(--el-border-color);
+  border-radius: $border-radius-md;
+  color: $text-disabled;
+  font-size: $font-size-xs;
+  text-align: center;
 }
 
 .upload-area {

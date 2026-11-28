@@ -52,7 +52,7 @@ export interface AttachmentFieldOptions {
   maxTotalSize?: number;         // 总大小限制（字节）
 
   // 数量限制
-  maxCount?: number;             // 最大文件数量，默认无限制
+  maxCount?: number;             // 最大文件数量，默认 20（见 DEFAULT_ATTACHMENT_LIMITS）
   minCount?: number;             // 最小文件数量（用于校验）
 
   // 图片处理
