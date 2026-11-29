@@ -97,9 +97,14 @@ def remap_node_references(value: Any, id_map: Dict[str, str]) -> Any:
 
 
 def prepare_nodes_for_persistence(
-    nodes: List[Dict[str, Any]]
+    nodes: List[Dict[str, Any]],
+    reserved_ids: set[str] | None = None,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, str]]:
     """准备要落库的节点配置。
+
+    Args:
+        nodes: 前端提交的节点配置
+        reserved_ids: 其他工作流已占用的节点 ID，保留 ID 时需避开这些值
 
     Returns:
         (node_configs, id_map)：node_configs 中每个节点都有稳定的 UUID id，
@@ -107,13 +112,14 @@ def prepare_nodes_for_persistence(
     """
     prepared: List[Dict[str, Any]] = []
     id_map: Dict[str, str] = {}
-    used_ids: set[str] = set()
+    used_ids: set[str] = set(reserved_ids or set())
 
     for index, node_data in enumerate(nodes or []):
         if not isinstance(node_data, dict):
             continue
 
         original_id = node_data.get('id')
+        original_key = str(original_id) if original_id is not None else None
         node_id = normalize_uuid(original_id) if original_id is not None else None
         if node_id and node_id in used_ids:
             node_id = None
@@ -123,8 +129,9 @@ def prepare_nodes_for_persistence(
                 node_id = str(uuid.uuid4())
 
         used_ids.add(node_id)
-        if original_id is not None:
-            id_map[str(original_id)] = node_id
+        # 重复 original_id 时保持首次映射，避免引用指向后出现的重复节点
+        if original_key is not None and original_key not in id_map:
+            id_map[original_key] = node_id
 
         item = dict(node_data)
         item['id'] = node_id

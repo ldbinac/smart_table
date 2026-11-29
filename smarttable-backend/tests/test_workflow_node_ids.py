@@ -105,6 +105,49 @@ def test_prepare_nodes_remaps_temporary_ids_everywhere():
     assert config['condition']['loop_body_nodes'][0]['next_nodes'] == [new_update]
 
 
+def test_prepare_nodes_avoids_ids_used_by_other_workflows():
+    used_id = str(uuid.uuid4())
+    template = f'{{{{node_outputs.{used_id}.result}}}}'
+    nodes = [
+        {
+            'id': used_id,
+            'node_type': 'trigger_webhook',
+            'next_nodes': [used_id],
+            'config': {'updates': [{'value_template': template}]},
+        }
+    ]
+
+    prepared, id_map = prepare_nodes_for_persistence(nodes, reserved_ids={used_id})
+
+    new_id = id_map[used_id]
+    assert new_id != used_id
+    assert prepared[0]['id'] == new_id
+    assert prepared[0]['next_nodes'] == [new_id]
+    assert prepared[0]['config']['updates'][0]['value_template'] == (
+        f'{{{{node_outputs.{new_id}.result}}}}'
+    )
+
+
+def test_prepare_nodes_duplicate_id_keeps_first_reference_target():
+    duplicated_id = 'duplicate-node'
+    nodes = [
+        {'id': duplicated_id, 'node_type': 'trigger_webhook', 'next_nodes': [], 'config': {}},
+        {'id': duplicated_id, 'node_type': 'update_record', 'next_nodes': [], 'config': {}},
+        {
+            'id': str(uuid.uuid4()),
+            'node_type': 'notify',
+            'next_nodes': [duplicated_id],
+            'config': {},
+        },
+    ]
+
+    prepared, id_map = prepare_nodes_for_persistence(nodes)
+
+    assert prepared[0]['id'] != prepared[1]['id']
+    assert id_map[duplicated_id] == prepared[0]['id']
+    assert prepared[2]['next_nodes'] == [prepared[0]['id']]
+
+
 def test_remap_node_references_ignores_unknown_ids():
     old_id = str(uuid.uuid4())
     value = {

@@ -180,7 +180,13 @@ class WorkflowServiceGroup02Mixin:
             )
             db.session.add(trigger)
     
-        prepared_nodes, _ = prepare_nodes_for_persistence(nodes_config or [])
+        reserved_ids = {
+            str(row[0])
+            for row in db.session.query(WorkflowNode.id).all()
+        }
+        prepared_nodes, _ = prepare_nodes_for_persistence(
+            nodes_config or [], reserved_ids=reserved_ids
+        )
         if prepared_nodes:
             # 细粒度类型直接作为 WorkflowNodeType 枚举值存储，
             # 不再转换为 ACTION + config.action_type。
@@ -342,8 +348,16 @@ class WorkflowServiceGroup02Mixin:
                     cls._validate_schedule_config(schedule)
     
         if 'nodes_config' in kwargs:
+            reserved_ids = {
+                str(row[0])
+                for row in db.session.query(WorkflowNode.id)
+                .filter(WorkflowNode.workflow_id != workflow.id)
+                .all()
+            }
             WorkflowNode.query.filter_by(workflow_id=workflow.id).delete()
-            nodes_config, _ = prepare_nodes_for_persistence(kwargs['nodes_config'])
+            nodes_config, _ = prepare_nodes_for_persistence(
+                kwargs['nodes_config'], reserved_ids=reserved_ids
+            )
             if nodes_config:
                 # 单个工作流最多 5 个循环节点（含嵌套循环体内的）
                 loop_count = cls._count_loop_nodes(nodes_config)

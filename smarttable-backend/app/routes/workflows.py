@@ -424,11 +424,18 @@ def update_workflow_nodes(workflow_id) -> tuple:
         'find_records': 'find_records',
     }
 
+    # 其他工作流已占用的节点 ID 不能复用，否则会触发主键冲突
+    reserved_ids = {
+        str(row[0])
+        for row in db.session.query(WorkflowNode.id)
+        .filter(WorkflowNode.workflow_id != workflow.id)
+        .all()
+    }
     WorkflowNode.query.filter_by(workflow_id=workflow.id).delete()
 
     # 保留前端传入的合法 UUID，确保 {{node_outputs.<id>.result}} 等模板引用稳定；
     # 临时 ID 会生成新 UUID，并同步重写结构体引用与模板字符串引用。
-    prepared_nodes, _ = prepare_nodes_for_persistence(nodes)
+    prepared_nodes, _ = prepare_nodes_for_persistence(nodes, reserved_ids=reserved_ids)
 
     for index, node_data in enumerate(prepared_nodes):
         node_type = node_data.get('node_type', 'action')
