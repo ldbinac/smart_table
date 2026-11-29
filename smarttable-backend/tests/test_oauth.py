@@ -114,6 +114,20 @@ def _create_app(app, admin_user, base, scopes='base:read table:read record:read 
         return snap, secret
 
 
+def _create_app_with_owner(app, owner_user, base, scopes='base:read table:read record:read record:write field:read'):
+    with app.app_context():
+        app_obj, _ = OAuthAppService.create_app(
+            app_name='所有者不同的测试应用',
+            owner_id=owner_user.id,
+            allowed_bases=[str(base.id)],
+            scopes=scopes,
+            callback_url='https://example.com/cb',
+        )
+        snap = type('AppInfo', (), {})()
+        snap.id = app_obj.id
+        return snap
+
+
 def _app_token(app, app_obj):
     with app.app_context():
         access_token, _ = OAuthAppService.issue_token(OAuthApp.query.get(app_obj.id))
@@ -391,7 +405,11 @@ class TestOpenAPI:
             json={'values': {str(app_field.id): '开放API写入'}},
         )
         assert resp.status_code == 201
-        record_id = resp.get_json()['data']['id']
+        created = resp.get_json()['data']
+        record_id = created['id']
+        # 开放 API 写记录使用真实用户 ID，避免 users.id 外键冲突
+        assert created['created_by'] == str(admin_user.id)
+        assert created['updated_by'] == str(admin_user.id)
         # get
         resp = client.get(
             f'/api/open/v1/bases/{owned_base.id}/tables/{app_table.id}/records/{record_id}',
@@ -405,7 +423,44 @@ class TestOpenAPI:
             json={'values': {str(app_field.id): '已更新'}},
         )
         assert resp.status_code == 200
+        assert resp.get_json()['data']['updated_by'] == str(admin_user.id)
         # delete
+        resp = client.delete(
+            f'/api/open/v1/bases/{owned_base.id}/tables/{app_table.id}/records/{record_id}',
+            headers={'Authorization': f'Bearer {token}'},
+        )
+        assert resp.status_code == 200
+
+    def test_record_write_uses_app_owner_not_base_owner(
+        self, client, app, admin_user, normal_user, owned_base, app_table, app_field
+    ):
+        """开放 API 记录操作人应为 OAuth 应用所有者，而不是应用 ID（issue #85）"""
+        app_obj = _create_app_with_owner(app, normal_user, owned_base)
+        token = _app_token(app, app_obj)
+
+        resp = client.post(
+            f'/api/open/v1/bases/{owned_base.id}/tables/{app_table.id}/records',
+            headers={'Authorization': f'Bearer {token}'},
+            json={'values': {str(app_field.id): '应用所有者写入'}},
+        )
+        assert resp.status_code == 201
+        assert resp.get_json()['data']['created_by'] == str(normal_user.id)
+
+        with app.app_context():
+            real_app = OAuthApp.query.get(app_obj.id)
+            assert ApiAppAuditLog.query.filter_by(
+                app_id=real_app.id, action='api_write'
+            ).count() >= 1
+
+        record_id = resp.get_json()['data']['id']
+        resp = client.put(
+            f'/api/open/v1/bases/{owned_base.id}/tables/{app_table.id}/records/{record_id}',
+            headers={'Authorization': f'Bearer {token}'},
+            json={'values': {str(app_field.id): '应用所有者更新'}},
+        )
+        assert resp.status_code == 200
+        assert resp.get_json()['data']['updated_by'] == str(normal_user.id)
+
         resp = client.delete(
             f'/api/open/v1/bases/{owned_base.id}/tables/{app_table.id}/records/{record_id}',
             headers={'Authorization': f'Bearer {token}'},

@@ -5,7 +5,8 @@
 - 应用身份：通过 g.oauth_app 传入（由 @open_api_auth_required 设置），不依赖 g.current_user。
 - 授权粒度：应用仅能访问其 allowed_bases 白名单内的 Base；越权返回 403。
 - scope 检查在路由层由 @require_open_scope 完成，本服务聚焦「Base 授权校验 + 数据访问」。
-- 应用以授权 Base 的「所有者视角」读写数据，记录的操作人记为应用 id（便于审计追溯）。
+- 应用以授权 Base 的「所有者视角」读写数据；记录的操作人记为应用所有者（真实用户），
+  开放 API 审计日志仍记录应用 id，兼顾记录外键约束与审计追溯。
 
 复用现有 RecordService / TableService / FieldService / Base 模型，不修改其内部逻辑。
 """
@@ -15,6 +16,7 @@ from typing import Optional, List, Tuple, Any, Dict
 from app.models.base import Base
 from app.models.table import Table
 from app.models.record import Record
+from app.models.user import User
 from app.services.table_service import TableService
 from app.services.field_service import FieldService
 from app.services.record_service import RecordService
@@ -59,6 +61,26 @@ class OpenAPIService:
         if base is None:
             raise OpenAPIError('oauth_base_not_authorized', status=404, error='not_found')
         return base
+
+    @staticmethod
+    def resolve_actor_user_id(app, base: Base) -> Optional[str]:
+        """解析开放 API 写记录时使用的真实用户 ID。
+
+        records.created_by / updated_by 与 record_history.changed_by 都是 users.id 外键，
+        不能直接写入 OAuth 应用 ID。优先使用应用所有者（集成账号），
+        若用户已不存在则回退到 Base 所有者，最终仍找不到时留空。
+        """
+        candidates = [getattr(app, 'owner_id', None), getattr(base, 'owner_id', None)]
+        for candidate in candidates:
+            if not candidate:
+                continue
+            try:
+                user_id = candidate if isinstance(candidate, uuid.UUID) else uuid.UUID(str(candidate))
+            except (ValueError, TypeError, AttributeError):
+                continue
+            if User.query.get(user_id) is not None:
+                return str(user_id)
+        return None
 
     @staticmethod
     def assert_table_belongs_to_base(base_id: str, table_id: str) -> Table:
@@ -180,13 +202,14 @@ class OpenAPIService:
         table_id: str,
         values: Dict[str, Any]
     ) -> Dict[str, Any]:
-        """创建记录，操作者记为应用 id"""
-        OpenAPIService.assert_base_authorized(app, base_id)
+        """创建记录，操作者记为应用所有者（真实用户），审计日志仍记录应用 id"""
+        base = OpenAPIService.assert_base_authorized(app, base_id)
         OpenAPIService.assert_table_belongs_to_base(base_id, table_id)
+        actor_id = OpenAPIService.resolve_actor_user_id(app, base)
         record = RecordService.create_record(
             table_id=str(table_id),
             values=values or {},
-            created_by=str(app.id),
+            created_by=actor_id,
         )
         return record.to_dict()
 
@@ -198,21 +221,23 @@ class OpenAPIService:
         record_id: str,
         values: Dict[str, Any]
     ) -> Dict[str, Any]:
-        """更新记录，操作者记为应用 id"""
-        OpenAPIService.assert_base_authorized(app, base_id)
+        """更新记录，操作者记为应用所有者（真实用户），审计日志仍记录应用 id"""
+        base = OpenAPIService.assert_base_authorized(app, base_id)
         OpenAPIService.assert_table_belongs_to_base(base_id, table_id)
         record = OpenAPIService.assert_record_belongs(table_id, record_id)
+        actor_id = OpenAPIService.resolve_actor_user_id(app, base)
         record = RecordService.update_record(
             record=record,
             values=values or {},
-            updated_by=str(app.id),
+            updated_by=actor_id,
         )
         return record.to_dict()
 
     @staticmethod
     def delete_record(app, base_id: str, table_id: str, record_id: str) -> bool:
-        """删除记录，操作者记为应用 id"""
-        OpenAPIService.assert_base_authorized(app, base_id)
+        """删除记录，操作者记为应用所有者（真实用户），审计日志仍记录应用 id"""
+        base = OpenAPIService.assert_base_authorized(app, base_id)
         OpenAPIService.assert_table_belongs_to_base(base_id, table_id)
         record = OpenAPIService.assert_record_belongs(table_id, record_id)
-        return RecordService.delete_record(record=record, deleted_by=str(app.id))
+        actor_id = OpenAPIService.resolve_actor_user_id(app, base)
+        return RecordService.delete_record(record=record, deleted_by=actor_id)
