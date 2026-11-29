@@ -2,6 +2,8 @@
 工作流路由模块
 处理工作流的 CRUD、状态管理与手动触发
 """
+import uuid
+
 from flask import Blueprint, request, g
 
 from app.i18n import translate
@@ -18,6 +20,7 @@ from app.models.workflow_instance import WorkflowInstance
 from app.models.webhook import WebhookDeliveryLog
 from app.models.base import MemberRole
 from app.services.workflow_service import WorkflowService
+from app.services.workflow._node_ids import prepare_nodes_for_persistence
 from app.services.permission_service import PermissionService
 from app.services.record_service import RecordService
 from app.services.table_service import TableService
@@ -423,101 +426,31 @@ def update_workflow_nodes(workflow_id) -> tuple:
 
     WorkflowNode.query.filter_by(workflow_id=workflow.id).delete()
 
-    # 前端传入的节点 id 是字符串（如 node_xxx），而数据库使用 UUID，
-    # 因此需要建立映射并在保存 next_nodes 时替换为后端生成的 UUID。
-    frontend_to_backend_id: dict[str, Any] = {}
-    created_nodes: list[WorkflowNode] = []
+    # 保留前端传入的合法 UUID，确保 {{node_outputs.<id>.result}} 等模板引用稳定；
+    # 临时 ID 会生成新 UUID，并同步重写结构体引用与模板字符串引用。
+    prepared_nodes, _ = prepare_nodes_for_persistence(nodes)
 
-    if nodes:
-        # 第一轮：创建节点并建立 id 映射
-        for index, node_data in enumerate(nodes):
-            node_type = node_data.get('node_type', 'action')
-            node_config = dict(node_data.get('config', {}))
+    for index, node_data in enumerate(prepared_nodes):
+        node_type = node_data.get('node_type', 'action')
+        node_config = dict(node_data.get('config', {}))
 
-            # 将旧的 'action' + config.action_type 升级为细粒度 node_type
-            if node_type == 'action':
-                action_type = node_config.get('action_type')
-                if action_type and action_type in _ACTION_TYPE_UPGRADE:
-                    node_type = _ACTION_TYPE_UPGRADE[action_type]
+        # 将旧的 'action' + config.action_type 升级为细粒度 node_type
+        if node_type == 'action':
+            action_type = node_config.get('action_type')
+            if action_type and action_type in _ACTION_TYPE_UPGRADE:
+                node_type = _ACTION_TYPE_UPGRADE[action_type]
 
-            node = WorkflowNode(
-                workflow_id=workflow.id,
-                node_type=WorkflowNodeType(node_type),
-                name=node_data.get('name', f'节点 {index + 1}'),
-                config=node_config,
-                order=node_data.get('order', index),
-                next_nodes=[],
-                ui_layout=node_data.get('ui_layout', {})
-            )
-            db.session.add(node)
-            db.session.flush()
-            created_nodes.append(node)
-            frontend_id = node_data.get('id')
-            if frontend_id:
-                frontend_to_backend_id[str(frontend_id)] = node.id
-
-        def _remap_ids(obj, id_map):
-            """递归将对象中所有可映射的前端 id 替换为后端 UUID。
-
-            处理范围：
-            - next_nodes 列表中的节点 ID
-            - 条件分支 branches[].target_node_id
-            - 循环节点 config.data_source.node_id
-            - 循环节点 config.loop_body_nodes 中每个子节点的 id、next_nodes 及嵌套 config
-            """
-            if not isinstance(obj, dict):
-                return obj
-            result = dict(obj)
-
-            # next_nodes
-            next_nodes = result.get('next_nodes')
-            if isinstance(next_nodes, list):
-                result['next_nodes'] = [
-                    str(id_map[str(nid)]) for nid in next_nodes if str(nid) in id_map
-                ]
-
-            # 条件分支 target_node_id
-            branches = result.get('branches')
-            if isinstance(branches, list):
-                updated_branches = []
-                for branch in branches:
-                    updated_branch = dict(branch)
-                    target_id = updated_branch.get('target_node_id')
-                    if target_id and str(target_id) in id_map:
-                        updated_branch['target_node_id'] = str(id_map[str(target_id)])
-                    updated_branches.append(updated_branch)
-                result['branches'] = updated_branches
-
-            # 循环节点 data_source.node_id
-            data_source = result.get('data_source')
-            if isinstance(data_source, dict):
-                ds_node_id = data_source.get('node_id')
-                if ds_node_id and str(ds_node_id) in id_map:
-                    result['data_source'] = {
-                        **data_source,
-                        'node_id': str(id_map[str(ds_node_id)]),
-                    }
-
-            # 循环节点 loop_body_nodes（递归处理子节点）
-            loop_body_nodes = result.get('loop_body_nodes')
-            if isinstance(loop_body_nodes, list):
-                result['loop_body_nodes'] = [
-                    _remap_ids(body_node, id_map) for body_node in loop_body_nodes
-                ]
-
-            return result
-
-        # 第二轮：根据映射把 next_nodes、条件分支、data_source、loop_body_nodes
-        # 里的前端 id 替换为后端 UUID
-        for node_data, node in zip(nodes, created_nodes):
-            node_config = _remap_ids(node_data.get('config', {}), frontend_to_backend_id)
-            next_nodes = node_data.get('next_nodes', [])
-            node.next_nodes = [
-                str(frontend_to_backend_id[str(nid)])
-                for nid in next_nodes
-                if str(nid) in frontend_to_backend_id
-            ]
-            node.config = node_config
+        node = WorkflowNode(
+            id=uuid.UUID(node_data['id']),
+            workflow_id=workflow.id,
+            node_type=WorkflowNodeType(node_type),
+            name=node_data.get('name', f'节点 {index + 1}'),
+            config=node_config,
+            order=node_data.get('order', index),
+            next_nodes=node_data.get('next_nodes', []),
+            ui_layout=node_data.get('ui_layout', {})
+        )
+        db.session.add(node)
 
     db.session.commit()
 

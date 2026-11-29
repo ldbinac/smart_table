@@ -29,6 +29,7 @@ from app.models.workflow import (
     WorkflowTriggerType,
 )
 from app.models.workflow_instance import WorkflowInstance, WorkflowInstanceStatus
+from app.services.workflow._node_ids import prepare_nodes_for_persistence
 from app.services.permission_service import PermissionService
 from app.services import workflow_scheduler_service  # noqa: E402 — group 直接引用调度服务
 
@@ -179,7 +180,8 @@ class WorkflowServiceGroup02Mixin:
             )
             db.session.add(trigger)
     
-        if nodes_config:
+        prepared_nodes, _ = prepare_nodes_for_persistence(nodes_config or [])
+        if prepared_nodes:
             # 细粒度类型直接作为 WorkflowNodeType 枚举值存储，
             # 不再转换为 ACTION + config.action_type。
             # 保留对旧 'action' + config.action_type 的兼容升级。
@@ -191,18 +193,18 @@ class WorkflowServiceGroup02Mixin:
                 'find_records': 'find_records',
             }
             # 单个工作流最多 5 个循环节点（含嵌套循环体内的）
-            loop_count = cls._count_loop_nodes(nodes_config)
+            loop_count = cls._count_loop_nodes(prepared_nodes)
             if loop_count > 5:
                 raise ValueError('single_workflow_most_loop_nodes')
     
             # 收集所有顶层节点 id（str 形式），用于校验脚本分支目标存在性
             all_node_ids = {
                 str(n.get('id'))
-                for n in nodes_config
+                for n in prepared_nodes
                 if isinstance(n, dict) and n.get('id') is not None
             }
     
-            for index, node_data in enumerate(nodes_config):
+            for index, node_data in enumerate(prepared_nodes):
                 node_type = node_data.get('node_type', 'action')
                 node_config = dict(node_data.get('config', {}))
                 if node_type == 'loop':
@@ -222,6 +224,7 @@ class WorkflowServiceGroup02Mixin:
                     node_config = cls._normalize_condition_config(node_config)
                     node_config = cls._clean_condition_config(node_config)
                 node = WorkflowNode(
+                    id=uuid.UUID(node_data['id']),
                     workflow_id=workflow.id,
                     node_type=WorkflowNodeType(node_type),
                     name=node_data.get('name', f'节点 {index + 1}'),
@@ -340,7 +343,7 @@ class WorkflowServiceGroup02Mixin:
     
         if 'nodes_config' in kwargs:
             WorkflowNode.query.filter_by(workflow_id=workflow.id).delete()
-            nodes_config = kwargs['nodes_config']
+            nodes_config, _ = prepare_nodes_for_persistence(kwargs['nodes_config'])
             if nodes_config:
                 # 单个工作流最多 5 个循环节点（含嵌套循环体内的）
                 loop_count = cls._count_loop_nodes(nodes_config)
@@ -381,6 +384,7 @@ class WorkflowServiceGroup02Mixin:
                         config = cls._normalize_condition_config(config)
                         config = cls._clean_condition_config(config)
                     node = WorkflowNode(
+                        id=uuid.UUID(node_data['id']),
                         workflow_id=workflow.id,
                         node_type=WorkflowNodeType(node_type_str),
                         name=node_data.get('name', f'节点 {index + 1}'),

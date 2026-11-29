@@ -229,6 +229,55 @@ class TestWorkflowRoutes:
         assert returned_types['发送邮件'] == 'send_email'
         assert returned_types['查找记录'] == 'find_records'
 
+    def test_update_nodes_preserves_uuid_ids_and_node_output_templates(
+        self, client, auth_headers, created_workflow
+    ):
+        """保存工作流时保留合法节点 ID，确保 node_outputs 模板引用不失效（issue #83）"""
+        import uuid
+
+        webhook_id = str(uuid.uuid4())
+        update_id = str(uuid.uuid4())
+        template = f'{{{{node_outputs.{webhook_id}.result}}}}'
+
+        response = client.put(
+            f'/api/workflows/{created_workflow.id}/nodes',
+            json={
+                'nodes': [
+                    {
+                        'id': webhook_id,
+                        'node_type': 'trigger_webhook',
+                        'name': 'Webhook',
+                        'config': {},
+                        'order': 0,
+                        'next_nodes': [update_id]
+                    },
+                    {
+                        'id': update_id,
+                        'node_type': 'update_record',
+                        'name': '更新记录',
+                        'config': {
+                            'updates': [{'field_id': 'field-1', 'value_template': template}]
+                        },
+                        'order': 1,
+                        'next_nodes': []
+                    }
+                ]
+            },
+            headers=auth_headers
+        )
+        assert response.status_code == 200
+
+        get_response = client.get(
+            f'/api/workflows/{created_workflow.id}/nodes',
+            headers=auth_headers
+        )
+        assert get_response.status_code == 200
+        nodes = get_response.get_json()['data']
+        assert {node['id'] for node in nodes} == {webhook_id, update_id}
+
+        update_node = next(node for node in nodes if node['id'] == update_id)
+        assert update_node['config']['updates'][0]['value_template'] == template
+
     def test_update_nodes_maps_frontend_next_nodes_to_backend_ids(
         self, client, auth_headers, created_workflow
     ):

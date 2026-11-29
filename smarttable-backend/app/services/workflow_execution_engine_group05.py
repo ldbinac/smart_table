@@ -131,8 +131,11 @@ class WorkflowExecutionEngineGroup05Mixin:
             'node_outputs': context.get('node_outputs') or {},
         }
         # 暴露脚本结果变量（如 script_result）到顶层，使 {{<result_variable>.field}} 可直接引用
-        # 保留键不再上抛，避免覆盖既有顶层结构
-        RESERVED_CONTEXT_KEYS = {'trigger_event', 'record', 'loop_context', 'node_outputs'}
+        # 保留键不再上抛，避免覆盖既有顶层结构或泄漏运行时内部字段
+        RESERVED_CONTEXT_KEYS = {
+            'trigger_event', 'record', 'loop_context', 'node_outputs',
+            'visited_node_ids', 'depth', 'trigger_chain',
+        }
         for key, value in context.items():
             if key not in RESERVED_CONTEXT_KEYS and key not in render_ctx:
                 render_ctx[key] = value

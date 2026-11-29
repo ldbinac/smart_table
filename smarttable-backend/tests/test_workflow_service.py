@@ -1799,6 +1799,48 @@ class TestWorkflowNodeUILayout:
         assert node is not None
         assert node.ui_layout == {'x': 50, 'y': 80}
 
+    def test_update_workflow_preserves_uuid_nodes_and_templates(self, ctx, base, table, owner):
+        """update_workflow 的 nodes_config 路径保留节点 ID 与模板引用（issue #83）"""
+        webhook_id = str(uuid.uuid4())
+        update_id = str(uuid.uuid4())
+        template = f'{{{{node_outputs.{webhook_id}.result}}}}'
+
+        workflow = WorkflowService.create_workflow(
+            base_id=base.id,
+            table_id=table.id,
+            name='节点 ID 稳定性测试',
+            created_by=owner.id
+        )
+        WorkflowService.update_workflow(
+            workflow_id=workflow.id,
+            user_id=owner.id,
+            nodes_config=[
+                {
+                    'id': webhook_id,
+                    'node_type': 'trigger_webhook',
+                    'name': 'Webhook',
+                    'config': {},
+                    'order': 0,
+                    'next_nodes': [update_id]
+                },
+                {
+                    'id': update_id,
+                    'node_type': 'update_record',
+                    'name': '更新记录',
+                    'config': {
+                        'updates': [{'field_id': 'field-1', 'value_template': template}]
+                    },
+                    'order': 1,
+                    'next_nodes': []
+                }
+            ]
+        )
+
+        nodes = WorkflowNode.query.filter_by(workflow_id=workflow.id).order_by(WorkflowNode.order).all()
+        assert [str(node.id) for node in nodes] == [webhook_id, update_id]
+        assert nodes[0].next_nodes == [update_id]
+        assert nodes[1].config['updates'][0]['value_template'] == template
+
     def test_ui_layout_default_to_empty_dict(self, ctx, base, table, owner):
         """测试未提供 ui_layout 时默认返回空对象"""
         workflow = WorkflowService.create_workflow(
