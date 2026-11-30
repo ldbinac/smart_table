@@ -125,6 +125,42 @@ const availableFields = computed(() => {
   return props.fields.filter((f) => !f.isSystem);
 });
 
+// ==================== 映射质量提示 ====================
+
+/** 被多个 Excel 列映射的字段 ID 集合（一个字段仅建议对应一个列，重复时提示但不强制） */
+const duplicatedFieldIds = computed(() => {
+  const countById = new Map<string, number>();
+  fieldMappings.value.forEach((m) => {
+    if (m.targetFieldId) {
+      countById.set(m.targetFieldId, (countById.get(m.targetFieldId) || 0) + 1);
+    }
+  });
+  return new Set([...countById.entries()].filter(([, n]) => n > 1).map(([id]) => id));
+});
+
+/** 查找某字段当前被哪些列映射（排除指定行，用于重复提示） */
+function findColumnsMappedToField(fieldId: string, excludeIndex: number): string[] {
+  return fieldMappings.value
+    .filter((m, i) => i !== excludeIndex && m.targetFieldId === fieldId)
+    .map((m) => m.sourceColumn);
+}
+
+/** 文件列与表字段差异较大时的友好提示：匹配率低或完全未匹配 */
+const lowMatchInfo = computed(() => {
+  if (!parsedData.value || parsedData.value.columns.length === 0) return null;
+  const total = parsedData.value.columns.length;
+  const matched = fieldMappings.value.filter((m) => m.targetFieldId).length;
+  if (matched === total) return null;
+  if (matched === 0) {
+    return { type: "error" as const, key: "noMatchWarning", total, matched };
+  }
+  // 匹配率低于一半视为差异较大
+  if (matched / total < 0.5) {
+    return { type: "warning" as const, key: "lowMatchRateWarning", total, matched };
+  }
+  return null;
+});
+
 onUnmounted(() => {
   if (importController.value) {
     importController.value.cancel();
@@ -192,6 +228,16 @@ function handleMappingChange(index: number, fieldId: string | null) {
     mapping.targetFieldId = fieldId;
     mapping.targetFieldName = field?.name ?? null;
     mapping.targetFieldType = (field?.type as any) ?? null;
+    // 一个字段仅建议映射一个 Excel 列：重复时提示但不强制限制
+    const otherColumns = findColumnsMappedToField(fieldId, index);
+    if (otherColumns.length > 0 && field) {
+      ElMessage.warning(
+        t('import.duplicateMappingWarning', {
+          field: field.name,
+          column: otherColumns.join('、'),
+        }),
+      );
+    }
     // 关联字段：加载目标表字段并默认选主字段作为匹配字段
     if (mapping.targetFieldType === FieldType.LINK) {
       const linkedTableId = getLinkedTableId(mapping);
@@ -948,6 +994,13 @@ function downloadTemplate(format: "excel" | "csv" | "json") {
 
     <!-- 步骤 2: 字段映射 -->
     <div v-if="currentStep === 2" class="step-content">
+      <el-alert
+        v-if="lowMatchInfo"
+        :title="t(`import.${lowMatchInfo.key}`, { matched: lowMatchInfo.matched, total: lowMatchInfo.total })"
+        :type="lowMatchInfo.type"
+        :closable="false"
+        show-icon
+        class="low-match-alert" />
       <div class="mapping-section">
         <p class="mapping-hint">
           <span style="font-weight: bolder;">{{ t('import.mappingConfig') }}&nbsp;</span>
@@ -966,7 +1019,9 @@ function downloadTemplate(format: "excel" | "csv" | "json") {
                 <el-option
                   v-for="field in availableFields"
                   :key="field.id"
-                  :label="`${field.name} (${getFieldTypeLabel(field.type)})`"
+                  :label="duplicatedFieldIds.has(field.id) && field.id !== row.targetFieldId
+                    ? `${field.name} (${getFieldTypeLabel(field.type)}) - ${t('import.mappedByOther', { column: findColumnsMappedToField(field.id, $index).join('、') })}`
+                    : `${field.name} (${getFieldTypeLabel(field.type)})`"
                   :value="field.id" />
               </el-select>
             </template>
@@ -991,13 +1046,21 @@ function downloadTemplate(format: "excel" | "csv" | "json") {
               <span v-else class="unmatched-badge">-</span>
             </template>
           </el-table-column>
-          <el-table-column :label="t('import.preview')" width="150">
-            <template #default="{ row }">
+          <el-table-column :label="t('import.preview')" width="160">
+            <template #default="{ row, $index }">
               <span v-if="row.targetFieldName" class="mapped-badge">
                 <el-icon><Check /></el-icon>
                 {{ row.targetFieldName }}
               </span>
               <span v-else class="unmapped-badge">{{ t('import.unmapped') }}</span>
+              <el-tooltip
+                v-if="row.targetFieldId && duplicatedFieldIds.has(row.targetFieldId)"
+                :content="t('import.duplicateMappingWarning', { field: row.targetFieldName, column: findColumnsMappedToField(row.targetFieldId, $index).join('、') })"
+                placement="top">
+                <el-tag type="danger" size="small" class="duplicate-badge">
+                  {{ t('import.duplicateMappingBadge') }}
+                </el-tag>
+              </el-tooltip>
             </template>
           </el-table-column>
         </el-table>
@@ -1421,6 +1484,15 @@ function downloadTemplate(format: "excel" | "csv" | "json") {
 .unmapped-badge {
   color: $text-disabled;
   font-size: $font-size-sm;
+}
+
+.low-match-alert {
+  margin-bottom: 12px;
+}
+
+.duplicate-badge {
+  margin-left: 8px;
+  flex-shrink: 0;
 }
 
 .preview-section {

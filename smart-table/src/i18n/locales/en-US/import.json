@@ -119,5 +119,10 @@
   "sequentialModeHint": "Slower. Recommended for small datasets where auto-numbers must follow the Excel row order.",
   "sequentialModeTotalHint": "{count} rows in total, importing one by one in Excel row order (auto-numbers strictly increasing)",
   "batchModeTotalHint": "{count} rows in total, imported in batches of {batch} (faster)",
-  "statRowProgress": "Row progress"
+  "statRowProgress": "Row progress",
+  "lowMatchRateWarning": "Only {matched}/{total} file columns matched table fields. The fields differ significantly, please check whether the columns correspond to the table fields.",
+  "noMatchWarning": "No file column matched any table field. The fields differ significantly. Please confirm the file is correct or configure mappings manually.",
+  "duplicateMappingWarning": "Field \"{field}\" is already mapped by column \"{column}\". With duplicate mappings, later columns will overwrite earlier ones. Please check the mapping.",
+  "duplicateMappingBadge": "Duplicate",
+  "mappedByOther": "Mapped by \"{column}\""
 }

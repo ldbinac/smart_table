@@ -119,5 +119,10 @@
   "sequentialModeHint": "速度较慢，适合数据量较小且需要自动编号按行序排列的场景",
   "sequentialModeTotalHint": "共 {count} 行数据，将逐条按 Excel 顺序导入（自动编号严格递增）",
   "batchModeTotalHint": "共 {count} 行数据，将以每批次 {batch} 条进行批量导入（速度快）",
-  "statRowProgress": "行进度"
+  "statRowProgress": "行进度",
+  "lowMatchRateWarning": "仅 {matched}/{total} 个文件列匹配到当前表字段，字段差异较大，请检查文件列与表字段是否对应",
+  "noMatchWarning": "文件列均未匹配到当前表字段，字段差异较大，请确认上传的是正确的文件，或手动配置映射",
+  "duplicateMappingWarning": "字段「{field}」已被列「{column}」映射，重复映射时后选择的列数据会覆盖前面的，请检查映射",
+  "duplicateMappingBadge": "重复映射",
+  "mappedByOther": "已被「{column}」映射"
 }

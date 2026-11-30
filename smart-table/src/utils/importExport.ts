@@ -208,14 +208,23 @@ export function autoMatchFields(
     (field) => !NON_IMPORTABLE_FIELD_TYPES.includes(field.type as FieldTypeValue)
   );
 
+  // 一个字段只自动匹配一个列：先精确匹配，再模糊匹配，已占用的字段不再参与
+  const usedFieldIds = new Set<string>();
+
+  const findMatch = (column: string, exact: boolean): FieldEntity | undefined => {
+    const lowerColumn = column.toLowerCase();
+    return importableFields.find((field) => {
+      if (usedFieldIds.has(field.id)) return false;
+      const lowerName = field.name.toLowerCase();
+      if (exact) return lowerName === lowerColumn;
+      return lowerName.includes(lowerColumn) || lowerColumn.includes(lowerName);
+    });
+  };
+
   return sourceColumns.map((column) => {
-    // 尝试找到匹配的字段（名称相同或相似）
-    const matchedField = importableFields.find(
-      (field) => field.name.toLowerCase() === column.toLowerCase() ||
-                field.name.toLowerCase().includes(column.toLowerCase()) ||
-                column.toLowerCase().includes(field.name.toLowerCase())
-    );
-    
+    const matchedField = findMatch(column, true) ?? findMatch(column, false);
+    if (matchedField) usedFieldIds.add(matchedField.id);
+
     return {
       sourceColumn: column,
       targetFieldId: matchedField?.id ?? null,
