@@ -13,6 +13,7 @@ from flask_jwt_extended import verify_jwt_in_request, get_jwt_identity, get_jwt
 from app.i18n import translate
 from app.extensions import cache
 from app.utils.response import forbidden_response, unauthorized_response, error_response
+from app.utils.decorators._utils import get_client_ip, get_user_agent
 
 
 # 登录失败记录存储（内存存储，生产环境建议使用 Redis）
@@ -60,7 +61,10 @@ def operation_log(
             from flask import current_app
             from app.models.log import OperationLog, AdminActionType, EntityType
             from uuid import UUID
-            
+
+            # 该操作已由此装饰器显式记录，避免审计中间件重复写入
+            g.audit_skip = True
+
             # 执行视图函数
             response = fn(*args, **kwargs)
             
@@ -71,56 +75,65 @@ def operation_log(
                     current_app.logger.warning('operation_log: 未找到当前用户 ID')
                     return response
                 
-                # 获取 entity_id
-                entity_id = None
-                if entity_id_field:
-                    # 优先从路由参数获取
-                    if entity_id_field in kwargs:
-                        entity_id = kwargs[entity_id_field]
-                    # 其次从 view_args 获取
-                    elif request.view_args and entity_id_field in request.view_args:
-                        entity_id = request.view_args[entity_id_field]
-                    # 最后从请求数据获取
-                    elif request.is_json:
-                        data = request.get_json(silent=True)
-                        if data and entity_id_field in data:
-                            entity_id = data[entity_id_field]
-                else:
-                    # 尝试从 view_args 中获取常见的 ID 字段
-                    for id_field in ['user_id', 'id', 'table_id', 'field_id', 'record_id']:
-                        if request.view_args and id_field in request.view_args:
-                            entity_id = request.view_args[id_field]
+                # 视图可能返回 (Response, status_code) 元组
+                response_obj = response[0] if isinstance(response, tuple) and response else response
+                response_data = None
+                if hasattr(response_obj, 'get_json'):
+                    body = response_obj.get_json(silent=True)
+                    if isinstance(body, dict):
+                        response_data = body.get('data')
+                elif isinstance(response_obj, dict):
+                    response_data = response_obj.get('data')
+
+                id_fields = [entity_id_field] if entity_id_field else [
+                    'id', 'user_id', 'app_id', 'base_id', 'table_id', 'field_id',
+                    'record_id', 'doc_id', 'dashboard_id', 'plugin_id'
+                ]
+                sources = [kwargs, request.view_args or {}]
+                if request.is_json:
+                    sources.append(request.get_json(silent=True) or {})
+                if isinstance(response_data, dict):
+                    sources.append(response_data)
+
+                raw_entity_id = None
+                for source in sources:
+                    if not isinstance(source, dict):
+                        continue
+                    for id_field in id_fields:
+                        if source.get(id_field):
+                            raw_entity_id = source[id_field]
                             break
-                
+                    if raw_entity_id is not None:
+                        break
+
+                parsed_entity_id = None
+                entity_key = None
+                if raw_entity_id is not None:
+                    entity_key = str(raw_entity_id)
+                    try:
+                        parsed_entity_id = UUID(entity_key)
+                    except (ValueError, TypeError, AttributeError):
+                        parsed_entity_id = None
+
                 # 获取旧值
                 old_value = None
                 if capture_old_value and hasattr(g, 'old_value'):
                     old_value = g.old_value
-                
+
                 # 获取新值
-                new_value = None
-                if capture_new_value and response:
-                    try:
-                        # 尝试从响应中获取 data 字段
-                        if hasattr(response, 'get_json'):
-                            response_data = response.get_json(silent=True)
-                            if response_data and 'data' in response_data:
-                                new_value = response_data['data']
-                        elif isinstance(response, dict) and 'data' in response:
-                            new_value = response['data']
-                    except Exception:
-                        pass
-                
+                new_value = response_data if capture_new_value else None
+
                 # 获取 IP 地址和 User-Agent
                 ip_address = get_client_ip()
                 user_agent = get_user_agent()
-                
+
                 # 创建操作日志记录
                 OperationLog.log(
                     user_id=UUID(user_id) if isinstance(user_id, str) else user_id,
                     action=action,
                     entity_type=entity_type,
-                    entity_id=UUID(entity_id) if entity_id and isinstance(entity_id, str) else entity_id,
+                    entity_id=parsed_entity_id,
+                    entity_key=entity_key,
                     old_value=old_value,
                     new_value=new_value,
                     ip_address=ip_address,

@@ -15,7 +15,6 @@ from app.utils.decorators import (
     authenticate,
     admin_required,
     api_rate_limit,
-    operation_log,
 )
 from app.utils.response import (
     success_response,
@@ -194,7 +193,6 @@ def list_all_bases():
 @authenticate
 @admin_required
 @api_rate_limit(max_requests=20, window=60, key_prefix='oauth_app_create', by_user=True, by_ip=True)
-@operation_log(action='create', entity_type='oauth_app', capture_new_value=False)
 def create_app():
     """创建第三方应用"""
     data = request.get_json(silent=True) or {}
@@ -240,7 +238,6 @@ def get_app(app_id):
 @authenticate
 @admin_required
 @api_rate_limit(max_requests=30, window=60, key_prefix='oauth_app_update', by_user=True, by_ip=True)
-@operation_log(action='update', entity_type='oauth_app', entity_id_field='app_id')
 def update_app(app_id):
     """更新应用配置"""
     app = OAuthAppService.get_app(app_id)
@@ -269,7 +266,6 @@ def update_app(app_id):
 @oauth_bp.route('/apps/<app_id>', methods=['DELETE'])
 @authenticate
 @admin_required
-@operation_log(action='delete', entity_type='oauth_app', entity_id_field='app_id')
 def delete_app(app_id):
     """删除应用（级联撤销令牌）"""
     ok = OAuthAppService.delete_app(app_id)
@@ -282,7 +278,6 @@ def delete_app(app_id):
 @authenticate
 @admin_required
 @api_rate_limit(max_requests=10, window=60, key_prefix='oauth_secret_reset', by_user=True, by_ip=True)
-@operation_log(action='reset_secret', entity_type='oauth_app', entity_id_field='app_id', capture_new_value=False)
 def reset_secret(app_id):
     """重置 client_secret（旧密钥立即失效）"""
     result = OAuthAppService.reset_secret(app_id)
@@ -313,7 +308,6 @@ def list_app_tokens(app_id):
 @oauth_bp.route('/apps/<app_id>/tokens/revoke', methods=['POST'])
 @authenticate
 @admin_required
-@operation_log(action='revoke_tokens', entity_type='oauth_app', entity_id_field='app_id')
 def revoke_app_tokens(app_id):
     """撤销应用令牌：指定 jti 撤销单个，否则撤销全部未过期令牌"""
     app = OAuthAppService.get_app(app_id)

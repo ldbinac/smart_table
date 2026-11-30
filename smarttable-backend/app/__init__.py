@@ -12,6 +12,8 @@ from flasgger import Swagger
 
 from app.extensions import init_extensions, db
 
+from app.utils.operation_audit import register_operation_audit
+
 from app.config import config
 
 from app.routes.auth import auth_bp
@@ -231,6 +233,9 @@ def create_app(config_name='default', enable_realtime=False):
     
     # 注册蓝图
     register_blueprints(app)
+
+    # 注册系统级操作日志审计（base/数据表/文档/仪表盘/插件/系统配置/第三方应用）
+    register_operation_audit(app)
 
     # 注册可选集成（泛微 E10 OAuth2 单点登录）
     register_e10_integration(app)

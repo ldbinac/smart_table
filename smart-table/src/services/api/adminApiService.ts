@@ -30,11 +30,16 @@ export interface UpdateUserRequest {
 
 export interface OperationLog {
   id: string;
-  user_id: string;
+  user_id?: string;
+  user?: { name?: string; avatar?: string } | null;
   user_name?: string;
   action: string;
   entity_type: string;
   entity_id?: string;
+  entity_key?: string;
+  status?: 'success' | 'failure';
+  old_value?: Record<string, unknown>;
+  new_value?: Record<string, unknown>;
   details?: Record<string, unknown>;
   ip_address?: string;
   user_agent?: string;

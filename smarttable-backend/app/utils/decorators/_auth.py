@@ -299,57 +299,24 @@ def role_required(roles) -> Callable:
 
 def admin_required(fn: Callable) -> Callable:
     """
-    管理员权限装饰器
-    快捷方式，仅允许管理员访问
-    同时记录管理员访问日志
-    
-    Args:
-        fn: 被装饰的函数
-        
-    Returns:
-        装饰后的函数
+    管理员权限装饰器：仅允许管理员访问。
+
+    不再写入通用的 login/system 访问日志：登录事件由认证流程记录，
+    增删改操作由系统级操作日志审计按实际动作记录，避免重复和噪声。
     """
     @wraps(fn)
     def wrapper(*args, **kwargs):
-        from flask import current_app
-        from app.models.log import OperationLog, AdminActionType
-        from uuid import UUID
-        
-        # 先执行角色检查
-        from app.models.user import UserRole
-        
         if not hasattr(g, 'current_user') or g.current_user is None:
             return unauthorized_response('log_first')
-        
-        # 检查是否为管理员
+
         current_user_role = g.current_user.role
         current_role_value = current_user_role.value if hasattr(current_user_role, 'value') else current_user_role
-        
         allowed_roles = ['admin', 'workspace_admin']
         if current_role_value not in allowed_roles:
             return forbidden_response('insufficient_permissions_perform_operation')
-        
-        # 记录管理员访问日志（仅记录访问，不记录具体操作）
-        try:
-            user_id = g.get('current_user_id')
-            if user_id:
-                OperationLog.log(
-                    user_id=UUID(user_id) if isinstance(user_id, str) else user_id,
-                    action=AdminActionType.LOGIN.value,  # 使用 LOGIN 表示访问
-                    entity_type='system',
-                    entity_id=None,
-                    ip_address=get_client_ip(),
-                    user_agent=get_user_agent()
-                )
-                from app.extensions import db
-                db.session.commit()
-        except Exception as e:
-            from app.extensions import db
-            db.session.rollback()
-            current_app.logger.error(f'记录管理员访问日志失败：{str(e)}')
-        
+
         return fn(*args, **kwargs)
-    
+
     return wrapper
 
 def owner_or_admin_required(get_owner_id: Callable) -> Callable:

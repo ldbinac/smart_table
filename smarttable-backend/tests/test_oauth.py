@@ -675,7 +675,7 @@ class TestAuditCoverage:
             actions = self._audit_actions(app, app_obj.id)
             assert 'token_revoke' in actions
 
-    def test_admin_create_writes_operation_log(self, client, app, admin_user, owned_base):
+    def test_admin_create_uses_dedicated_audit_log(self, client, app, admin_user, owned_base):
         from app.models.log import OperationLog
         token = _admin_token(app, admin_user)
         resp = client.post(
@@ -685,13 +685,12 @@ class TestAuditCoverage:
         )
         assert resp.status_code == 201
         with app.app_context():
-            logs = OperationLog.query.filter_by(
-                action='create', entity_type='oauth_app'
-            ).all()
-            assert len(logs) >= 1
-            assert str(logs[-1].user_id) == str(admin_user.id)
+            created = OAuthApp.query.filter_by(app_name='日志应用').first()
+            assert 'app_create' in self._audit_actions(app, created.id)
+            # 第三方应用操作只写入专有审计日志，不重复写入全局操作日志
+            assert not OperationLog.query.filter_by(entity_type='oauth_app').all()
 
-    def test_admin_reset_secret_writes_operation_log(self, client, app, admin_user, owned_base):
+    def test_admin_reset_secret_uses_dedicated_audit_log(self, client, app, admin_user, owned_base):
         from app.models.log import OperationLog
         token = _admin_token(app, admin_user)
         app_obj, _ = _create_app(app, admin_user, owned_base)
@@ -701,9 +700,5 @@ class TestAuditCoverage:
         )
         assert resp.status_code == 200
         with app.app_context():
-            logs = OperationLog.query.filter_by(
-                action='reset_secret', entity_type='oauth_app'
-            ).all()
-            assert len(logs) >= 1
-            # 不捕获明文密钥进操作日志
-            assert logs[-1].new_value is None
+            assert 'secret_reset' in self._audit_actions(app, app_obj.id)
+            assert not OperationLog.query.filter_by(entity_type='oauth_app').all()

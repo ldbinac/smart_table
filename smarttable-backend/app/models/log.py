@@ -16,13 +16,25 @@ from app.extensions import db
 
 
 class AdminActionType(PyEnum):
-    """管理员操作类型枚举"""
+    """操作类型枚举（系统管理-操作日志）"""
     CREATE = 'create'
     UPDATE = 'update'
     DELETE = 'delete'
     SUSPEND = 'suspend'
     ACTIVATE = 'activate'
+    ENABLE = 'enable'
+    DISABLE = 'disable'
+    INSTALL = 'install'
+    UNINSTALL = 'uninstall'
+    ROLLBACK = 'rollback'
+    DUPLICATE = 'duplicate'
+    REORDER = 'reorder'
+    RESTORE = 'restore'
+    RESET = 'reset'
     RESET_PASSWORD = 'reset_password'
+    RESET_SECRET = 'reset_secret'
+    REVOKE_TOKENS = 'revoke_tokens'
+    TRANSFER = 'transfer'
     CHANGE_ROLE = 'change_role'
     VERIFY_EMAIL = 'verify_email'
     LOGIN = 'login'
@@ -30,18 +42,38 @@ class AdminActionType(PyEnum):
     EXPORT = 'export'
     IMPORT = 'import'
     CONFIG_CHANGE = 'config_change'
+    RUN = 'run'
+    CALL = 'call'
+    SUBMIT = 'submit'
+    JOIN = 'join'
+    STAR = 'star'
+    UNSTAR = 'unstar'
+    SET_DEFAULT = 'set_default'
 
 
 class EntityType(PyEnum):
     """实体类型枚举"""
     USER = 'user'
     BASE = 'base'
+    BASE_MEMBER = 'base_member'
     TABLE = 'table'
+    TABLE_FOLDER = 'table_folder'
     FIELD = 'field'
     RECORD = 'record'
     VIEW = 'view'
     DASHBOARD = 'dashboard'
+    WIDGET = 'widget'
+    DOCUMENT = 'document'
+    DOCUMENT_VERSION = 'document_version'
+    SHARE = 'share'
+    TABLE_SHARE = 'table_share'
+    FORM_SHARE = 'form_share'
+    FORM_SUBMISSION = 'form_submission'
     CONFIG = 'config'
+    EMAIL_TEMPLATE = 'email_template'
+    PLUGIN = 'plugin'
+    OAUTH_APP = 'oauth_app'
+    SYSTEM = 'system'
 
 
 class OperationLog(db.Model):
@@ -56,6 +88,8 @@ class OperationLog(db.Model):
         action: 操作类型 (CREATE, UPDATE, DELETE, SUSPEND, ACTIVATE, RESET_PASSWORD 等)
         entity_type: 实体类型 (user, base, table, field, record, view, dashboard, config)
         entity_id: 实体 UUID (可选)
+        entity_key: 非 UUID 实体标识，如插件 ID / 第三方应用 ID (可选)
+        status: success / failure
         old_value: 旧值 (JSON 格式，可选)
         new_value: 新值 (JSON 格式，可选)
         ip_address: IP 地址 (最多 45 字符，支持 IPv6)
@@ -97,6 +131,18 @@ class OperationLog(db.Model):
         UUID(as_uuid=True),
         nullable=True,
         index=True
+    )
+    # 非 UUID 实体的业务标识（插件 ID、第三方应用 ID、配置键等）
+    entity_key: Mapped[Optional[str]] = mapped_column(
+        String(100),
+        nullable=True,
+        index=True
+    )
+    # success / failure，用于区分操作是否真正生效
+    status: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False,
+        default='success'
     )
     old_value: Mapped[Optional[str]] = mapped_column(
         Text,
@@ -141,7 +187,8 @@ class OperationLog(db.Model):
     def log(user_id: uuid.UUID, action: AdminActionType, entity_type: EntityType,
             entity_id: Optional[uuid.UUID] = None, old_value: Optional[dict] = None,
             new_value: Optional[dict] = None, ip_address: str = '',
-            user_agent: Optional[str] = None) -> 'OperationLog':
+            user_agent: Optional[str] = None, entity_key: Optional[str] = None,
+            status: str = 'success') -> 'OperationLog':
         """
         创建操作日志记录
         
@@ -149,11 +196,13 @@ class OperationLog(db.Model):
             user_id: 操作用户 ID
             action: 操作类型
             entity_type: 实体类型
-            entity_id: 实体 ID (可选)
+            entity_id: 实体 UUID (可选)
             old_value: 旧值字典 (可选)
             new_value: 新值字典 (可选)
             ip_address: IP 地址
             user_agent: 用户代理 (可选)
+            entity_key: 非 UUID 实体标识 (可选)
+            status: success / failure
         
         Returns:
             OperationLog: 创建的操作日志对象
@@ -163,6 +212,8 @@ class OperationLog(db.Model):
             action=action.value if isinstance(action, AdminActionType) else action,
             entity_type=entity_type.value if isinstance(entity_type, EntityType) else entity_type,
             entity_id=entity_id,
+            entity_key=entity_key,
+            status=status,
             old_value=json.dumps(old_value, ensure_ascii=False) if old_value else None,
             new_value=json.dumps(new_value, ensure_ascii=False) if new_value else None,
             ip_address=ip_address,
@@ -230,9 +281,12 @@ class OperationLog(db.Model):
             'action': self.action,
             'entity_type': self.entity_type,
             'entity_id': str(self.entity_id) if self.entity_id else None,
+            'entity_key': self.entity_key,
+            'status': self.status or 'success',
             'old_value': json.loads(self.old_value) if self.old_value else None,
             'new_value': json.loads(self.new_value) if self.new_value else None,
             'ip_address': self.ip_address,
+            'user_agent': self.user_agent,
             'created_at': self.created_at.isoformat()
         }
     

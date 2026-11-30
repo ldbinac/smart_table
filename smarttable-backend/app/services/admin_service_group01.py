@@ -16,6 +16,7 @@ from typing import Optional, Tuple, Dict, Any, List
 from uuid import UUID
 
 from sqlalchemy import or_, and_
+from flask import g, has_request_context
 
 from app.extensions import db
 try:
@@ -568,6 +569,9 @@ class AdminServiceGroup01Mixin:
             创建的操作日志对象
         """
         try:
+            # 已由本方法显式记录，避免审计中间件重复写入
+            if has_request_context():
+                g.audit_skip = True
             uuid_user_id = UUID(user_id) if isinstance(user_id, str) else user_id
             uuid_entity_id = UUID(entity_id) if entity_id and isinstance(entity_id, str) else entity_id
     

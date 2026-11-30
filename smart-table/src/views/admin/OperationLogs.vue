@@ -25,12 +25,7 @@
               clearable
               style="width: 150px; margin-left: 12px"
               @change="handleFilter">
-              <el-option :label="t('logs.create')" value="create" />
-              <el-option :label="t('logs.update')" value="update" />
-              <el-option :label="t('logs.delete')" value="delete" />
-              <el-option :label="t('logs.suspend')" value="suspend" />
-              <el-option :label="t('logs.activate')" value="activate" />
-              <el-option :label="t('logs.resetPassword')" value="reset_password" />
+              <el-option v-for="option in actionOptions" :key="option.value" :label="option.label" :value="option.value" />
             </el-select>
 
             <el-select
@@ -39,12 +34,7 @@
               clearable
               style="width: 150px; margin-left: 12px"
               @change="handleFilter">
-              <el-option :label="t('logs.entityUser')" value="user" />
-              <el-option :label="t('logs.entityConfig')" value="config" />
-              <el-option :label="t('logs.entityBase')" value="base" />
-              <el-option :label="t('logs.entityTable')" value="table" />
-              <el-option :label="t('logs.entityField')" value="field" />
-              <el-option :label="t('logs.entityRecord')" value="record" />
+              <el-option v-for="option in entityOptions" :key="option.value" :label="option.label" :value="option.value" />
             </el-select>
 
             <el-date-picker
@@ -65,7 +55,11 @@
             style="width: 100%"
             :default-sort="{ prop: 'created_at', order: 'descending' }"
             max-height="600px">
-            <el-table-column prop="user_id" :label="t('logs.userId')" width="280" />
+            <el-table-column :label="t('logs.userId')" width="180">
+              <template #default="{ row }">
+                {{ row.user?.name || row.user_id || '-' }}
+              </template>
+            </el-table-column>
             <el-table-column prop="action" :label="t('logs.action')" width="120">
               <template #default="{ row }">
                 <el-tag :type="getActionTagType(row.action)">
@@ -78,7 +72,18 @@
                 {{ getEntityTypeLabel(row.entity_type) }}
               </template>
             </el-table-column>
-            <el-table-column prop="entity_id" :label="t('logs.entityId')" width="280" />
+            <el-table-column :label="t('logs.entityId')" width="220">
+              <template #default="{ row }">
+                {{ row.entity_id || row.entity_key || '-' }}
+              </template>
+            </el-table-column>
+            <el-table-column :label="t('logs.status')" width="90">
+              <template #default="{ row }">
+                <el-tag :type="row.status === 'failure' ? 'danger' : 'success'" size="small">
+                  {{ row.status === 'failure' ? t('logs.failed') : t('logs.success') }}
+                </el-tag>
+              </template>
+            </el-table-column>
             <el-table-column prop="ip_address" :label="t('logs.ip')" width="150" />
             <el-table-column
               prop="created_at"
@@ -131,7 +136,13 @@
           {{ getEntityTypeLabel(selectedLog.entity_type) }}
         </el-descriptions-item>
         <el-descriptions-item :label="t('logs.entityId')">{{
-          selectedLog.entity_id
+          selectedLog.entity_id || '-'
+        }}</el-descriptions-item>
+        <el-descriptions-item :label="t('logs.entityKey')">{{
+          selectedLog.entity_key || '-'
+        }}</el-descriptions-item>
+        <el-descriptions-item :label="t('logs.status')">{{
+          selectedLog.status === 'failure' ? t('logs.failed') : t('logs.success')
         }}</el-descriptions-item>
         <el-descriptions-item :label="t('logs.ip')">{{
           selectedLog.ip_address
@@ -190,17 +201,51 @@ const filters = reactive({
 
 const dateRange = ref<[Date, Date] | null>(null);
 
-const actionLabelMap: Record<string, string> = {
-  create: t("logs.create"),
-  update: t("logs.update"),
-  delete: t("logs.delete"),
-  suspend: t("logs.suspend"),
-  activate: t("logs.activate"),
-  reset_password: t("logs.resetPassword"),
-};
+const actionOptions = computed(() => [
+  { value: "create", label: t("logs.create") },
+  { value: "update", label: t("logs.update") },
+  { value: "delete", label: t("logs.delete") },
+  { value: "enable", label: t("logs.enable") },
+  { value: "disable", label: t("logs.disable") },
+  { value: "install", label: t("logs.install") },
+  { value: "uninstall", label: t("logs.uninstall") },
+  { value: "duplicate", label: t("logs.duplicate") },
+  { value: "import", label: t("logs.import") },
+  { value: "export", label: t("logs.exportAction") },
+  { value: "config_change", label: t("logs.configChange") },
+  { value: "reset_password", label: t("logs.resetPassword") },
+  { value: "reset_secret", label: t("logs.resetSecret") },
+  { value: "revoke_tokens", label: t("logs.revokeTokens") },
+  { value: "transfer", label: t("logs.transfer") },
+  { value: "restore", label: t("logs.restore") },
+  { value: "suspend", label: t("logs.suspend") },
+  { value: "activate", label: t("logs.activate") },
+]);
+
+const entityOptions = computed(() => [
+  { value: "user", label: t("logs.entityUser") },
+  { value: "base", label: t("logs.entityBase") },
+  { value: "base_member", label: t("logs.entityBaseMember") },
+  { value: "table", label: t("logs.entityTable") },
+  { value: "table_folder", label: t("logs.entityTableFolder") },
+  { value: "field", label: t("logs.entityField") },
+  { value: "record", label: t("logs.entityRecord") },
+  { value: "view", label: t("logs.entityView") },
+  { value: "dashboard", label: t("logs.entityDashboard") },
+  { value: "widget", label: t("logs.entityWidget") },
+  { value: "document", label: t("logs.entityDocument") },
+  { value: "document_version", label: t("logs.entityDocumentVersion") },
+  { value: "share", label: t("logs.entityShare") },
+  { value: "table_share", label: t("logs.entityTableShare") },
+  { value: "form_share", label: t("logs.entityFormShare") },
+  { value: "config", label: t("logs.entityConfig") },
+  { value: "email_template", label: t("logs.entityEmailTemplate") },
+  { value: "plugin", label: t("logs.entityPlugin") },
+  { value: "oauth_app", label: t("logs.entityOauthApp") },
+]);
 
 const getActionLabel = (action: string): string => {
-  return actionLabelMap[action] || action;
+  return actionOptions.value.find((item) => item.value === action)?.label || action;
 };
 
 const getActionTagType = (
@@ -211,27 +256,28 @@ const getActionTagType = (
     "success" | "warning" | "info" | "danger" | undefined
   > = {
     create: "success",
-    update: "warning",
-    delete: "danger",
-    suspend: "warning",
+    install: "success",
+    enable: "success",
     activate: "success",
+    import: "success",
+    restore: "success",
+    update: "warning",
+    config_change: "warning",
+    duplicate: "warning",
+    reorder: "warning",
+    suspend: "warning",
+    delete: "danger",
+    uninstall: "danger",
+    disable: "danger",
+    revoke_tokens: "danger",
     reset_password: "info",
+    reset_secret: "info",
   };
   return typeMap[action] || undefined;
 };
 
 const getEntityTypeLabel = (entityType: string): string => {
-  const typeMap: Record<string, string> = {
-    user: t("logs.entityUser"),
-    config: t("logs.entityConfig"),
-    base: t("logs.entityBase"),
-    table: t("logs.entityTable"),
-    field: t("logs.entityField"),
-    record: t("logs.entityRecord"),
-    view: t("logs.entityView"),
-    dashboard: t("logs.entityDashboard"),
-  };
-  return typeMap[entityType] || entityType;
+  return entityOptions.value.find((item) => item.value === entityType)?.label || entityType;
 };
 
 import { formatDateTime } from "@/utils/timezone";
