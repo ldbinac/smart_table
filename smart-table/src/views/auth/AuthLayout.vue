@@ -84,6 +84,14 @@
       </div>
     </div>
 
+    <a
+      href="https://github.com/ldbinac/smart_table"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="powered-by">
+      Powered by SmartTable v{{ appVersion }}
+    </a>
+
     <el-dialog destroy-on-close
       v-model="showWechatQR"
       :title="t('auth.wechatTitle')"
@@ -118,6 +126,7 @@ defineProps<{
 }>();
 
 const showWechatQR = ref(false);
+const appVersion = __APP_VERSION__;
 </script>
 
 <style scoped lang="scss">
@@ -328,6 +337,25 @@ const showWechatQR = ref(false);
   .footer-text {
     font-size: 13px;
     opacity: 0.8;
+  }
+}
+
+.powered-by {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.25);
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: rgba(255, 255, 255, 0.35);
   }
 }
 
