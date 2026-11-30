@@ -26,6 +26,7 @@ import { useMemberStore } from "@/stores/memberStore";
 import { useUserCacheStore } from "@/stores/userCacheStore";
 import { getSystemFieldDisplayValue, isSystemValueType } from "@/utils/systemFields";
 import { useBaseStore } from "@/stores/baseStore";
+import { undoRedoManager } from "@/services/undoRedoManager";
 import type { Workflow } from "@/types/workflow";
 import type { RecordEntity, FieldEntity } from "@/db/schema";
 import { FieldType, getFieldTypeIconComponent } from "@/types/fields";
@@ -289,6 +290,11 @@ const handleSubRecordSave = async (
   values: Record<string, unknown>,
 ) => {
   try {
+    // 撤销快照：保存前捕获子表记录旧值
+    const oldValues = subRecordExpanded.value
+      ? { ...subRecordExpanded.value.values }
+      : null;
+
     const { recordApiService } = await import("@/services/api/recordApiService");
     await recordApiService.updateRecord(recordId, {
       values: values as Record<string, CellValue>,
@@ -298,6 +304,27 @@ const handleSubRecordSave = async (
     ElMessage.success(t("common.saveSuccess"));
     subRecordDrawerVisible.value = false;
     subRecordExpanded.value = null;
+
+    // 挂撤销/重做命令：undo 写回子表记录旧值，redo 重新提交新值
+    if (oldValues) {
+      undoRedoManager.push({
+        label: "sub-record-update",
+        undo: async () => {
+          const { recordApiService } = await import("@/services/api/recordApiService");
+          await recordApiService.updateRecord(recordId, {
+            values: oldValues as Record<string, CellValue>,
+          });
+          linkApiService.invalidateCacheByPattern("record_links:");
+        },
+        redo: async () => {
+          const { recordApiService } = await import("@/services/api/recordApiService");
+          await recordApiService.updateRecord(recordId, {
+            values: values as Record<string, CellValue>,
+          });
+          linkApiService.invalidateCacheByPattern("record_links:");
+        },
+      });
+    }
   } catch (error) {
     console.error("[RecordDetailDrawer] 子表记录保存失败:", error);
     ElMessage.error(t("record.saveFailed"));

@@ -14,6 +14,18 @@
         <span v-else-if="saveStatus === 'unsaved'" class="save-status unsaved">{{ t('document.unsavedChanges') }}</span>
       </div>
       <div class="document-editor__actions">
+        <el-button
+          :disabled="!canUndoDoc"
+          :title="t('document.undo')"
+          @click="handleUndo">
+          <el-icon><RefreshLeft /></el-icon>
+        </el-button>
+        <el-button
+          :disabled="!canRedoDoc"
+          :title="t('document.redo')"
+          @click="handleRedo">
+          <el-icon><RefreshRight /></el-icon>
+        </el-button>
         <el-button @click="handleShowVersionHistory">
           <el-icon><Clock /></el-icon>
           {{ t('document.versionHistory') }}
@@ -66,7 +78,7 @@
 import { ref, onMounted, onBeforeUnmount, watch, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { getI18nLanguage } from '@/i18n';
-import { Download, Clock, FullScreen, Crop, FolderChecked } from '@element-plus/icons-vue';
+import { Download, Clock, FullScreen, Crop, FolderChecked, RefreshLeft, RefreshRight } from '@element-plus/icons-vue';
 import debounce from 'lodash-es/debounce';
 import FluentEditor from '@opentiny/fluent-editor';
 import '@opentiny/fluent-editor/style.css';
@@ -194,6 +206,35 @@ const documentName = ref(props.document.name);
 const versionHistoryVisible = ref(false);
 const isFullscreen = ref(false);
 const saveStatus = ref<'saved' | 'saving' | 'unsaved'>('saved');
+
+// 撤销/重做：基于 Quill(FluentEditor) 内置 history 模块
+const canUndoDoc = ref(false);
+const canRedoDoc = ref(false);
+
+type HistoryModule = {
+  undo(): void;
+  redo(): void;
+  stack?: { undo?: unknown[]; redo?: unknown[] };
+};
+
+const getHistoryModule = (): HistoryModule | undefined =>
+  (editor as unknown as { history?: HistoryModule } | null)?.history;
+
+const syncHistoryStackState = () => {
+  const history = getHistoryModule();
+  canUndoDoc.value = (history?.stack?.undo?.length ?? 0) > 0;
+  canRedoDoc.value = (history?.stack?.redo?.length ?? 0) > 0;
+};
+
+const handleUndo = () => {
+  getHistoryModule()?.undo();
+  syncHistoryStackState();
+};
+
+const handleRedo = () => {
+  getHistoryModule()?.redo();
+  syncHistoryStackState();
+};
 const savedContent = ref(props.document.content);
 // 乐观锁基准时间：始终保存服务端最近一次返回的 updatedAt。
 // 若保存后不刷新，下一次保存会把过期的时间戳发给后端，被判定为版本冲突（409）。
@@ -504,6 +545,7 @@ onMounted(async () => {
   // 监听编辑器内容变化，实时更新标题列表并触发自动保存
   textChangeHandler = () => {
     scheduleHeaderListUpdate();
+    syncHistoryStackState();
     if (hasUnsavedChanges()) {
       saveStatus.value = 'unsaved';
       debouncedAutoSave();
@@ -515,6 +557,8 @@ onMounted(async () => {
   nextTick(() => {
     rebuildHeaderList();
     updateHeaderListPosition();
+    // 内容加载完成后同步撤销/重做按钮可用态
+    syncHistoryStackState();
   });
 
   // 监听工具栏高度变化（窗口调整、工具栏换行等），动态更新导航目录位置

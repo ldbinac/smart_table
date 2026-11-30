@@ -49,6 +49,7 @@ import {
 } from "@/utils/linkDisplay";
 import { viewApiService } from "@/services/api/viewApiService";
 import { recordApiService } from "@/services/api/recordApiService";
+import { undoRedoManager } from "@/services/undoRedoManager";
 import { attachmentService } from "@/db/services";
 
 // 导入 VTable
@@ -3408,14 +3409,64 @@ const handleTreeAddChildClick = async () => {
 };
 
 // 处理记录保存
+// 单元格编辑撤销命令：undo 写回旧值，redo 重新提交新值（base 取编辑时的记录值快照）
+const pushCellEditCommand = (
+  tableId: string,
+  recordId: string,
+  fieldId: string,
+  baseValues: Record<string, unknown>,
+  oldValue: unknown,
+  newValue: unknown,
+) => {
+  undoRedoManager.push({
+    label: 'cell-edit',
+    undo: async () => {
+      await recordService.updateRecord(recordId, {
+        values: { ...baseValues, [fieldId]: oldValue } as Record<string, CellValue>,
+      });
+      await tableStore.refreshRecords(tableId);
+    },
+    redo: async () => {
+      await recordService.updateRecord(recordId, {
+        values: { ...baseValues, [fieldId]: newValue } as Record<string, CellValue>,
+      });
+      await tableStore.refreshRecords(tableId);
+    },
+  });
+};
+
 const handleRecordSave = async (
   recordId: string,
   values: Record<string, unknown>,
 ) => {
   try {
+    // 撤销快照：保存前捕获主表记录旧值（子表记录暂不接入撤销栈）
+    const tableId = tableStore.currentTable?.id || "";
+    const oldRecord = tableStore.records.find((r) => r.id === recordId);
+    const oldValues = oldRecord ? { ...oldRecord.values } : null;
+
     await recordService.updateRecord(recordId, {
       values: values as Record<string, CellValue>,
     });
+
+    // 主表记录保存：挂撤销/重做命令（undo 写回旧值，redo 重新提交新值）
+    if (tableId && oldValues) {
+      undoRedoManager.push({
+        label: 'record-update',
+        undo: async () => {
+          await recordService.updateRecord(recordId, {
+            values: oldValues as Record<string, CellValue>,
+          });
+          await tableStore.refreshRecords(tableId);
+        },
+        redo: async () => {
+          await recordService.updateRecord(recordId, {
+            values: values as Record<string, CellValue>,
+          });
+          await tableStore.refreshRecords(tableId);
+        },
+      });
+    }
     // 判断保存的是主表记录还是子表记录
     // - 主表：expandedTableId === props.tableId，刷新主表记录列表
     // - 子表：expandedTableId 为目标表 ID，刷新对应子表（通过 linkApiService 清缓存 + 触发子表刷新）
@@ -6366,6 +6417,18 @@ const bindTableEvents = () => {
             } as Record<string, CellValue>,
           });
 
+          // 挂撤销/重做命令：undo 写回旧开关值，redo 恢复新值
+          if (tableId) {
+            pushCellEditCommand(
+              tableId,
+              recordId,
+              fieldId,
+              { ...originalRecord.values },
+              originalRecord.values[fieldId],
+              newChecked,
+            );
+          }
+
           // 保存成功，移除待提交变更
           if (collabStore.isRealtimeAvailable) {
             collabStore.removePendingChange(recordId, fieldId);
@@ -6966,6 +7029,16 @@ const bindTableEvents = () => {
       await recordService.updateRecord(recordId, {
         values: values as Record<string, CellValue>,
       });
+
+      // 挂撤销/重做命令：undo 写回旧值，redo 恢复新值（base 取编辑时记录值快照）
+      pushCellEditCommand(
+        tableId,
+        recordId,
+        fieldId,
+        { ...originalRecord.values },
+        originalValue,
+        finalValue,
+      );
 
       // 记录被更新的记录，刷新/增量更新后滚动定位回该行，保持操作上下文
       lastUpdatedRecordId.value = recordId;

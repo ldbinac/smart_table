@@ -31,6 +31,8 @@ import FormViewConfig from "@/components/views/FormView/FormViewConfig.vue";
 import FormShareDialog from "@/components/views/FormView/FormShareDialog.vue";
 import ViewSwitcher from "@/components/views/ViewSwitcher.vue";
 import Loading from "@/components/common/Loading.vue";
+import UndoRedoButtons from "@/components/common/UndoRedoButtons.vue";
+import { undoRedoManager } from "@/services/undoRedoManager";
 import FieldDialog from "@/components/dialogs/FieldDialog.vue";
 import FilterDialog from "@/components/dialogs/FilterDialog.vue";
 import SortDialog from "@/components/dialogs/SortDialog.vue";
@@ -916,6 +918,8 @@ const loadTableView = async (tableId: string) => {
   tableLoadInFlight = tableId;
   // 切换数据表：清空插件体系持有的勾选状态，避免跨表残留
   setSelection(null);
+  // 切换数据表：清空撤销/重做命令栈，避免跨表误撤销
+  undoRedoManager.clear();
   try {
     await tableStore.selectTable(tableId);
     await viewStore.loadViews(tableId);
@@ -1138,6 +1142,137 @@ const createRecordLinks = async (
   }
 };
 
+// ==================== 撤销/重做命令挂载 ====================
+
+/**
+ * 新增记录命令：undo 删除新建记录，redo 重建记录（ID 会变化）。
+ * 闭包内跟踪当前记录 ID，保证 undo↔redo 多次往返后仍能正确删除/重建。
+ */
+const pushRecordCreateCommand = (
+  tableId: string,
+  values: Record<string, unknown>,
+  newRecordId: string,
+) => {
+  let currentId: string | null = newRecordId;
+  undoRedoManager.push({
+    label: "record-create",
+    undo: async () => {
+      if (currentId) {
+        await tableStore.deleteRecord(currentId);
+        currentId = null;
+      }
+      await tableStore.refreshRecords(tableId);
+    },
+    redo: async () => {
+      const record = await tableStore.createRecord({
+        tableId,
+        values: values as Record<string, CellValue>,
+      });
+      currentId = record?.id ?? null;
+      await tableStore.refreshRecords(tableId);
+    },
+  });
+};
+
+/**
+ * 删除记录命令（单条/批量共用）：undo 重建记录（新 ID，关联引用不恢复），
+ * redo 再次删除重建出来的记录。
+ */
+const pushRecordDeleteCommand = (
+  tableId: string,
+  snapshots: { id: string; values: Record<string, unknown> }[],
+) => {
+  if (snapshots.length === 0) return;
+  let restoredIds: string[] = [];
+  undoRedoManager.push({
+    label: "record-delete",
+    undo: async () => {
+      restoredIds = [];
+      for (const snap of snapshots) {
+        const record = await tableStore.createRecord({
+          tableId,
+          values: snap.values as Record<string, CellValue>,
+        });
+        if (record) restoredIds.push(record.id);
+      }
+      await tableStore.refreshRecords(tableId);
+      ElMessage.info(t("view.undoDeleteLimitation"));
+    },
+    redo: async () => {
+      for (const id of restoredIds) {
+        await tableStore.deleteRecord(id);
+      }
+      restoredIds = [];
+      await tableStore.refreshRecords(tableId);
+    },
+  });
+};
+
+/** 记录值更新命令（记录详情抽屉保存等）：undo 写回旧值，redo 重新提交新值 */
+const pushRecordUpdateCommand = (
+  tableId: string,
+  recordId: string,
+  oldValues: Record<string, unknown>,
+  newValues: Record<string, unknown>,
+) => {
+  undoRedoManager.push({
+    label: "record-update",
+    undo: async () => {
+      await tableStore.updateRecord(
+        recordId,
+        oldValues as Record<string, CellValue>,
+      );
+      await tableStore.refreshRecords(tableId);
+    },
+    redo: async () => {
+      await tableStore.updateRecord(
+        recordId,
+        newValues as Record<string, CellValue>,
+      );
+      await tableStore.refreshRecords(tableId);
+    },
+  });
+};
+
+// 撤销/重做键盘快捷键：Ctrl+Z 撤销，Ctrl+Shift+Z / Ctrl+Y 重做
+const handleUndoRedoKeydown = (e: KeyboardEvent) => {
+  const key = e.key.toLowerCase();
+  const ctrl = e.ctrlKey || e.metaKey;
+  const isUndo = ctrl && !e.shiftKey && !e.altKey && key === "z";
+  const isRedo = ctrl && !e.altKey && ((key === "z" && e.shiftKey) || key === "y");
+  if (!isUndo && !isRedo) return;
+  // 焦点位于可编辑元素内时放行，走编辑器原生撤销（如单元格文本编辑）
+  const target = e.target as HTMLElement | null;
+  if (
+    target &&
+    (target.tagName === "INPUT" ||
+      target.tagName === "TEXTAREA" ||
+      target.isContentEditable ||
+      target.closest?.(
+        'input, textarea, [contenteditable="true"], .el-select, .el-dropdown, .el-input',
+      ))
+  ) {
+    return;
+  }
+  // 仅表格视图（含分组视图）生效
+  if (!isTableView.value) return;
+  e.preventDefault();
+  if (isUndo) {
+    undoRedoManager.undo();
+  } else {
+    undoRedoManager.redo();
+  }
+};
+
+onMounted(() => {
+  window.addEventListener("keydown", handleUndoRedoKeydown);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("keydown", handleUndoRedoKeydown);
+  undoRedoManager.clear();
+});
+
 // 处理保存新记录
 const handleSaveNewRecord = async (values: Record<string, unknown>) => {
   if (!tableStore.currentTable) return;
@@ -1158,6 +1293,7 @@ const handleSaveNewRecord = async (values: Record<string, unknown>) => {
 
       // 强制刷新记录列表，确保分组表格视图等能正确显示新记录
       await tableStore.refreshRecords(tableStore.currentTable.id);
+      pushRecordCreateCommand(tableStore.currentTable.id, values, record.id);
     } else {
       ElMessage.error(tableStore.error || t('view.base.recordCreateFailed'));
     }
@@ -1188,6 +1324,7 @@ const handleFormSubmit = async (values: Record<string, CellValue>) => {
 
       // 强制刷新记录列表，确保分组表格视图等能正确显示新记录
       await tableStore.refreshRecords(tableStore.currentTable.id);
+      pushRecordCreateCommand(tableStore.currentTable.id, values, record.id);
     } else {
       ElMessage.error(tableStore.error || t('view.base.submitFailed'));
     }
@@ -1429,13 +1566,20 @@ const handleDeleteRecordsFromGroup = async (records: RecordEntity[]) => {
       },
     );
 
-    // 批量删除记录
+    // 批量删除记录（先保存快照，供撤销时重建）
+    const snapshots = records.map((record) => ({
+      id: record.id,
+      values: { ...record.values },
+    }));
     for (const record of records) {
       await tableStore.deleteRecord(record.id);
       const index = tableStore.records.findIndex((r) => r.id === record.id);
       if (index > -1) {
         tableStore.records.splice(index, 1);
       }
+    }
+    if (tableStore.currentTable) {
+      pushRecordDeleteCommand(tableStore.currentTable.id, snapshots);
     }
 
     ElMessage.success(t('view.base.deleteRecordsSuccess', { count: records.length }));
@@ -1463,6 +1607,13 @@ const handleDuplicateRecordFromGroup = async (record: RecordEntity) => {
       // 打开新记录的编辑对话框
       editingRecord.value = newRecord;
       recordDialogVisible.value = true;
+      if (tableStore.currentTable) {
+        pushRecordCreateCommand(
+          tableStore.currentTable.id,
+          { ...record.values },
+          newRecord.id,
+        );
+      }
     }
   } catch (error) {
     ElMessage.error(t('view.base.duplicateFailed'));
@@ -1476,6 +1627,11 @@ const handleSaveRecord = async (
   values: Record<string, unknown>,
 ) => {
   try {
+    // 撤销快照：保存前捕获旧值（记录详情抽屉编辑，含分组视图）
+    const tableId = tableStore.currentTable?.id;
+    const oldRecord = tableStore.records.find((r) => r.id === recordId);
+    const oldValues = oldRecord ? { ...oldRecord.values } : null;
+
     const typedValues: Record<string, CellValue> = {};
     Object.keys(values).forEach((key) => {
       typedValues[key] = values[key] as CellValue;
@@ -1489,6 +1645,9 @@ const handleSaveRecord = async (
         values: { ...tableStore.records[index].values, ...typedValues },
         updatedAt: Date.now(),
       };
+    }
+    if (tableId && oldValues) {
+      pushRecordUpdateCommand(tableId, recordId, oldValues, { ...values });
     }
     ElMessage.success(t('view.base.recordUpdated'));
   } catch (error) {
@@ -1516,6 +1675,9 @@ const handleDeleteRecord = async (recordId: string) => {
       },
     );
 
+    // 撤销快照：删除前捕获记录值，供撤销时重建
+    const snapshotRecord = tableStore.records.find((r) => r.id === recordId);
+
     // 执行删除
     await tableStore.deleteRecord(recordId);
 
@@ -1523,6 +1685,12 @@ const handleDeleteRecord = async (recordId: string) => {
     const index = tableStore.records.findIndex((r) => r.id === recordId);
     if (index !== -1) {
       tableStore.records.splice(index, 1);
+    }
+
+    if (snapshotRecord) {
+      pushRecordDeleteCommand(tableStore.currentTable.id, [
+        { id: recordId, values: { ...snapshotRecord.values } },
+      ]);
     }
 
     ElMessage.success(t('view.base.recordDeleted'));
@@ -2336,6 +2504,8 @@ const handleDocumentExportPdf = async () => {
                 @click="handleReloadRecords">
                 <el-icon v-if="!tableStore.streamingState.isLoading"><Refresh /></el-icon>
               </el-button>
+              <!-- 撤销/重做（表格视图与分组视图） -->
+              <UndoRedoButtons v-if="isTableView" />
             </div>
             <div
               class="table-actions"

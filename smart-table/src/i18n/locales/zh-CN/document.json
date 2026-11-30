@@ -8,6 +8,8 @@
   "fullscreen": "全屏",
   "exitFullscreen": "退出全屏",
   "save": "保存",
+  "undo": "撤销",
+  "redo": "重做",
   "outline": "大纲目录",
   "noHeadings": "暂无标题",
   "imageUploadFailed": "图片上传失败",

@@ -17,6 +17,7 @@ import { db } from "@/db/schema";
 import { recordService } from "@/db/services";
 import { serializeRecordValues } from "@/utils/recordValueSerializer";
 import { linkApiService } from "@/services/api/linkApiService";
+import { undoRedoManager } from "@/services/undoRedoManager";
 import { FieldType } from "@/types/fields";
 import type { CellValue, SortConfig } from "@/types";
 import TableCell from "./TableCell.vue";
@@ -293,8 +294,26 @@ const handleCellUpdate = async (
     ? { ...value }
     : value;
   const newValues = { ...plainValues, [fieldId]: plainValue };
+  // 撤销快照：保存前的记录值（原生表格单元格编辑）
+  const oldValues = { ...record.values };
   try {
     await recordService.updateRecord(record.id, { values: newValues });
+    // 挂撤销/重做命令：undo 写回旧值，redo 重新提交新值
+    undoRedoManager.push({
+      label: "cell-edit",
+      undo: async () => {
+        await recordService.updateRecord(record.id, {
+          values: oldValues as Record<string, CellValue>,
+        });
+        await tableStore.refreshRecords(record.tableId);
+      },
+      redo: async () => {
+        await recordService.updateRecord(record.id, {
+          values: newValues as Record<string, CellValue>,
+        });
+        await tableStore.refreshRecords(record.tableId);
+      },
+    });
     await tableStore.refreshRecords(record.tableId);
   } catch (error) {
     console.error("[TableView] 编辑保存失败:", error);

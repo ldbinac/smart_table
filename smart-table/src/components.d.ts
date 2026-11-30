@@ -205,6 +205,7 @@ declare module 'vue' {
     TextField: typeof import('./components/fields/TextField.vue')['default']
     TiandituMap: typeof import('./components/fields/geo/TiandituMap.vue')['default']
     Toast: typeof import('./components/common/Toast.vue')['default']
+    UndoRedoButtons: typeof import('./components/common/UndoRedoButtons.vue')['default']
     UpdatedByField: typeof import('./components/fields/UpdatedByField.vue')['default']
     UpdatedTimeField: typeof import('./components/fields/UpdatedTimeField.vue')['default']
     URLField: typeof import('./components/fields/URLField.vue')['default']

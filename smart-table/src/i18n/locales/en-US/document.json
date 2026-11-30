@@ -8,6 +8,8 @@
   "fullscreen": "Fullscreen",
   "exitFullscreen": "Exit Fullscreen",
   "save": "Save",
+  "undo": "Undo",
+  "redo": "Redo",
   "outline": "Outline",
   "noHeadings": "No headings",
   "imageUploadFailed": "Image upload failed",
