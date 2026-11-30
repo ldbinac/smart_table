@@ -57,6 +57,7 @@ import { useAuthStore } from "@/stores/authStore";
 import type { LinkedRecord, RelationshipType } from "@/types/link";
 import { linkApiService } from "@/services/api/linkApiService";
 import { commentApiService } from "@/services/api/commentApiService";
+import { useSelectOptionCreate, isAllowAddOptions } from "@/composables/useSelectOptionCreate";
 import { formatDateTime, formatDate } from "@/utils/timezone";
 
 interface GroupLevel {
@@ -736,6 +737,23 @@ function handleValueChange(fieldId: string, value: unknown) {
   formData.value[fieldId] = value;
 }
 
+// 单选/多选：支持在填写过程中即时补充选项（issue #38）
+const { resolveSingleSelectValue, resolveMultiSelectValue } = useSelectOptionCreate();
+
+async function handleSingleSelectChange(field: FieldEntity, val: string | null) {
+  const resolved = isAllowAddOptions(field)
+    ? await resolveSingleSelectValue(field, val)
+    : val;
+  handleValueChange(field.id, resolved);
+}
+
+async function handleMultiSelectChange(field: FieldEntity, vals: string[] | null) {
+  const resolved = isAllowAddOptions(field)
+    ? await resolveMultiSelectValue(field, vals)
+    : (vals ?? []);
+  handleValueChange(field.id, resolved);
+}
+
 // 校验单行文本字段的正则（失焦时触发）
 function validateTextFieldRegex(field: FieldEntity) {
   const regexPattern = (field.options?.regex as string | undefined) || "";
@@ -1049,9 +1067,12 @@ const effectiveSize = computed<string | number>(() => {
           <template v-else-if="getFieldComponent(field) === 'single_select'">
             <el-select
               :model-value="formData[field.id] as string"
-              @update:model-value="(val) => handleValueChange(field.id, val)"
+              @update:model-value="(val) => handleSingleSelectChange(field, val as string)"
               :placeholder="t('record.selectPlaceholder', { name: field.name })"
               :disabled="readonly || isFieldLocked(field)"
+              filterable
+              :allow-create="isAllowAddOptions(field)"
+              default-first-option
               class="field-input"
               style="width: 100%">
               <el-option
@@ -1073,10 +1094,13 @@ const effectiveSize = computed<string | number>(() => {
           <template v-else-if="getFieldComponent(field) === 'multi_select'">
             <el-select
               :model-value="(formData[field.id] as string[]) || []"
-              @update:model-value="(val) => handleValueChange(field.id, val)"
+              @update:model-value="(val) => handleMultiSelectChange(field, val as string[])"
               :placeholder="t('record.selectPlaceholder', { name: field.name })"
               :disabled="readonly || isFieldLocked(field)"
               multiple
+              filterable
+              :allow-create="isAllowAddOptions(field)"
+              default-first-option
               class="field-input"
               style="width: 100%">
               <el-option

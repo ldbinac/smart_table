@@ -37,6 +37,7 @@ import AttachmentField from "@/components/fields/AttachmentField.vue";
 import SignatureField from "@/components/fields/SignatureField.vue";
 import RichTextField from "@/components/fields/RichTextField.vue";
 import DateInput from "@/components/fields/DateInput.vue";
+import { useSelectOptionCreate, isAllowAddOptions } from "@/composables/useSelectOptionCreate";
 import LinkField from "@/components/fields/LinkField/LinkField.vue";
 import GeoField from "@/components/fields/geo/GeoField.vue";
 import type { LinkedRecord, RelationshipType } from "@/types/link";
@@ -497,6 +498,23 @@ function handleValueChange(fieldId: string, value: unknown) {
   formData.value[fieldId] = value;
 }
 
+// 单选/多选：支持在填写过程中即时补充选项（issue #38）
+const { resolveSingleSelectValue, resolveMultiSelectValue } = useSelectOptionCreate();
+
+async function handleSingleSelectChange(field: FieldEntity, val: string | null) {
+  const resolved = isAllowAddOptions(field)
+    ? await resolveSingleSelectValue(field, val)
+    : val;
+  handleValueChange(field.id, resolved);
+}
+
+async function handleMultiSelectChange(field: FieldEntity, vals: string[] | null) {
+  const resolved = isAllowAddOptions(field)
+    ? await resolveMultiSelectValue(field, vals)
+    : (vals ?? []);
+  handleValueChange(field.id, resolved);
+}
+
 // 校验单行文本字段的正则（失焦时触发）
 function validateTextFieldRegex(field: FieldEntity) {
   const regexPattern = (field.options?.regex as string | undefined) || "";
@@ -724,7 +742,10 @@ const drawerTitle = computed(() => {
               :placeholder="t('record.selectPlaceholder', { name: field.name })"
               class="field-input"
               clearable
-              @update:model-value="(val) => handleValueChange(field.id, val)">
+              filterable
+              :allow-create="isAllowAddOptions(field)"
+              default-first-option
+              @update:model-value="(val) => handleSingleSelectChange(field, val as string | null)">
               <ElOption
                 v-for="option in getSelectOptions(field)"
                 :key="option.id"
@@ -748,7 +769,10 @@ const drawerTitle = computed(() => {
               class="field-input"
               multiple
               clearable
-              @update:model-value="(val) => handleValueChange(field.id, val)">
+              filterable
+              :allow-create="isAllowAddOptions(field)"
+              default-first-option
+              @update:model-value="(val) => handleMultiSelectChange(field, val as string[])">
               <ElOption
                 v-for="option in getSelectOptions(field)"
                 :key="option.id"

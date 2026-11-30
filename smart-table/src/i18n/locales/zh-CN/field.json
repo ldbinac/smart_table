@@ -74,6 +74,8 @@
   "manyToMany": "多对多",
   "mergeCell": "合并单元格",
   "mergeCellHint": "将内容相同的单元格进行自动合并",
+  "allowAddOptions": "允许添加选项",
+  "allowAddOptionsHint": "允许用户在填写记录过程中直接补充单选/多选字段没有的选项",
   "editableOnce": "只能编辑一次",
   "editableOnceHint": "开启后，记录该字段一旦填写过值，就不能再修改",
   "editableOnceLocked": "该字段只能编辑一次，已填写后不可修改",

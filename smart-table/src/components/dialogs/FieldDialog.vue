@@ -133,6 +133,8 @@ const newField = ref<{
   mergeCell: boolean;
   // 只能编辑一次配置
   editableOnce: boolean;
+  // 单选/多选：填写时允许添加选项
+  allowAddOptions: boolean;
   // 日期字段显示/录入格式配置（仅 DATE 类型生效，DATE_TIME 仍按 ISO 存储）
   dateFormat: string;
   // 地理位置字段配置
@@ -177,6 +179,7 @@ const newField = ref<{
   regexMessage: undefined,
   mergeCell: false,
   editableOnce: false,
+  allowAddOptions: false,
   dateFormat: "YYYY-MM-DD",
   geoFormat: "province_city_district",
 });
@@ -550,6 +553,7 @@ function openCreateField() {
     regexMessage: undefined,
     mergeCell: false,
     editableOnce: false,
+    allowAddOptions: false,
     dateFormat: "YYYY-MM-DD",
     geoFormat: "province_city_district",
   };
@@ -635,6 +639,7 @@ function openEditField(field: FieldEntity) {
     regexMessage: (field.options?.regexMessage as string) ?? undefined,
     mergeCell: Boolean(field.options?.mergeCell),
     editableOnce: Boolean(field.options?.editableOnce),
+    allowAddOptions: (field.options?.allowAddOptions as boolean) ?? false,
     dateFormat: (field.options?.dateFormat as string) ?? "YYYY-MM-DD",
     geoFormat: ((field.options?.geoFormat as GeoFormat) ?? "province_city_district"),
   };
@@ -656,6 +661,9 @@ function openEditField(field: FieldEntity) {
         name: string;
         color: string;
       }[]) || [];
+    // 新增选项的初始颜色避开已有选项用过的预设色，避免连续创建时颜色重复
+    newOptionColor.value =
+      presetColors[selectOptions.value.length % presetColors.length];
   } else {
     selectOptions.value = [];
   }
@@ -780,6 +788,7 @@ function backToList() {
     regexMessage: undefined,
     mergeCell: false,
     editableOnce: false,
+    allowAddOptions: false,
     dateFormat: "YYYY-MM-DD",
     geoFormat: "province_city_district",
   };
@@ -868,6 +877,8 @@ async function createField() {
         name: opt.name,
         color: opt.color,
       }));
+      // 填写时是否允许添加选项
+      options.allowAddOptions = newField.value.allowAddOptions;
     }
     // 数值字段精度与展示格式配置
     if (newField.value.type === FieldType.NUMBER) {
@@ -1082,6 +1093,8 @@ async function updateField() {
         name: opt.name,
         color: opt.color,
       }));
+      // 填写时是否允许添加选项
+      options.allowAddOptions = newField.value.allowAddOptions;
     }
     // 数值字段精度与展示格式配置
     if (newField.value.type === FieldType.NUMBER) {
@@ -1321,6 +1334,13 @@ function addOption() {
     color: newOptionColor.value,
   });
   newOptionName.value = "";
+
+  // 自动切换到下一个预设颜色：连续创建选项时无需手工换色，
+  // 仅当当前颜色仍是预设色时按序推进；自定义颜色保持不变
+  const idx = presetColors.indexOf(newOptionColor.value);
+  if (idx !== -1) {
+    newOptionColor.value = presetColors[(idx + 1) % presetColors.length];
+  }
 }
 
 function removeOption(index: number) {
@@ -2215,6 +2235,17 @@ async function toggleFieldVisibility(
               >
             </div>
           </div>
+        </ElFormItem>
+
+        <!-- 单选/多选：填写时允许添加选项 -->
+        <ElFormItem
+          v-if="
+            newField.type === FieldType.SINGLE_SELECT ||
+            newField.type === FieldType.MULTI_SELECT
+          "
+          :label="t('field.allowAddOptions')">
+          <ElSwitch v-model="newField.allowAddOptions" />
+          <div class="field-hint">&nbsp;{{ t('field.allowAddOptionsHint') }}</div>
         </ElFormItem>
 
         <!-- 附件字段配置 -->

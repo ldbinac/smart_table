@@ -29,6 +29,7 @@ import {
 import type { CellValue } from "@/types";
 import AttachmentField from "@/components/fields/AttachmentField.vue";
 import DateInput from "@/components/fields/DateInput.vue";
+import { useSelectOptionCreate, isAllowAddOptions } from "@/composables/useSelectOptionCreate";
 import { formatDateTime } from "@/utils/timezone";
 import { useI18n } from "vue-i18n";
 
@@ -328,6 +329,23 @@ function handleValueChange(fieldId: string, value: unknown) {
   formData.value[fieldId] = value;
 }
 
+// 单选/多选：支持在填写过程中即时补充选项（issue #38）
+const { resolveSingleSelectValue, resolveMultiSelectValue } = useSelectOptionCreate();
+
+async function handleSingleSelectChange(field: FieldEntity, val: string | null) {
+  const resolved = isAllowAddOptions(field)
+    ? await resolveSingleSelectValue(field, val)
+    : val;
+  handleValueChange(field.id, resolved);
+}
+
+async function handleMultiSelectChange(field: FieldEntity, vals: string[] | null) {
+  const resolved = isAllowAddOptions(field)
+    ? await resolveMultiSelectValue(field, vals)
+    : (vals ?? []);
+  handleValueChange(field.id, resolved);
+}
+
 // 处理附件上传
 function handleAttachmentUpload(fieldId: string, newFiles: unknown[]) {
   // 附件已经通过 AttachmentField 组件上传到 IndexedDB
@@ -459,7 +477,10 @@ function handleAttachmentDelete(fieldId: string, fileId: string) {
             :placeholder="t('record.selectPlaceholder', { name: field.name })"
             style="width: 100%"
             clearable
-            @update:model-value="(val) => handleValueChange(field.id, val)">
+            filterable
+            :allow-create="isAllowAddOptions(field)"
+            default-first-option
+            @update:model-value="(val) => handleSingleSelectChange(field, val as string | null)">
             <ElOption
               v-for="option in getSelectOptions(field)"
               :key="option.id"
@@ -481,7 +502,10 @@ function handleAttachmentDelete(fieldId: string, fileId: string) {
             style="width: 100%"
             multiple
             clearable
-            @update:model-value="(val) => handleValueChange(field.id, val)">
+            filterable
+            :allow-create="isAllowAddOptions(field)"
+            default-first-option
+            @update:model-value="(val) => handleMultiSelectChange(field, val as string[])">
             <ElOption
               v-for="option in getSelectOptions(field)"
               :key="option.id"

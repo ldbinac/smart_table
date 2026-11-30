@@ -50,6 +50,7 @@ import {
 import { viewApiService } from "@/services/api/viewApiService";
 import { recordApiService } from "@/services/api/recordApiService";
 import { undoRedoManager } from "@/services/undoRedoManager";
+import { useSelectOptionCreate, isAllowAddOptions } from "@/composables/useSelectOptionCreate";
 import { attachmentService } from "@/db/services";
 
 // 导入 VTable
@@ -124,6 +125,9 @@ const userCacheStore = useUserCacheStore();
 const memberStore = useMemberStore();
 // 权限控制：字段管理（隐藏/编辑属性）需要管理员及以上角色
 const canManage = computed(() => memberStore.canManage);
+
+// 单选/多选：填写时即时补充选项（issue #38）
+const { ensureSelectOption } = useSelectOptionCreate();
 
 // 系统字段（创建人/更新人）用户 ID -> 名称解析
 const resolveSystemUserName = (userId: string): string =>
@@ -783,16 +787,28 @@ registerVTable.editor('date-time', new DateTimeEditor());
 registerVTable.editor('date-month', new DateMonthEditor());
 registerVTable.editor('date-month-day', new DateMonthDayEditor());
 
-// 自定义多选编辑器（checkbox 下拉列表，支持多项选择和 Enter/外部点击退出）
+// 自定义多选编辑器（checkbox 下拉列表，支持多项选择和 Enter/外部点击退出；
+// 字段开启"填写时允许添加选项"时，顶部提供"搜索或输入新选项名称"，
+// 无精确匹配时可即时创建并勾选）
+interface SelectEditorConfig {
+  options: Array<{id: string, name: string, color?: string}>;
+  allowAddOption?: boolean;
+  onAddOption?: (name: string) => Promise<{id: string, name: string, color?: string} | null>;
+}
+
 class MultiSelectEditor implements IEditor {
   editorType = 'MultiSelect';
   container?: HTMLElement;
   element?: HTMLElement;
-  editorConfig: { options: Array<{id: string, name: string, color?: string}> };
+  editorConfig: SelectEditorConfig;
   successCallback?: () => void;
   selectedValues: string[] = [];
+  private searchInput?: HTMLInputElement;
+  private listContainer?: HTMLElement;
+  private createEntry?: HTMLElement;
+  private creatingOption = false;
 
-  constructor(editorConfig: { options: Array<{id: string, name: string, color?: string}> }) {
+  constructor(editorConfig: SelectEditorConfig) {
     this.editorConfig = editorConfig;
   }
 
@@ -832,19 +848,19 @@ class MultiSelectEditor implements IEditor {
       box-sizing: border-box;
     `;
 
-    const { options } = this.editorConfig;
-    if (options && options.length > 0) {
-      options.forEach(opt => wrapper.appendChild(this.createOptionItem(opt)));
-    } else {
-      const emptyHint = document.createElement('div');
-      emptyHint.style.cssText = 'padding: 12px; color: #999; font-size: 12px; text-align: center;';
-      emptyHint.textContent = t('view.selectNoOptions');
-      wrapper.appendChild(emptyHint);
+    // 搜索/新增输入行
+    if (this.editorConfig.allowAddOption) {
+      wrapper.appendChild(this.createSearchRow());
     }
+
+    // 选项列表容器（支持搜索过滤与新增后重建）
+    this.listContainer = document.createElement('div');
+    wrapper.appendChild(this.listContainer);
+    this.rebuildList();
 
     // Enter 键确认
     const keydownHandler = (e: KeyboardEvent) => {
-      if (e.key === 'Enter') {
+      if (e.key === 'Enter' && e.target !== this.searchInput) {
         document.removeEventListener('keydown', keydownHandler);
         this.successCallback?.();
       }
@@ -870,11 +886,123 @@ class MultiSelectEditor implements IEditor {
     this.container?.appendChild(wrapper);
   }
 
+  // 重建选项列表（新增选项后调用，保持已勾选状态）
+  private rebuildList() {
+    if (!this.listContainer) return;
+    this.listContainer.innerHTML = '';
+    const { options } = this.editorConfig;
+    if (options && options.length > 0) {
+      options.forEach(opt => this.listContainer!.appendChild(this.createOptionItem(opt)));
+    } else {
+      const emptyHint = document.createElement('div');
+      emptyHint.style.cssText = 'padding: 12px; color: #999; font-size: 12px; text-align: center;';
+      emptyHint.textContent = t('view.selectNoOptions');
+      this.listContainer.appendChild(emptyHint);
+    }
+  }
+
+  // 搜索/新增输入行：输入过滤选项，无精确匹配时显示"新增选项"入口
+  private createSearchRow(): HTMLElement {
+    const row = document.createElement('div');
+    row.style.cssText = 'padding: 4px 10px 6px; border-bottom: 1px solid #f0f0f0; margin-bottom: 2px;';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = t('common.searchOrCreateOption');
+    input.style.cssText = `
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 12px;
+      outline: none;
+    `;
+    input.addEventListener('focus', () => { input.style.borderColor = '#409eff'; });
+    input.addEventListener('blur', () => { input.style.borderColor = '#d9d9d9'; });
+    // 阻止按键冒泡到 VTable 的键盘导航
+    input.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (this.createEntry && this.createEntry.style.display !== 'none') {
+          this.handleCreateOption();
+        }
+      }
+    });
+    input.addEventListener('input', () => this.applyFilter());
+    this.searchInput = input;
+    row.appendChild(input);
+
+    // "新增选项"入口（搜索无精确匹配时显示）
+    this.createEntry = document.createElement('div');
+    this.createEntry.style.cssText = `
+      display: none;
+      align-items: center;
+      padding: 5px 4px;
+      cursor: pointer;
+      font-size: 12px;
+      color: #409eff;
+      user-select: none;
+    `;
+    this.createEntry.addEventListener('mouseenter', () => { this.createEntry!.style.backgroundColor = '#ecf5ff'; });
+    this.createEntry.addEventListener('mouseleave', () => { this.createEntry!.style.backgroundColor = ''; });
+    this.createEntry.addEventListener('click', () => this.handleCreateOption());
+    row.appendChild(this.createEntry);
+
+    return row;
+  }
+
+  // 按输入过滤选项列表，并切换"新增选项"入口的可见性
+  private applyFilter() {
+    const query = (this.searchInput?.value || '').trim().toLowerCase();
+    const { options } = this.editorConfig;
+
+    if (this.listContainer) {
+      const items = Array.from(this.listContainer.children) as HTMLElement[];
+      items.forEach((item) => {
+        const name = (item.dataset.optionName || '').toLowerCase();
+        // 选项项为 flex 布局：恢复显示时必须显式写回 'flex'，
+        // 置空 '' 会清掉 cssText 中的 display:flex 导致布局错乱
+        item.style.display = !query || name.includes(query) ? 'flex' : 'none';
+      });
+    }
+
+    if (this.createEntry) {
+      const exactExists = options.some(o => o.name.toLowerCase() === query);
+      const show = !!query && !exactExists;
+      this.createEntry.style.display = show ? 'flex' : 'none';
+      this.createEntry.textContent = show ? `＋ ${t('common.createOption', { name: this.searchInput!.value.trim() })}` : '';
+    }
+  }
+
+  // 即时创建选项并勾选（多选保持编辑器打开）
+  private async handleCreateOption() {
+    const name = (this.searchInput?.value || '').trim();
+    if (!name || this.creatingOption) return;
+    this.creatingOption = true;
+    try {
+      const opt = await this.editorConfig.onAddOption?.(name);
+      if (opt) {
+        if (!this.editorConfig.options.some(o => o.id === opt.id)) {
+          this.editorConfig.options.push(opt);
+        }
+        if (!this.selectedValues.includes(opt.id)) this.selectedValues.push(opt.id);
+        if (this.searchInput) this.searchInput.value = '';
+        this.rebuildList();
+        this.applyFilter();
+      }
+    } finally {
+      this.creatingOption = false;
+    }
+  }
+
   private createOptionItem(opt: {id: string, name: string, color?: string}): HTMLElement {
     const color = opt.color || '#6B7280';
     const isChecked = this.selectedValues.includes(opt.id);
 
     const item = document.createElement('label');
+    item.dataset.optionName = opt.name;
     item.style.cssText = `
       display: flex;
       align-items: center;
@@ -964,17 +1092,23 @@ class MultiSelectEditor implements IEditor {
 
 registerVTable.editor('multi-select', new MultiSelectEditor({ options: [] }));
 
-// SingleSelectEditor - 单选编辑器（选择列表，支持清空已选内容）
+// SingleSelectEditor - 单选编辑器（选择列表，支持清空已选内容；
+// 字段开启"填写时允许添加选项"时，顶部提供"搜索或输入新选项名称"，
+// 无精确匹配时可即时创建并选中）
 // 每个选项以彩色标签样式渲染，与单元格内的显示风格一致
 class SingleSelectEditor implements IEditor {
   editorType = 'SingleSelect';
   container?: HTMLElement;
   element?: HTMLElement;
-  editorConfig: { options: Array<{id: string, name: string, color?: string}> };
+  editorConfig: SelectEditorConfig;
   successCallback?: () => void;
   selectedValue: string | null = null;
+  private searchInput?: HTMLInputElement;
+  private listContainer?: HTMLElement;
+  private createEntry?: HTMLElement;
+  private creatingOption = false;
 
-  constructor(editorConfig: { options: Array<{id: string, name: string, color?: string}> }) {
+  constructor(editorConfig: SelectEditorConfig) {
     this.editorConfig = editorConfig;
   }
 
@@ -1009,20 +1143,18 @@ class SingleSelectEditor implements IEditor {
       box-sizing: border-box;
     `;
 
-    const { options } = this.editorConfig;
+    // 搜索/新增输入行
+    if (this.editorConfig.allowAddOption) {
+      wrapper.appendChild(this.createSearchRow());
+    }
 
     // 清空选项（置顶显示）
     wrapper.appendChild(this.createClearItem());
 
-    // 选项列表：每个选项按彩色标签样式渲染
-    if (options && options.length > 0) {
-      options.forEach(opt => wrapper.appendChild(this.createOptionItem(opt)));
-    } else {
-      const emptyHint = document.createElement('div');
-      emptyHint.style.cssText = 'padding: 12px; color: #999; font-size: 12px; text-align: center;';
-      emptyHint.textContent = t('view.selectNoOptions');
-      wrapper.appendChild(emptyHint);
-    }
+    // 选项列表容器（支持搜索过滤）
+    this.listContainer = document.createElement('div');
+    wrapper.appendChild(this.listContainer);
+    this.rebuildList();
 
     // 点击外部退出编辑
     const outsideHandler = (e: MouseEvent) => {
@@ -1041,6 +1173,116 @@ class SingleSelectEditor implements IEditor {
 
     this.element = wrapper;
     this.container?.appendChild(wrapper);
+  }
+
+  // 重建选项列表
+  private rebuildList() {
+    if (!this.listContainer) return;
+    this.listContainer.innerHTML = '';
+    const { options } = this.editorConfig;
+    if (options && options.length > 0) {
+      options.forEach(opt => this.listContainer!.appendChild(this.createOptionItem(opt)));
+    } else {
+      const emptyHint = document.createElement('div');
+      emptyHint.style.cssText = 'padding: 12px; color: #999; font-size: 12px; text-align: center;';
+      emptyHint.textContent = t('view.selectNoOptions');
+      this.listContainer.appendChild(emptyHint);
+    }
+  }
+
+  // 搜索/新增输入行：输入过滤选项，无精确匹配时显示"新增选项"入口
+  private createSearchRow(): HTMLElement {
+    const row = document.createElement('div');
+    row.style.cssText = 'padding: 4px 10px 6px; border-bottom: 1px solid #f0f0f0; margin-bottom: 2px;';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = t('common.searchOrCreateOption');
+    input.style.cssText = `
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 12px;
+      outline: none;
+    `;
+    input.addEventListener('focus', () => { input.style.borderColor = '#409eff'; });
+    input.addEventListener('blur', () => { input.style.borderColor = '#d9d9d9'; });
+    // 阻止按键冒泡到 VTable 的键盘导航
+    input.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (this.createEntry && this.createEntry.style.display !== 'none') {
+          this.handleCreateOption();
+        }
+      }
+    });
+    input.addEventListener('input', () => this.applyFilter());
+    this.searchInput = input;
+    row.appendChild(input);
+
+    // "新增选项"入口（搜索无精确匹配时显示）
+    this.createEntry = document.createElement('div');
+    this.createEntry.style.cssText = `
+      display: none;
+      align-items: center;
+      padding: 5px 4px;
+      cursor: pointer;
+      font-size: 12px;
+      color: #409eff;
+      user-select: none;
+    `;
+    this.createEntry.addEventListener('mouseenter', () => { this.createEntry!.style.backgroundColor = '#ecf5ff'; });
+    this.createEntry.addEventListener('mouseleave', () => { this.createEntry!.style.backgroundColor = ''; });
+    this.createEntry.addEventListener('click', () => this.handleCreateOption());
+    row.appendChild(this.createEntry);
+
+    return row;
+  }
+
+  // 按输入过滤选项列表，并切换"新增选项"入口的可见性
+  private applyFilter() {
+    const query = (this.searchInput?.value || '').trim().toLowerCase();
+    const { options } = this.editorConfig;
+
+    if (this.listContainer) {
+      const items = Array.from(this.listContainer.children) as HTMLElement[];
+      items.forEach((item) => {
+        const name = (item.dataset.optionName || '').toLowerCase();
+        // 选项项为 flex 布局：恢复显示时必须显式写回 'flex'，
+        // 置空 '' 会清掉 cssText 中的 display:flex 导致布局错乱
+        item.style.display = !query || name.includes(query) ? 'flex' : 'none';
+      });
+    }
+
+    if (this.createEntry) {
+      const exactExists = options.some(o => o.name.toLowerCase() === query);
+      const show = !!query && !exactExists;
+      this.createEntry.style.display = show ? 'flex' : 'none';
+      this.createEntry.textContent = show ? `＋ ${t('common.createOption', { name: this.searchInput!.value.trim() })}` : '';
+    }
+  }
+
+  // 即时创建选项并选中（单选创建成功后关闭编辑器）
+  private async handleCreateOption() {
+    const name = (this.searchInput?.value || '').trim();
+    if (!name || this.creatingOption) return;
+    this.creatingOption = true;
+    try {
+      const opt = await this.editorConfig.onAddOption?.(name);
+      if (opt) {
+        this.selectedValue = opt.id;
+        try {
+          this.successCallback?.();
+        } catch (err) {
+          console.warn('Editor exit error:', err);
+        }
+      }
+    } finally {
+      this.creatingOption = false;
+    }
   }
 
   adjustPosition(rect: RectProps) {
@@ -1104,6 +1346,7 @@ class SingleSelectEditor implements IEditor {
     const isSelected = this.selectedValue === opt.id;
 
     const item = document.createElement('div');
+    item.dataset.optionName = opt.name;
     item.style.cssText = `
       display: flex;
       align-items: center;
@@ -5077,16 +5320,34 @@ const buildTableConfig = (): any => {
     const sortInfo = currentSorts.value.find(s => s.fieldId === field.id);
     const cellTypeConfig = getCellTypeConfig(field);
     
-    // 为 single_select 字段创建带选项的 SingleSelectEditor（支持选择或清空，选项以彩色标签显示）
+    // 为 single_select 字段创建带选项的 SingleSelectEditor（支持选择或清空，选项以彩色标签显示；
+    // 字段开启"填写时允许添加选项"时支持即时新增）
     if (field.type === FieldType.SINGLE_SELECT) {
       const options = (field.options?.choices || field.options?.options || []) as Array<{id: string, name: string, color?: string}>;
-      cellTypeConfig.editor = new SingleSelectEditor({ options });
+      cellTypeConfig.editor = new SingleSelectEditor({
+        options,
+        allowAddOption: isAllowAddOptions(field),
+        onAddOption: async (name) => {
+          const opt = await ensureSelectOption(field, name);
+          if (opt && !options.some(o => o.id === opt.id)) options.push(opt);
+          return opt;
+        },
+      });
     }
-    
-    // 为 multi_select 字段创建带选项的 MultiSelectEditor（选项以彩色标签显示）
+
+    // 为 multi_select 字段创建带选项的 MultiSelectEditor（选项以彩色标签显示；
+    // 字段开启"填写时允许添加选项"时支持即时新增）
     if (field.type === FieldType.MULTI_SELECT) {
       const options = (field.options?.choices || field.options?.options || []) as Array<{id: string, name: string, color?: string}>;
-      cellTypeConfig.editor = new MultiSelectEditor({ options });
+      cellTypeConfig.editor = new MultiSelectEditor({
+        options,
+        allowAddOption: isAllowAddOptions(field),
+        onAddOption: async (name) => {
+          const opt = await ensureSelectOption(field, name);
+          if (opt && !options.some(o => o.id === opt.id)) options.push(opt);
+          return opt;
+        },
+      });
     }
 
     // 为 LONG_TEXT 分配 TextAreaEditor（浮窗多行编辑器）

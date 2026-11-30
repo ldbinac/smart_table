@@ -11,19 +11,22 @@ interface Props {
   placeholder?: string
   showSearch?: boolean
   showSelectAll?: boolean
+  allowAddOption?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   modelValue: () => [],
   placeholder: "",
   showSearch: true,
-  showSelectAll: true
+  showSelectAll: true,
+  allowAddOption: false
 })
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string[]): void
   (e: 'confirm'): void
   (e: 'cancel'): void
+  (e: 'add-option', name: string): void
 }>()
 
 const isOpen = ref(false)
@@ -73,6 +76,23 @@ const isIndeterminate = computed(() => {
 const selectedOptions = computed(() => {
   return props.options.filter(opt => localValue.value.includes(opt.id))
 })
+
+// 是否展示“新增选项”入口：搜索关键词与现有选项都不完全一致时
+const canCreateOption = computed(() => {
+  if (!props.allowAddOption) return false
+  const query = searchQuery.value.trim()
+  if (!query) return false
+  return !props.options.some(
+    opt => opt.name.toLowerCase() === query.toLowerCase()
+  )
+})
+
+const handleCreateOption = () => {
+  const name = searchQuery.value.trim()
+  if (!name) return
+  emit('add-option', name)
+  searchQuery.value = ''
+}
 
 // 更新面板位置
 const updatePanelPosition = async () => {
@@ -342,15 +362,25 @@ defineExpose({
                   @click.stop
                   @change="toggleOption(opt.id)"
                 />
-                <span 
+                <span
                   class="option-color-dot"
                   :style="{ backgroundColor: opt.color }">
                 </span>
                 <span class="option-name">{{ opt.name }}</span>
               </label>
             </template>
-            <div v-else class="no-options">
+            <div v-else-if="!canCreateOption" class="no-options">
               未找到匹配的选项
+            </div>
+            <!-- 即时补充选项入口 -->
+            <div
+              v-if="canCreateOption"
+              class="option-item option-create"
+              @click.stop="handleCreateOption">
+              <el-icon class="create-icon"><Plus /></el-icon>
+              <span class="option-name">
+                {{ t('common.createOption', { name: searchQuery.trim() }) }}
+              </span>
             </div>
           </div>
 
@@ -562,6 +592,23 @@ defineExpose({
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.option-create {
+  color: $primary-color;
+
+  .create-icon {
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+
+  .option-name {
+    color: $primary-color;
+  }
+
+  &:hover {
+    background-color: rgba($primary-color, 0.08);
+  }
 }
 
 .no-options {

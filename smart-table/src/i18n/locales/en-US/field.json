@@ -74,6 +74,8 @@
   "manyToMany": "Many-to-many",
   "mergeCell": "Merge cells",
   "mergeCellHint": "Automatically merge cells with identical content",
+  "allowAddOptions": "Allow adding options",
+  "allowAddOptionsHint": "Allow users to add missing options directly for single/multi-select fields while filling records",
   "editableOnce": "Edit once only",
   "editableOnceHint": "Once a record has a value in this field, it can no longer be changed",
   "editableOnceLocked": "This field can only be edited once and cannot be changed after it has a value",

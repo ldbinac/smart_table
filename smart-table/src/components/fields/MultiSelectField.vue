@@ -2,9 +2,11 @@
 import { ref, computed } from "vue";
 import { useI18n } from "vue-i18n";
 import type { FieldOption } from "@/types/fields";
+import MultiSelectDropdown from "@/components/common/MultiSelectDropdown.vue";
+import { useSelectOptionCreate, isAllowAddOptions } from "@/composables/useSelectOptionCreate";
+import type { FieldEntity } from "@/db/schema";
 
 const { t } = useI18n();
-import MultiSelectDropdown from "@/components/common/MultiSelectDropdown.vue";
 
 interface Props {
   modelValue: string[] | null;
@@ -19,18 +21,27 @@ interface Props {
   };
   readonly?: boolean;
   placeholder?: string;
+  allowAddOptions?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   modelValue: null,
   readonly: false,
   placeholder: "",
+  allowAddOptions: undefined,
 });
 
 const emit = defineEmits<{
   (e: "update:modelValue", value: string[] | null): void;
   (e: "blur"): void;
 }>();
+
+const { ensureSelectOption } = useSelectOptionCreate();
+
+// 开关优先级：组件 prop > 字段配置 options.allowAddOptions > 默认允许
+const effectiveAllowAddOptions = computed(() =>
+  props.allowAddOptions ?? isAllowAddOptions(props.field as Partial<FieldEntity>),
+);
 
 const options = computed(() => {
   return (props.field?.options as any)?.choices ?? (props.field?.options?.options ?? []);
@@ -59,6 +70,16 @@ const handleConfirm = () => {
 
 const handleCancel = () => {
   emit("blur");
+};
+
+// 在填写过程中即时补充新选项：创建后自动选中
+const handleAddOption = async (name: string) => {
+  if (!effectiveAllowAddOptions.value) return;
+  const option = await ensureSelectOption(props.field as Partial<FieldEntity>, name);
+  if (!option) return;
+  const val = Array.isArray(props.modelValue) ? [...props.modelValue] : [];
+  if (!val.includes(option.id)) val.push(option.id);
+  emit("update:modelValue", val);
 };
 
 defineExpose({ focus });
@@ -90,6 +111,8 @@ defineExpose({ focus });
         v-model="localValue"
         :options="options"
         :placeholder="placeholder || t('field.placeholderSelect')"
+        :allow-add-option="effectiveAllowAddOptions"
+        @add-option="handleAddOption"
         @confirm="handleConfirm"
         @cancel="handleCancel" />
     </template>

@@ -2,6 +2,8 @@
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import type { FieldOption } from "@/types/fields";
+import { useSelectOptionCreate, isAllowAddOptions } from "@/composables/useSelectOptionCreate";
+import type { FieldEntity } from "@/db/schema";
 
 const { t } = useI18n();
 
@@ -18,17 +20,27 @@ interface Props {
   };
   readonly?: boolean;
   placeholder?: string;
+  allowAddOptions?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   modelValue: null,
   readonly: false,
   placeholder: "",
+  allowAddOptions: undefined,
 });
 
 const emit = defineEmits<{
   (e: "update:modelValue", value: string | null): void;
+  (e: "blur"): void;
 }>();
+
+const { resolveSingleSelectValue } = useSelectOptionCreate();
+
+// 开关优先级：组件 prop > 字段配置 options.allowAddOptions > 默认允许
+const effectiveAllowAddOptions = computed(() =>
+  props.allowAddOptions ?? isAllowAddOptions(props.field as Partial<FieldEntity>),
+);
 
 const options = computed(() => {
   return (props.field?.options as any)?.choices ?? (props.field?.options?.options ?? []);
@@ -43,6 +55,14 @@ const localValue = computed({
   get: () => props.modelValue,
   set: (val: string | null) => emit("update:modelValue", val),
 });
+
+// allow-create 输入的是原始文本：先创建/复用选项，再提交选项 id
+const handleSelectChange = async (val: string | null) => {
+  const resolved = effectiveAllowAddOptions.value
+    ? await resolveSingleSelectValue(props.field as Partial<FieldEntity>, val)
+    : val;
+  emit("update:modelValue", resolved);
+};
 
 const selectRef = ref();
 
@@ -71,11 +91,16 @@ defineExpose({ focus });
     </template>
     <template v-else>
       <el-select
-        v-model="localValue"
+        :model-value="localValue"
         :placeholder="placeholder || t('field.placeholderSelect')"
         clearable
+        filterable
+        :allow-create="effectiveAllowAddOptions"
+        default-first-option
         ref="selectRef"
-        class="select-input">
+        class="select-input"
+        @update:model-value="handleSelectChange"
+        @blur="emit('blur')">
         <el-option
           v-for="option in options"
           :key="option.id"

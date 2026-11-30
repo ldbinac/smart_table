@@ -5,6 +5,7 @@ import dayjs from "dayjs";
 import type { FieldEntity, RecordEntity } from "@/db/schema";
 import type { CellValue, FieldOptions } from "@/types";
 import MultiSelectField from "@/components/fields/MultiSelectField.vue";
+import SingleSelectField from "@/components/fields/SingleSelectField.vue";
 import LinkField from "@/components/fields/LinkField/LinkField.vue";
 import DateInput from "@/components/fields/DateInput.vue";
 import MemberDisplay from "@/components/common/MemberDisplay.vue";
@@ -605,11 +606,6 @@ const toggleCheckbox = () => {
   emit("update", newValue as CellValue);
 };
 
-const getSelectOptions = computed(() => {
-  const options = fieldOptions.value;
-  return options?.choices || [];
-});
-
 const getOptionColor = (optionId: string) => {
   const options = fieldOptions.value;
   const opts = options?.choices || options?.options || [];
@@ -683,22 +679,12 @@ const multiSelectDisplayValues = computed(() => {
       </template>
 
       <template v-else-if="fieldType === 'single_select'">
-        <el-select
+        <SingleSelectField
           ref="inputRef"
-          v-model="editValue"
-          class="cell-select"
-          @change="finishEdit"
-          @blur="finishEdit">
-          <el-option value="" :label="t('common.none')" />
-          <el-option
-            v-for="opt in getSelectOptions"
-            :key="opt.id"
-            :label="opt.name"
-            :value="opt.id">
-            <span class="option-color-dot" :style="{ backgroundColor: opt.color }" />
-            <span class="option-label">{{ opt.name }}</span>
-          </el-option>
-        </el-select>
+          v-model="editValue as string | null"
+          :field="field"
+          @update:model-value="finishEdit"
+          @blur="finishEdit" />
       </template>
 
       <template v-else-if="fieldType === 'multi_select'">
