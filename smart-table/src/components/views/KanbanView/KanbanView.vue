@@ -5,6 +5,8 @@ import type { RecordEntity, FieldEntity } from "@/db/schema";
 import { FieldType } from "@/types";
 import KanbanColumn from "./KanbanColumn.vue";
 import { useCollaborationStore } from "@/stores/collaborationStore";
+import { useViewStore } from "@/stores/viewStore";
+import type { ViewKanbanConfig } from "@/types/views";
 import { realtimeEventEmitter } from "@/services/realtime/eventEmitter";
 import type {
   DataRecordUpdatedBroadcast,
@@ -40,6 +42,42 @@ const { t } = useI18n();
 const groupFieldId = ref<string>("");
 const cardFields = ref<string[]>([]);
 const columnRefs = ref<InstanceType<typeof KanbanColumn>[]>([]);
+
+const viewStore = useViewStore();
+let hydratingConfig = false;
+
+// 加载：按当前视图配置恢复（每次加载视图时按配置渲染）
+watch(
+  () => viewStore.currentView?.id,
+  () => {
+    const config = (viewStore.currentView?.config || {}) as ViewKanbanConfig;
+    hydratingConfig = true;
+    if (config.groupFieldId) {
+      groupFieldId.value = config.groupFieldId;
+    }
+    if (config.cardFields?.length) {
+      cardFields.value = [...config.cardFields];
+    }
+    nextTick(() => {
+      hydratingConfig = false;
+    });
+  },
+  { immediate: true },
+);
+
+// 保存：配置变更持久化到当前视图
+watch([groupFieldId, cardFields], () => {
+  if (hydratingConfig) return;
+  const viewId = viewStore.currentView?.id;
+  if (!viewId) return;
+  viewStore.updateView(viewId, {
+    config: {
+      ...((viewStore.currentView?.config as Record<string, unknown>) || {}),
+      groupFieldId: groupFieldId.value,
+      cardFields: [...cardFields.value],
+    },
+  });
+});
 
 const collabStore = useCollaborationStore();
 const realtimeHandlers: Array<{ event: string; handler: (...args: unknown[]) => void }> = [];
@@ -197,10 +235,11 @@ watch(groups, async () => {
 }, { deep: true });
 
 onMounted(() => {
-  if (selectFields.value.length > 0) {
+  // 默认值仅在无持久化配置时生效
+  if (selectFields.value.length > 0 && !groupFieldId.value) {
     groupFieldId.value = selectFields.value[0].id;
   }
-  if (props.fields.length > 0) {
+  if (props.fields.length > 0 && cardFields.value.length === 0) {
     cardFields.value = props.fields.slice(0, 3).map((f) => f.id);
   }
   initSortable();
@@ -243,6 +282,7 @@ onBeforeUnmount(() => {
             :label="field.name"
             :value="field.id" />
         </el-select>
+        <slot name="toolbar-extra" />
       </div>
     </div>
 

@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, watch, onBeforeUnmount } from "vue";
+import { ref, computed, onMounted, watch, nextTick, onBeforeUnmount } from "vue";
 import { useI18n } from "vue-i18n";
 import type { RecordEntity, FieldEntity } from "@/db/schema";
 import { FieldType } from "@/types";
+import { useViewStore } from "@/stores/viewStore";
+import type { ViewCalendarConfig } from "@/types/views";
 import { ArrowLeft, ArrowRight, Clock, Calendar, EditPen } from "@element-plus/icons-vue";
 import { FormulaEngine } from "@/utils/formula/engine";
 import { formatFormulaResult } from "@/utils/formula/format";
@@ -42,6 +44,42 @@ const endDateFieldId = ref<string>("");
 const titleFieldId = ref<string>("");
 const currentView = ref<"month" | "week" | "day">("month");
 const currentDate = ref(new Date());
+
+const viewStore = useViewStore();
+let hydratingConfig = false;
+
+// 加载：按当前视图配置恢复（每次加载视图时按配置渲染）
+watch(
+  () => viewStore.currentView?.id,
+  () => {
+    const config = (viewStore.currentView?.config || {}) as ViewCalendarConfig;
+    hydratingConfig = true;
+    if (config.dateFieldId) {
+      dateFieldId.value = config.dateFieldId;
+    }
+    if (config.titleFieldId) {
+      titleFieldId.value = config.titleFieldId;
+    }
+    nextTick(() => {
+      hydratingConfig = false;
+    });
+  },
+  { immediate: true },
+);
+
+// 保存：配置变更持久化到当前视图
+watch([dateFieldId, titleFieldId], () => {
+  if (hydratingConfig) return;
+  const viewId = viewStore.currentView?.id;
+  if (!viewId) return;
+  viewStore.updateView(viewId, {
+    config: {
+      ...((viewStore.currentView?.config as Record<string, unknown>) || {}),
+      dateFieldId: dateFieldId.value,
+      titleFieldId: titleFieldId.value,
+    },
+  });
+});
 
 // 时间刻度（用于日视图和周视图）
 const timeSlots = computed(() => {
@@ -673,6 +711,7 @@ watch(
             :label="field.name"
             :value="field.id" />
         </el-select>
+        <slot name="toolbar-extra" />
       </div>
 
       <div class="toolbar-center">

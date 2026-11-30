@@ -146,7 +146,15 @@ class ViewService:
             view.group_config.update(kwargs['group_config'])
             # 标记 group_config 为已修改
             flag_modified(view, 'group_config')
-        
+
+        # 处理视图配置 - 各视图类型（看板/日历/甘特/画册/表单）的 config 统一持久化到 form_config（JSON 列），
+        # to_dict 会将 form_config 以 config 字段返回给前端，实现视图配置的保存与恢复
+        if 'config' in kwargs and isinstance(kwargs['config'], dict):
+            if not view.form_config or not isinstance(view.form_config, dict):
+                view.form_config = {}
+            view.form_config.update(kwargs['config'])
+            flag_modified(view, 'form_config')
+
         db.session.commit()
 
         try:

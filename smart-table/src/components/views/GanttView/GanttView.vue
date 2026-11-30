@@ -14,6 +14,8 @@ import {
   Link,
 } from "@element-plus/icons-vue";
 import { useCollaborationStore } from "@/stores/collaborationStore";
+import { useViewStore } from "@/stores/viewStore";
+import type { ViewGanttConfig } from "@/types/views";
 import { realtimeEventEmitter } from "@/services/realtime/eventEmitter";
 import type {
   DataRecordUpdatedBroadcast,
@@ -48,6 +50,63 @@ const progressFieldId = ref<string>("");
 const dependencyFieldId = ref<string>("");
 const currentDate = ref(new Date());
 const viewMode = ref<"day" | "week" | "month">("week");
+
+const viewStore = useViewStore();
+let hydratingConfig = false;
+
+// 加载：按当前视图配置恢复（每次加载视图时按配置渲染）
+watch(
+  () => viewStore.currentView?.id,
+  () => {
+    const config = (viewStore.currentView?.config || {}) as ViewGanttConfig;
+    hydratingConfig = true;
+    if (config.startDateFieldId) {
+      startDateFieldId.value = config.startDateFieldId;
+    }
+    if (config.endDateFieldId) {
+      endDateFieldId.value = config.endDateFieldId;
+    }
+    if (config.titleFieldId) {
+      titleFieldId.value = config.titleFieldId;
+    }
+    if (config.progressFieldId) {
+      progressFieldId.value = config.progressFieldId;
+    }
+    if (config.dependencyFieldId) {
+      dependencyFieldId.value = config.dependencyFieldId;
+    }
+    nextTick(() => {
+      hydratingConfig = false;
+    });
+  },
+  { immediate: true },
+);
+
+// 保存：配置变更持久化到当前视图
+watch(
+  [
+    startDateFieldId,
+    endDateFieldId,
+    titleFieldId,
+    progressFieldId,
+    dependencyFieldId,
+  ],
+  () => {
+    if (hydratingConfig) return;
+    const viewId = viewStore.currentView?.id;
+    if (!viewId) return;
+    viewStore.updateView(viewId, {
+      config: {
+        ...((viewStore.currentView?.config as Record<string, unknown>) || {}),
+        startDateFieldId: startDateFieldId.value,
+        endDateFieldId: endDateFieldId.value,
+        titleFieldId: titleFieldId.value,
+        progressFieldId: progressFieldId.value,
+        dependencyFieldId: dependencyFieldId.value,
+      },
+    });
+  },
+);
 
 const timelineRef = ref<HTMLElement | null>(null);
 const ganttContentRef = ref<HTMLElement | null>(null);
@@ -472,9 +531,10 @@ function zoomOut() {
 }
 
 onMounted(() => {
-  if (dateFields.value.length > 0) {
+  // 默认值仅在无持久化配置时生效
+  if (dateFields.value.length > 0 && !startDateFieldId.value) {
     startDateFieldId.value = dateFields.value[0].id;
-    if (dateFields.value.length > 1) {
+    if (dateFields.value.length > 1 && !endDateFieldId.value) {
       endDateFieldId.value = dateFields.value[1].id;
     }
   }
@@ -634,6 +694,7 @@ watch(
             :label="field.name"
             :value="field.id" />
         </el-select>
+        <slot name="toolbar-extra" />
       </div>
 
       <div class="toolbar-center">

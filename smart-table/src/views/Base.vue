@@ -2708,7 +2708,23 @@ const handleDocumentExportPdf = async () => {
               @addRecord="handleAddRecord"
               @editRecord="handleEditRecordById"
               @deleteRecord="handleDeleteRecord"
-              @updateRecord="handleSaveRecord" />
+              @updateRecord="handleSaveRecord">
+              <template #toolbar-extra>
+                <el-button
+                  size="default"
+                  :type="activeFilters.length > 0 ? 'primary' : 'default'"
+                  @click="openFilterDialog">
+                  <el-icon><Filter /></el-icon>
+                  {{ t('view.base.filter') }}
+                  <el-tag
+                    v-if="activeFilters.length > 0"
+                    size="default"
+                    class="filter-badge">
+                    {{ activeFilters.length }}
+                  </el-tag>
+                </el-button>
+              </template>
+            </KanbanView>
 
             <!-- 日历视图 -->
             <CalendarView
@@ -2720,7 +2736,23 @@ const handleDocumentExportPdf = async () => {
               :readonly="!canEdit"
               @record-select="handleRecordSelect"
               @addRecord="handleAddRecord"
-              @editRecord="handleEditRecordById" />
+              @editRecord="handleEditRecordById">
+              <template #toolbar-extra>
+                <el-button
+                  size="default"
+                  :type="activeFilters.length > 0 ? 'primary' : 'default'"
+                  @click="openFilterDialog">
+                  <el-icon><Filter /></el-icon>
+                  {{ t('view.base.filter') }}
+                  <el-tag
+                    v-if="activeFilters.length > 0"
+                    size="default"
+                    class="filter-badge">
+                    {{ activeFilters.length }}
+                  </el-tag>
+                </el-button>
+              </template>
+            </CalendarView>
 
             <!-- 甘特视图 -->
             <GanttView
@@ -2733,7 +2765,23 @@ const handleDocumentExportPdf = async () => {
               @updateRecord="handleSaveRecord"
               @addRecord="handleAddRecord"
               @editRecord="handleEditRecordById"
-              @deleteRecord="handleDeleteRecord" />
+              @deleteRecord="handleDeleteRecord">
+              <template #toolbar-extra>
+                <el-button
+                  size="default"
+                  :type="activeFilters.length > 0 ? 'primary' : 'default'"
+                  @click="openFilterDialog">
+                  <el-icon><Filter /></el-icon>
+                  {{ t('view.base.filter') }}
+                  <el-tag
+                    v-if="activeFilters.length > 0"
+                    size="default"
+                    class="filter-badge">
+                    {{ activeFilters.length }}
+                  </el-tag>
+                </el-button>
+              </template>
+            </GanttView>
 
             <!-- 画册视图 -->
             <GalleryView
@@ -2742,7 +2790,23 @@ const handleDocumentExportPdf = async () => {
               :fields="visibleFields"
               :readonly="!canEdit"
               @editRecord="handleEditRecordById"
-              @deleteRecord="handleDeleteRecord" />
+              @deleteRecord="handleDeleteRecord">
+              <template #toolbar-extra>
+                <el-button
+                  size="default"
+                  :type="activeFilters.length > 0 ? 'primary' : 'default'"
+                  @click="openFilterDialog">
+                  <el-icon><Filter /></el-icon>
+                  {{ t('view.base.filter') }}
+                  <el-tag
+                    v-if="activeFilters.length > 0"
+                    size="default"
+                    class="filter-badge">
+                    {{ activeFilters.length }}
+                  </el-tag>
+                </el-button>
+              </template>
+            </GalleryView>
 
             <!-- 表单视图 -->
             <FormView

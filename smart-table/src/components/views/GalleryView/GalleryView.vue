@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount } from "vue";
+import { ref, computed, onMounted, watch, nextTick, onBeforeUnmount } from "vue";
 import { useI18n } from "vue-i18n";
 import type { RecordEntity, FieldEntity } from "@/db/schema";
 import { FieldType } from "@/types";
+import { useViewStore } from "@/stores/viewStore";
+import type { ViewGalleryConfig } from "@/types/views";
 import { FormulaEngine } from "@/utils/formula/engine";
 import { formatFormulaResult } from "@/utils/formula/format";
 import { useCollaborationStore } from "@/stores/collaborationStore";
@@ -36,6 +38,42 @@ const previewVisible = ref(false);
 const previewImages = ref<Array<{ url: string; name: string; originalName: string }>>([]);
 const previewIndex = ref(0);
 const imageLoadingMap = ref<Map<string, boolean>>(new Map());
+
+const viewStore = useViewStore();
+let hydratingConfig = false;
+
+// 加载：按当前视图配置恢复（每次加载视图时按配置渲染）
+watch(
+  () => viewStore.currentView?.id,
+  () => {
+    const config = (viewStore.currentView?.config || {}) as ViewGalleryConfig;
+    hydratingConfig = true;
+    if (config.imageFieldId) {
+      imageFieldId.value = config.imageFieldId;
+    }
+    if (config.titleFieldId) {
+      titleFieldId.value = config.titleFieldId;
+    }
+    nextTick(() => {
+      hydratingConfig = false;
+    });
+  },
+  { immediate: true },
+);
+
+// 保存：配置变更持久化到当前视图
+watch([imageFieldId, titleFieldId], () => {
+  if (hydratingConfig) return;
+  const viewId = viewStore.currentView?.id;
+  if (!viewId) return;
+  viewStore.updateView(viewId, {
+    config: {
+      ...((viewStore.currentView?.config as Record<string, unknown>) || {}),
+      imageFieldId: imageFieldId.value,
+      titleFieldId: titleFieldId.value,
+    },
+  });
+});
 
 const collabStore = useCollaborationStore();
 const realtimeHandlers: Array<{ event: string; handler: (...args: unknown[]) => void }> = [];
@@ -235,7 +273,8 @@ function handleDelete(card: GalleryCard) {
 }
 
 onMounted(() => {
-  if (attachmentFields.value.length > 0) {
+  // 默认值仅在无持久化配置时生效
+  if (attachmentFields.value.length > 0 && !imageFieldId.value) {
     imageFieldId.value = attachmentFields.value[0].id;
   }
   setupRealtimeListenersForView();
@@ -284,6 +323,7 @@ onBeforeUnmount(() => {
             :label="field.name"
             :value="field.id" />
         </el-select>
+        <slot name="toolbar-extra" />
       </div>
     </div>
 

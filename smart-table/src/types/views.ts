@@ -25,6 +25,7 @@ export interface ViewKanbanConfig {
 export interface ViewCalendarConfig {
   dateFieldId?: string;
   endDateFieldId?: string;
+  titleFieldId?: string;
   defaultView?: "day" | "week" | "month";
 }
 
@@ -33,6 +34,8 @@ export interface ViewGanttConfig {
   endDateFieldId?: string;
   durationFieldId?: string;
   progressFieldId?: string;
+  titleFieldId?: string;
+  dependencyFieldId?: string;
 }
 
 export interface ViewFormConfig {
