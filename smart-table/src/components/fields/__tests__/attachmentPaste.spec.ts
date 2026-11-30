@@ -27,10 +27,33 @@ vi.mock('vue-router', () => ({
   })
 }))
 
-function createPasteEvent(files: File[]): Event {
+function createFile(content: string, name: string, lastModified = 0): File {
+  const bytes = new TextEncoder().encode(content)
+  const file = new File([bytes], name, { type: 'image/png' })
+  Object.defineProperty(file, 'lastModified', { value: lastModified })
+  Object.defineProperty(file, 'arrayBuffer', {
+    value: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)
+  })
+  Object.defineProperty(file, 'slice', {
+    value: (start = 0, end = bytes.length) => ({
+      arrayBuffer: async () => bytes.slice(start, end).buffer
+    })
+  })
+  return file
+}
+
+async function flushPaste(): Promise<void> {
+  await flushPromises()
+  await new Promise(resolve => setTimeout(resolve, 0))
+}
+
+function createPasteEvent(
+  files: File[],
+  items: Array<{ kind: string; getAsFile: () => File | null }> = []
+): Event {
   const event = new Event('paste', { bubbles: true, cancelable: true })
   Object.defineProperty(event, 'clipboardData', {
-    value: { files, items: [] }
+    value: { files, items }
   })
   return event
 }
@@ -42,7 +65,7 @@ describe('附件字段粘贴上传', () => {
   })
 
   it('点击附件字段后可直接粘贴文件', async () => {
-    const file = new File(['x'], 'pasted.png', { type: 'image/png' })
+    const file = createFile('x', 'pasted.png')
     const wrapper = mount(AttachmentField, {
       props: {
         modelValue: [],
@@ -58,7 +81,7 @@ describe('附件字段粘贴上传', () => {
     })
 
     wrapper.element.dispatchEvent(createPasteEvent([file]))
-    await flushPromises()
+    await flushPaste()
 
     expect(uploadFiles).toHaveBeenCalledTimes(1)
     expect(uploadFiles).toHaveBeenCalledWith(
@@ -75,8 +98,8 @@ describe('附件字段粘贴上传', () => {
   })
 
   it('粘贴数量超过剩余可上传数量时只上传前 N 个文件', async () => {
-    const first = new File(['1'], 'first.png', { type: 'image/png' })
-    const second = new File(['2'], 'second.png', { type: 'image/png' })
+    const first = createFile('1', 'first.png')
+    const second = createFile('2', 'second.png')
     const wrapper = mount(AttachmentField, {
       props: {
         modelValue: [],
@@ -92,9 +115,37 @@ describe('附件字段粘贴上传', () => {
     })
 
     wrapper.element.dispatchEvent(createPasteEvent([first, second]))
-    await flushPromises()
+    await flushPaste()
 
     expect(uploadFiles).toHaveBeenCalledTimes(1)
     expect(uploadFiles.mock.calls[0][0]).toEqual([first])
+  })
+
+  it('截图工具在 files 和 items 中重复提供同一图片时只上传一次', async () => {
+    const fromFiles = createFile('same-screenshot-bytes', 'image.png', 0)
+    const fromItems = createFile('same-screenshot-bytes', '微信截图_20261130.png', Date.now())
+    const wrapper = mount(AttachmentField, {
+      props: {
+        modelValue: [],
+        recordId: 'record-1',
+        field: {
+          id: 'field-1',
+          tableId: 'table-1',
+          name: '照片',
+          type: 'attachment',
+          options: { maxCount: 5 }
+        } as any
+      }
+    })
+
+    const event = createPasteEvent([fromFiles], [{
+      kind: 'file',
+      getAsFile: () => fromItems
+    }])
+    wrapper.element.dispatchEvent(event)
+    await flushPaste()
+
+    expect(uploadFiles).toHaveBeenCalledTimes(1)
+    expect(uploadFiles.mock.calls[0][0]).toEqual([fromFiles])
   })
 })

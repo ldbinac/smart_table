@@ -23,6 +23,13 @@ export {
   type ValidationResult
 } from './validators';
 
+// 导出剪贴板工具
+export {
+  claimClipboardEvent,
+  getUniqueClipboardFiles,
+  hasClipboardFiles
+} from './clipboard';
+
 // 导出缩略图函数
 export {
   generateThumbnail,

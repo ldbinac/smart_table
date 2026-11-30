@@ -34,7 +34,12 @@ import {
   isPdfFile
 } from '@/types/attachment';
 import { attachmentService } from '@/db/services';
-import { AttachmentError } from '@/utils/attachment';
+import {
+  AttachmentError,
+  claimClipboardEvent,
+  getUniqueClipboardFiles,
+  hasClipboardFiles
+} from '@/utils/attachment';
 import { useBaseStore } from '@/stores';
 
 const baseStore = useBaseStore();
@@ -292,29 +297,12 @@ function focusPasteTarget() {
   pasteTargetRef.value?.focus({ preventScroll: true });
 }
 
-function getClipboardFiles(event: ClipboardEvent): File[] {
-  const filesFromDataTransfer = Array.from(event.clipboardData?.files || []);
-  const seen = new Set(filesFromDataTransfer.map(f => `${f.name}:${f.size}:${f.lastModified}`));
-  const result = [...filesFromDataTransfer];
-
-  for (const item of Array.from(event.clipboardData?.items || [])) {
-    if (item.kind !== 'file') continue;
-    const file = item.getAsFile();
-    if (!file) continue;
-    const key = `${file.name}:${file.size}:${file.lastModified}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    result.push(file);
-  }
-
-  return result;
-}
-
 // 处理粘贴上传
-function handlePaste(event: ClipboardEvent) {
-  const pastedFiles = getClipboardFiles(event);
-  if (pastedFiles.length === 0) return;
+async function handlePaste(event: ClipboardEvent) {
+  if (!hasClipboardFiles(event.clipboardData) || !claimClipboardEvent(event)) return;
   event.preventDefault();
+  const pastedFiles = await getUniqueClipboardFiles(event.clipboardData);
+  if (pastedFiles.length === 0) return;
   void uploadFilesToField(pastedFiles);
 }
 
