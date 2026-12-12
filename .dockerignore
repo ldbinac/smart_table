@@ -64,6 +64,8 @@ docker-compose*.yaml
 logs/
 *.log
 **/logs/
+# 无需目录的散落日志文件（任意层级）
+**/*.log
 
 # 缓存与本地状态（任意层级）
 .pytest_cache/
@@ -109,6 +111,15 @@ smarttable-backend/uploads/
 # 前端构建产物
 smart-table/dist/
 smart-table/build/
+
+# 本地调试产物与无关文档（任意层级）
+# .md/.txt 是 README/RELEASE_NOTES/测试输出等文档，与运行无关；
+# .db/.sqlite 已在上方排除
+**/*.md
+**/*.mdx
+**/*.txt
+# 反选：Dockerfile 阶段 2 显式 COPY smarttable-backend/requirements.txt 安装依赖，必须保留
+!smarttable-backend/requirements.txt
 
 # 其他
 *.bak

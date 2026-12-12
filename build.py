@@ -768,7 +768,15 @@ def prepare_release_package(platform, skip_migrations=False):
             migrations_dst = release_subdir / 'migrations'
             if migrations_dst.exists():
                 shutil.rmtree(migrations_dst)
-            shutil.copytree(migrations_src, migrations_dst)
+            # ignore 过滤本地调试产物：compileall 预热生成的 __pycache__/、
+            # 调试日志 logs/*.log、测试数据库 *.db、无关文档 .md/.txt
+            shutil.copytree(
+                migrations_src, migrations_dst,
+                ignore=shutil.ignore_patterns(
+                    '__pycache__', '*.py[cod]', '*.log', 'logs',
+                    '*.db', '*.sqlite', '*.sqlite3', '*.md', '*.txt',
+                ),
+            )
             log(f'  Migrations: {migrations_src.relative_to(PROJECT_ROOT)}')
         else:
             log(f'  ⚠️ 未找到数据库迁移目录', 'WARNING')
