@@ -397,18 +397,22 @@ class FieldServiceGroup01Mixin:
     
         # 验证默认值（如果提供）
         if 'defaultValue' in data or 'default_value' in data:
-            default_value = data.get('defaultValue') or data.get('default_value')
+            # 用 in 判断键是否存在，取出时不使用 `or` 兜底：
+            # 否则显式传入的 0 / False / '' 等假值默认值会被吞掉
+            # （如数字字段默认值 0，导致分享表单/新建记录无法预填，公式引用空值报计算错误）
+            default_value = data.get('defaultValue', data.get('default_value'))
             is_valid, error_msg = FieldService.validate_default_value(field_type, data.get('options'), default_value)
             if not is_valid:
                 return {'success': False, 'error': error_msg}
-    
+
         # 获取当前最大 order
         max_order = db.session.query(func.max(Field.order)).filter_by(table_id=table_id).scalar()
         new_order = (max_order or 0) + 1
-    
+
         # 准备 config 数据，包含默认值
         config = data.get('config', {}) or {}
-        default_value = data.get('defaultValue') or data.get('default_value')
+        # 与上方校验及 update_field 的处理保持一致，不用 `or` 兜底以免吞掉假值默认值
+        default_value = data.get('defaultValue', data.get('default_value'))
         if default_value is not None:
             # 日期类型字段根据字段类型格式化默认值
             if field_type in [FieldType.DATE.value, FieldType.DATE_TIME.value]:

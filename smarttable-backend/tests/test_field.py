@@ -36,10 +36,50 @@ class TestField:
             },
             headers=auth_headers
         )
-        
+
         assert response.status_code == 201
         data = response.get_json()
         assert data['data']['type'] == 'number'
+
+    def test_create_field_with_falsy_default_value(self, client, auth_headers, test_table):
+        """回归：创建字段时假值默认值（0/False）不得被 or 兜底吞掉
+
+        场景：数字字段默认值 0 → 分享表单/新建记录预填 0 → 公式引用该字段可正常计算；
+        若 create 路径用 `data.get('defaultValue') or data.get('default_value')` 取值，
+        0 会被吞成 None，导致默认值丢失。
+        """
+        response = client.post(f'/api/tables/{test_table.id}/fields',
+            json={
+                'name': '默认0数量',
+                'type': 'number',
+                'defaultValue': 0
+            },
+            headers=auth_headers
+        )
+
+        assert response.status_code == 201
+        created = response.get_json()['data']
+        assert created['config']['defaultValue'] == 0
+
+        # 复查落库结果（get_all_fields 视角，分享表单 schema 的 effective_default 来源）
+        list_response = client.get(f'/api/tables/{test_table.id}/fields', headers=auth_headers)
+        target = next(f for f in list_response.get_json()['data'] if f['name'] == '默认0数量')
+        assert (target.get('config') or {}).get('defaultValue') == 0
+
+    def test_create_checkbox_field_with_false_default_value(self, client, auth_headers, test_table):
+        """回归：复选框字段默认值 False 不得被 or 兜底吞掉"""
+        response = client.post(f'/api/tables/{test_table.id}/fields',
+            json={
+                'name': '默认否',
+                'type': 'checkbox',
+                'defaultValue': False
+            },
+            headers=auth_headers
+        )
+
+        assert response.status_code == 201
+        created = response.get_json()['data']
+        assert created['config']['defaultValue'] is False
     
     def test_create_select_field(self, client, auth_headers, test_table):
         """测试创建选择字段"""
