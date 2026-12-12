@@ -232,7 +232,8 @@ RUN echo "=== PyArmor 加密 app/ 包 ===" && \
     echo "  ✅ 加密产物就位（含 9 个明文大文件）" && \
     find app/ migrations/ docker/ -type d -name '__pycache__' -prune -exec rm -rf {} + && \
     find /app -type f \( -name '*.db' -o -name '*.sqlite' -o -name '*.sqlite3' \
-        -o -name '*.pem' -o -name '*.key' -o -name '*.p12' -o -name '*.pfx' \) -delete && \
+        -o -name '*.pem' -o -name '*.key' -o -name '*.p12' -o -name '*.pfx' \
+        -o -name '*.log' \) -delete && \
     find /app -type d -empty -name '__pycache__' -delete && \
     echo "=== 镜像验证 ===" && \
     python -c "import sys; sys.path.insert(0, '/app'); \
