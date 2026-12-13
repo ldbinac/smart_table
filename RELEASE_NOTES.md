@@ -4,6 +4,124 @@
 
 ***
 
+# SmartTable v1.6.12 Release Notes
+
+**发布日期 / Release Date**: 2026-12-12
+
+**版本号 / Version**: v1.6.12
+
+**标签 / Tags**: `release`, `v1.6.12`, `latest`, `stable`, `undo-redo`, `field-lock`, `attachment`, `audit`, `import`, `multi-view`, `workflow`, `security`, `refactor`, `bugfix`
+
+***
+
+## 中文版本 / Chinese Version
+
+### 🎉 SmartTable v1.6.12 更新说明
+
+本次更新聚焦 **撤销/重做**、**字段「只能编辑一次」**、**附件粘贴上传与剪贴板去重**、**系统级操作日志审计**、**导入提示与单选/多选选项创建**、**多视图配置持久化**，并包含一批**权限与路由初始化**、**工作流节点 ID**、**公式字段与图片单元格**相关的稳定性修复。
+
+### ✨ 新增及功能优化
+
+#### ↩️ 撤销/重做 ⭐
+
+- ⭐ **撤销/重做**：新增撤销/重做按钮，支持表格与文档编辑操作
+
+#### 🔒 字段编辑锁定
+
+- **「只能编辑一次」配置**：新增字段级编辑锁定，前端锁定输入并由后端强制校验，防止绕过限制
+
+#### 📎 附件与剪贴板
+
+- **附件粘贴上传**：支持从剪贴板粘贴上传附件，并优化附件数量校验逻辑
+- **剪贴板内容去重**：提取剪贴板文件处理逻辑，避免重复添加相同内容
+
+#### 📜 操作日志审计
+
+- **系统级操作审计**：新增系统级操作日志审计能力，记录关键操作上下文并支持后台查询
+
+#### 📥 导入体验优化
+
+- **匹配率与重复映射提示**：导入时展示字段匹配率与重复映射提醒，便于确认列映射结果
+
+#### 🎯 字段选项与视图体验
+
+- **填写时添加选项**：单选/多选字段支持在填写记录时直接添加新选项
+- **多视图配置持久化**：日历、画廊、甘特、看板视图支持配置持久化，并与筛选工具栏集成
+
+
+### 🐛 Bug 修复 (Bug Fixes)
+
+- 修复公式字段显示错误对象而非 `[object Object]` 的问题
+- 修复创建 Base 后未进入工作区并生成默认数据表的问题
+- 修复新建数据表继承旧视图筛选、排序与分组配置的问题
+- 修复弹窗/抽屉关闭后浮层残留，连续操作互相影响的问题
+- 修复邮件日志与统计组件标识不清导致路由切换串页的问题
+- 修复直达工作流路由未初始化 Base 与成员权限的问题
+- 修复用户创建成功后弹窗未关闭且可重复提交的问题
+- 修复进入 Base 时成员权限未刷新、旧会话角色滞后的问题
+- 修复操作日志筛选参数未正确传递的问题
+- 修复用户搜索 LIKE 转义导致下划线匹配失败的问题
+- 修复工作流节点 ID 不稳定与模板引用失效的问题，避免复用其他工作流已占用的节点 ID
+- 修复开放 API 记录操作人使用应用 ID 导致外键冲突的问题
+- 优化表格图片单元格加载：优先加载缩略图，预览时使用原图
+- 修复创建字段时假值默认值被 or 兜底吞掉的问题
+
+---
+
+## English Version
+
+### 🎉 SmartTable v1.6.12 Release Notes
+
+This release focuses on **undo/redo**, **edit-once field locking**, **attachment paste upload & clipboard deduplication**, **system-level operation audit logs**, **import prompts & creating select options**, and **multi-view configuration persistence**, along with stability fixes around **permission and route initialization**, **workflow node IDs**, **formula fields**, and **image cells**.
+
+### ✨ New Features & Improvements
+
+#### ↩️ Undo / Redo ⭐
+
+- ⭐ **Undo / Redo**: Added undo/redo buttons for table and document editing
+
+#### 🔒 Field Edit Locking
+
+- **Edit-Once Configuration**: Added a field-level "can be edited only once" setting; the frontend locks the input and the backend enforces validation to prevent bypassing
+
+#### 📎 Attachments & Clipboard
+
+- **Attachment Paste Upload**: Supports pasting attachments from the clipboard and optimizes attachment count validation
+- **Clipboard Content Deduplication**: Extracted clipboard file handling logic and deduplicates content to avoid adding the same item repeatedly
+
+#### 📜 Operation Audit Logs
+
+- **System-Level Operation Auditing**: Added system-level operation audit logging, recording key operation context with admin-side querying support
+
+#### 📥 Import Experience Enhancements
+
+- **Match Rate & Duplicate-Mapping Prompts**: Shows field match rates and duplicate-mapping warnings during import to help confirm column mappings
+
+#### 🎯 Select Options & View Experience
+
+- **Create Options While Filling**: Single- and multi-select fields now allow adding new options directly while entering records
+- **Multi-View Configuration Persistence**: Calendar, gallery, Gantt, and kanban views persist their configurations and integrate with the filter toolbar
+
+
+### 🐛 Bug Fixes
+
+- Fixed formula fields showing an error object instead of `[object Object]`
+- Fixed not entering the workspace and generating a default table after creating a Base
+- Fixed new tables inheriting filters, sorting, and grouping from old views
+- Fixed overlays lingering after dialogs/drawers were closed, affecting consecutive operations
+- Fixed unclear identifiers for email logs and statistics components causing page mix-ups on route changes
+- Fixed direct workflow routes not initializing the Base and member permissions
+- Fixed the user-creation dialog not closing and duplicate submissions
+- Fixed stale member permissions when entering a Base by refreshing roles
+- Fixed operation-log filter parameters not being passed correctly
+- Fixed user-search LIKE escaping that caused underscore matching to fail
+- Fixed unstable workflow node IDs and invalid template references, and prevented reusing IDs occupied by other workflows
+- Fixed open API record operators using app IDs and causing foreign-key conflicts
+- Optimized image cells to load thumbnails first and use the original image in preview
+- Fixed falsy default values being swallowed by the `or` fallback when creating fields
+
+***
+
 # SmartTable v1.6.11 Release Notes
 
 **发布日期 / Release Date**: 2026-11-15
